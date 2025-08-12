@@ -7,13 +7,13 @@ impl Ccr {
     #[must_use]
     #[inline(always)]
     pub const fn cap0re(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Capture on CT16B0_CAP0 rising edge: a sequence of 0 then 1 on CT16B0_CAP0 will cause CR0 to be loaded with the contents of TC."]
     #[inline(always)]
     pub const fn set_cap0re(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Capture on CT16B0_CAP0 falling edge: a sequence of 1 then 0 on CT16B0_CAP0 will cause CR0 to be loaded with the contents of TC."]
     #[must_use]
@@ -118,13 +118,13 @@ impl Cr16 {
     #[must_use]
     #[inline(always)]
     pub const fn cap(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
+        let val = self.0 & 0xffff;
         val as u16
     }
     #[doc = "Timer counter capture value."]
     #[inline(always)]
     pub const fn set_cap(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        self.0 = (self.0 & !0xffff) | (((val as u32) & 0xffff));
     }
 }
 impl Default for Cr16 {
@@ -153,13 +153,13 @@ impl Ctcr {
     #[must_use]
     #[inline(always)]
     pub const fn ctm(&self) -> super::vals::Ctm {
-        let val = (self.0 >> 0usize) & 0x03;
+        let val = self.0 & 0x03;
         super::vals::Ctm::from_bits(val as u8)
     }
     #[doc = "Counter/Timer Mode. This field selects which rising PCLK edges can increment Timer's Prescale Counter (PC), or clear PC and increment Timer Counter (TC). If Counter mode is selected in the CTCR, bits 2:0 in the Capture Control Register (CCR) must be programmed as 000."]
     #[inline(always)]
     pub const fn set_ctm(&mut self, val: super::vals::Ctm) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        self.0 = (self.0 & !0x03) | (((val.to_bits() as u32) & 0x03));
     }
     #[doc = "Count Input Select. In counter mode (when bits 1:0 in this register are not 00), these bits select which CAP pin or comparator output is sampled for clocking. Values 0x1 and 0x3 are reserved."]
     #[must_use]
@@ -236,13 +236,13 @@ impl Emr {
     #[must_use]
     #[inline(always)]
     pub const fn em0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "External Match 0. This bit reflects the state of output CT16B0_MAT0/CT16B1_MAT0, whether or not this output is connected to its pin. When a match occurs between the TC and MR0, this bit can either toggle, go LOW, go HIGH, or do nothing. Bits EMR\\[5:4\\] control the functionality of this output. This bit is driven to the CT16B0_MAT0/CT16B1_MAT0 pins if the match function is selected in the IOCON registers (0 = LOW, 1 = HIGH)."]
     #[inline(always)]
     pub const fn set_em0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "External Match 1. This bit reflects the state of output CT16B0_MAT1/CT16B1_MAT1, whether or not this output is connected to its pin. When a match occurs between the TC and MR1, this bit can either toggle, go LOW, go HIGH, or do nothing. Bits EMR\\[7:6\\] control the functionality of this output. This bit is driven to the CT16B0_MAT0/CT16B1_MAT0 pins if the match function is selected in the IOCON registers (0 = LOW, 1 = HIGH)."]
     #[must_use]
@@ -375,13 +375,13 @@ impl Ir {
     #[must_use]
     #[inline(always)]
     pub const fn mr0int(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Interrupt flag for match channel 0."]
     #[inline(always)]
     pub const fn set_mr0int(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Interrupt flag for match channel 1."]
     #[must_use]
@@ -486,13 +486,13 @@ impl Mcr {
     #[must_use]
     #[inline(always)]
     pub const fn mr0i(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Interrupt on MR0: an interrupt is generated when MR0 matches the value in the TC."]
     #[inline(always)]
     pub const fn set_mr0i(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Reset on MR0: the TC will be reset if MR0 matches it."]
     #[must_use]
@@ -681,13 +681,13 @@ impl Mr16 {
     #[must_use]
     #[inline(always)]
     pub const fn match_(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
+        let val = self.0 & 0xffff;
         val as u16
     }
     #[doc = "Timer counter match value."]
     #[inline(always)]
     pub const fn set_match_(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        self.0 = (self.0 & !0xffff) | (((val as u32) & 0xffff));
     }
 }
 impl Default for Mr16 {
@@ -718,13 +718,13 @@ impl Pc16 {
     #[must_use]
     #[inline(always)]
     pub const fn pc(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
+        let val = self.0 & 0xffff;
         val as u16
     }
     #[doc = "Prescale counter value."]
     #[inline(always)]
     pub const fn set_pc(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        self.0 = (self.0 & !0xffff) | (((val as u32) & 0xffff));
     }
 }
 impl Default for Pc16 {
@@ -753,13 +753,13 @@ impl Pr16 {
     #[must_use]
     #[inline(always)]
     pub const fn pcval(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
+        let val = self.0 & 0xffff;
         val as u16
     }
     #[doc = "Prescale value."]
     #[inline(always)]
     pub const fn set_pcval(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        self.0 = (self.0 & !0xffff) | (((val as u32) & 0xffff));
     }
 }
 impl Default for Pr16 {
@@ -790,13 +790,13 @@ impl Pwmc {
     #[must_use]
     #[inline(always)]
     pub const fn pwmen0(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "PWM mode enable for channel0."]
     #[inline(always)]
     pub const fn set_pwmen0(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "PWM mode enable for channel1."]
     #[must_use]
@@ -873,13 +873,13 @@ impl Tc16 {
     #[must_use]
     #[inline(always)]
     pub const fn tc(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
+        let val = self.0 & 0xffff;
         val as u16
     }
     #[doc = "Timer counter value."]
     #[inline(always)]
     pub const fn set_tc(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        self.0 = (self.0 & !0xffff) | (((val as u32) & 0xffff));
     }
 }
 impl Default for Tc16 {
@@ -908,13 +908,13 @@ impl Tcr {
     #[must_use]
     #[inline(always)]
     pub const fn cen(&self) -> super::vals::Cen {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::Cen::from_bits(val as u8)
     }
     #[doc = "Counter enable."]
     #[inline(always)]
     pub const fn set_cen(&mut self, val: super::vals::Cen) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "Counter reset."]
     #[must_use]

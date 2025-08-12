@@ -7,13 +7,13 @@ impl Adr {
     #[must_use]
     #[inline(always)]
     pub const fn gc(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "General Call enable bit."]
     #[inline(always)]
     pub const fn set_gc(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "The I2C device address for slave mode."]
     #[must_use]
@@ -62,13 +62,13 @@ impl Adr0 {
     #[must_use]
     #[inline(always)]
     pub const fn gc(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "General Call enable bit."]
     #[inline(always)]
     pub const fn set_gc(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "The I2C device address for slave mode."]
     #[must_use]
@@ -297,13 +297,13 @@ impl Dat {
     #[must_use]
     #[inline(always)]
     pub const fn data(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "This register holds data values that have been received or are to be transmitted."]
     #[inline(always)]
     pub const fn set_data(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Dat {
@@ -332,13 +332,13 @@ impl DataBuffer {
     #[must_use]
     #[inline(always)]
     pub const fn data(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "This register holds contents of the 8 MSBs of the DAT shift register."]
     #[inline(always)]
     pub const fn set_data(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for DataBuffer {
@@ -404,13 +404,13 @@ impl Mmctrl {
     #[must_use]
     #[inline(always)]
     pub const fn mm_ena(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Monitor mode enable."]
     #[inline(always)]
     pub const fn set_mm_ena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "SCL output enable."]
     #[must_use]
@@ -473,13 +473,13 @@ impl Sclh {
     #[must_use]
     #[inline(always)]
     pub const fn sclh(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
+        let val = self.0 & 0xffff;
         val as u16
     }
     #[doc = "Count for SCL HIGH time period selection."]
     #[inline(always)]
     pub const fn set_sclh(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        self.0 = (self.0 & !0xffff) | (((val as u32) & 0xffff));
     }
 }
 impl Default for Sclh {
@@ -508,13 +508,13 @@ impl Scll {
     #[must_use]
     #[inline(always)]
     pub const fn scll(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
+        let val = self.0 & 0xffff;
         val as u16
     }
     #[doc = "Count for SCL low time period selection."]
     #[inline(always)]
     pub const fn set_scll(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        self.0 = (self.0 & !0xffff) | (((val as u32) & 0xffff));
     }
 }
 impl Default for Scll {

@@ -7,13 +7,13 @@ impl Cpsr {
     #[must_use]
     #[inline(always)]
     pub const fn cpsdvsr(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "This even value between 2 and 254, by which SPI_PCLK is divided to yield the prescaler output clock. Bit 0 always reads as 0."]
     #[inline(always)]
     pub const fn set_cpsdvsr(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Cpsr {
@@ -44,13 +44,13 @@ impl Cr0 {
     #[must_use]
     #[inline(always)]
     pub const fn dss(&self) -> super::vals::Dss {
-        let val = (self.0 >> 0usize) & 0x0f;
+        let val = self.0 & 0x0f;
         super::vals::Dss::from_bits(val as u8)
     }
     #[doc = "Data Size Select. This field controls the number of bits transferred in each frame. Values 0000-0010 are not supported and should not be used."]
     #[inline(always)]
     pub const fn set_dss(&mut self, val: super::vals::Dss) {
-        self.0 = (self.0 & !(0x0f << 0usize)) | (((val.to_bits() as u32) & 0x0f) << 0usize);
+        self.0 = (self.0 & !0x0f) | (((val.to_bits() as u32) & 0x0f));
     }
     #[doc = "Frame Format."]
     #[must_use]
@@ -141,13 +141,13 @@ impl Cr1 {
     #[must_use]
     #[inline(always)]
     pub const fn lbm(&self) -> super::vals::Lbm {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::Lbm::from_bits(val as u8)
     }
     #[doc = "Loop Back Mode."]
     #[inline(always)]
     pub const fn set_lbm(&mut self, val: super::vals::Lbm) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "SPI Enable."]
     #[must_use]
@@ -224,13 +224,13 @@ impl Dr {
     #[must_use]
     #[inline(always)]
     pub const fn data(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
+        let val = self.0 & 0xffff;
         val as u16
     }
     #[doc = "Write: software can write data to be sent in a future frame to this register whenever the TNF bit in the Status register is 1, indicating that the Tx FIFO is not full. If the Tx FIFO was previously empty and the SPI controller is not busy on the bus, transmission of the data will begin immediately. Otherwise the data written to this register will be sent as soon as all previous data has been sent (and received). If the data length is less than 16 bit, software must right-justify the data written to this register. Read: software can read data from this register whenever the RNE bit in the Status register is 1, indicating that the Rx FIFO is not empty. When software reads this register, the SPI controller returns data from the least recent frame in the Rx FIFO. If the data length is less than 16 bit, the data is right-justified in this field with higher order bits filled with 0s."]
     #[inline(always)]
     pub const fn set_data(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        self.0 = (self.0 & !0xffff) | (((val as u32) & 0xffff));
     }
 }
 impl Default for Dr {
@@ -259,13 +259,13 @@ impl Icr {
     #[must_use]
     #[inline(always)]
     pub const fn roric(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Writing a 1 to this bit clears the frame was received when RxFIFO was full interrupt."]
     #[inline(always)]
     pub const fn set_roric(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Writing a 1 to this bit clears the Rx FIFO was not empty and has not been read for a timeout period interrupt. The timeout period is the same for master and slave modes and is determined by the SSP bit rate: 32 bits at PCLK / (CPSDVSR X \\[SCR+1\\])."]
     #[must_use]
@@ -314,13 +314,13 @@ impl Imsc {
     #[must_use]
     #[inline(always)]
     pub const fn rorim(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Software should set this bit to enable interrupt when a Receive Overrun occurs, that is, when the Rx FIFO is full and another frame is completely received. The ARM spec implies that the preceding frame data is overwritten by the new frame data when this occurs."]
     #[inline(always)]
     pub const fn set_rorim(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Software should set this bit to enable interrupt when a Receive Time-out condition occurs. A Receive Time-out occurs when the Rx FIFO is not empty, and no has not been read for a time-out period. The time-out period is the same for master and slave modes and is determined by the SSP bit rate: 32 bits at PCLK / (CPSDVSR X \\[SCR+1\\])."]
     #[must_use]
@@ -397,13 +397,13 @@ impl Mis {
     #[must_use]
     #[inline(always)]
     pub const fn rormis(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "This bit is 1 if another frame was completely received while the RxFIFO was full, and this interrupt is enabled."]
     #[inline(always)]
     pub const fn set_rormis(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "This bit is 1 if the Rx FIFO is not empty, has not been read for a time-out period, and this interrupt is enabled. The time-out period is the same for master and slave modes and is determined by the SSP bit rate: 32 bits at PCLK / (CPSDVSR X \\[SCR+1\\])."]
     #[must_use]
@@ -480,13 +480,13 @@ impl Ris {
     #[must_use]
     #[inline(always)]
     pub const fn rorris(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "This bit is 1 if another frame was completely received while the RxFIFO was full. The ARM spec implies that the preceding frame data is overwritten by the new frame data when this occurs."]
     #[inline(always)]
     pub const fn set_rorris(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "This bit is 1 if the Rx FIFO is not empty, and has not been read for a time-out period. The time-out period is the same for master and slave modes and is determined by the SSP bit rate: 32 bits at PCLK / (CPSDVSR X \\[SCR+1\\])."]
     #[must_use]
@@ -563,13 +563,13 @@ impl Sr {
     #[must_use]
     #[inline(always)]
     pub const fn tfe(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Transmit FIFO Empty. This bit is 1 is the Transmit FIFO is empty, 0 if not."]
     #[inline(always)]
     pub const fn set_tfe(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Transmit FIFO Not Full. This bit is 0 if the Tx FIFO is full, 1 if not."]
     #[must_use]

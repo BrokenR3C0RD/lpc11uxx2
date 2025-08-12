@@ -18,7 +18,7 @@ impl B {
     #[inline(always)]
     pub const fn p(self, n: usize) -> crate::common::Reg<P, crate::common::RW> {
         assert!(n < 32usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x0usize + n * 1usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(n) as _) }
     }
 }
 #[doc = "Clear Pin Interrupt Enable Falling Edge / Active Level address"]
@@ -31,7 +31,7 @@ impl Cienf {
     #[inline(always)]
     pub const fn cenaf(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -39,7 +39,7 @@ impl Cienf {
     #[inline(always)]
     pub const fn set_cenaf(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -90,7 +90,7 @@ impl Cienr {
     #[inline(always)]
     pub const fn cenrl(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -98,7 +98,7 @@ impl Cienr {
     #[inline(always)]
     pub const fn set_cenrl(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -149,7 +149,7 @@ impl Clr {
     #[inline(always)]
     pub const fn clr(&self, n: usize) -> bool {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -157,7 +157,7 @@ impl Clr {
     #[inline(always)]
     pub const fn set_clr(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -255,13 +255,13 @@ impl Ctrl {
     #[must_use]
     #[inline(always)]
     pub const fn int(&self) -> super::vals::Int {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::Int::from_bits(val as u8)
     }
     #[doc = "Group interrupt status. This bit is cleared by writing a one to it. Writing zero has no effect."]
     #[inline(always)]
     pub const fn set_int(&mut self, val: super::vals::Int) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "Combine enabled inputs for group interrupt"]
     #[must_use]
@@ -325,7 +325,7 @@ impl Dir {
     #[inline(always)]
     pub const fn dir(&self, n: usize) -> bool {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -333,7 +333,7 @@ impl Dir {
     #[inline(always)]
     pub const fn set_dir(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -432,7 +432,7 @@ impl Fall {
     #[inline(always)]
     pub const fn fdet(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -440,7 +440,7 @@ impl Fall {
     #[inline(always)]
     pub const fn set_fdet(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -491,7 +491,7 @@ impl Ienf {
     #[inline(always)]
     pub const fn enaf(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -499,7 +499,7 @@ impl Ienf {
     #[inline(always)]
     pub const fn set_enaf(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -550,7 +550,7 @@ impl Ienr {
     #[inline(always)]
     pub const fn enrl(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -558,7 +558,7 @@ impl Ienr {
     #[inline(always)]
     pub const fn set_enrl(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -609,7 +609,7 @@ impl Isel {
     #[inline(always)]
     pub const fn pmode(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -617,7 +617,7 @@ impl Isel {
     #[inline(always)]
     pub const fn set_pmode(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -668,7 +668,7 @@ impl Ist {
     #[inline(always)]
     pub const fn pstat(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -676,7 +676,7 @@ impl Ist {
     #[inline(always)]
     pub const fn set_pstat(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -727,7 +727,7 @@ impl Mask {
     #[inline(always)]
     pub const fn mask(&self, n: usize) -> bool {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -735,7 +735,7 @@ impl Mask {
     #[inline(always)]
     pub const fn set_mask(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -834,7 +834,7 @@ impl Mpin {
     #[inline(always)]
     pub const fn mport(&self, n: usize) -> bool {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -842,7 +842,7 @@ impl Mpin {
     #[inline(always)]
     pub const fn set_mport(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -941,7 +941,7 @@ impl Not {
     #[inline(always)]
     pub const fn not(&self, n: usize) -> bool {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -949,7 +949,7 @@ impl Not {
     #[inline(always)]
     pub const fn set_not(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -1047,13 +1047,13 @@ impl P {
     #[must_use]
     #[inline(always)]
     pub const fn pbyte(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Read: state of the pin P0_n, regardless of direction, masking, or alternate function, except that pins configured as analog I/O always read as 0. Write: loads the pin's output bit."]
     #[inline(always)]
     pub const fn set_pbyte(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u8) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u8) & 0x01));
     }
 }
 impl Default for P {
@@ -1083,7 +1083,7 @@ impl Pin {
     #[inline(always)]
     pub const fn port(&self, n: usize) -> bool {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -1091,7 +1091,7 @@ impl Pin {
     #[inline(always)]
     pub const fn set_port(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -1190,7 +1190,7 @@ impl PortEna {
     #[inline(always)]
     pub const fn ena(&self, n: usize) -> bool {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -1198,7 +1198,7 @@ impl PortEna {
     #[inline(always)]
     pub const fn set_ena(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -1297,7 +1297,7 @@ impl PortPol {
     #[inline(always)]
     pub const fn pol(&self, n: usize) -> bool {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -1305,7 +1305,7 @@ impl PortPol {
     #[inline(always)]
     pub const fn set_pol(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -1404,7 +1404,7 @@ impl Rise {
     #[inline(always)]
     pub const fn rdet(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -1412,7 +1412,7 @@ impl Rise {
     #[inline(always)]
     pub const fn set_rdet(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -1463,7 +1463,7 @@ impl Set {
     #[inline(always)]
     pub const fn set(&self, n: usize) -> bool {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -1471,7 +1471,7 @@ impl Set {
     #[inline(always)]
     pub const fn set_set(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -1570,7 +1570,7 @@ impl Sienf {
     #[inline(always)]
     pub const fn setenaf(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -1578,7 +1578,7 @@ impl Sienf {
     #[inline(always)]
     pub const fn set_setenaf(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -1629,7 +1629,7 @@ impl Sienr {
     #[inline(always)]
     pub const fn setenrl(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -1637,7 +1637,7 @@ impl Sienr {
     #[inline(always)]
     pub const fn set_setenrl(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }

@@ -44,13 +44,13 @@ impl Devcmdstat {
     #[must_use]
     #[inline(always)]
     pub const fn dev_addr(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x7f;
+        let val = self.0 & 0x7f;
         val as u8
     }
     #[doc = "USB device address. After bus reset, the address is reset to 0x00. If the enable bit is set, the device will respond on packets for function address DEV_ADDR. When receiving a SetAddress Control Request from the USB host, software must program the new address before completing the status phase of the SetAddress Control Request."]
     #[inline(always)]
     pub const fn set_dev_addr(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x7f << 0usize)) | (((val as u32) & 0x7f) << 0usize);
+        self.0 = (self.0 & !0x7f) | (((val as u32) & 0x7f));
     }
     #[doc = "USB device enable. If this bit is set, the HW will start responding on packets for function address DEV_ADDR."]
     #[must_use]
@@ -381,13 +381,13 @@ impl Epliststart {
     #[must_use]
     #[inline(always)]
     pub const fn ep_list(&self) -> u32 {
-        let val = (self.0 >> 8usize) & 0x00ff_ffff;
-        val as u32
+        
+        (self.0 >> 8usize) & 0x00ff_ffff
     }
     #[doc = "Start address of the USB EP Command/Status List."]
     #[inline(always)]
     pub const fn set_ep_list(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 8usize)) | (((val as u32) & 0x00ff_ffff) << 8usize);
+        self.0 = (self.0 & !(0x00ff_ffff << 8usize)) | ((val & 0x00ff_ffff) << 8usize);
     }
 }
 impl Default for Epliststart {
@@ -418,13 +418,13 @@ impl Epskip {
     #[must_use]
     #[inline(always)]
     pub const fn skip(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x3fff_ffff;
-        val as u32
+        
+        self.0 & 0x3fff_ffff
     }
     #[doc = "Endpoint skip: Writing 1 to one of these bits, will indicate to HW that it must deactivate the buffer assigned to this endpoint and return control back to software. When HW has deactivated the endpoint, it will clear this bit, but it will not modify the EPINUSE bit. An interrupt will be generated when the Active bit goes from 1 to 0. Note: In case of double-buffering, HW will only clear the Active bit of the buffer indicated by the EPINUSE bit."]
     #[inline(always)]
     pub const fn set_skip(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x3fff_ffff << 0usize)) | (((val as u32) & 0x3fff_ffff) << 0usize);
+        self.0 = (self.0 & !0x3fff_ffff) | ((val & 0x3fff_ffff));
     }
 }
 impl Default for Epskip {
@@ -455,13 +455,13 @@ impl Eptoggle {
     #[must_use]
     #[inline(always)]
     pub const fn toggle(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x03ff;
+        let val = self.0 & 0x03ff;
         val as u16
     }
     #[doc = "Endpoint data toggle: This field indicates the current value of the data toggle for the corresponding endpoint."]
     #[inline(always)]
     pub const fn set_toggle(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 0usize)) | (((val as u32) & 0x03ff) << 0usize);
+        self.0 = (self.0 & !0x03ff) | (((val as u32) & 0x03ff));
     }
 }
 impl Default for Eptoggle {
@@ -492,13 +492,13 @@ impl Info {
     #[must_use]
     #[inline(always)]
     pub const fn frame_nr(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x07ff;
+        let val = self.0 & 0x07ff;
         val as u16
     }
     #[doc = "Frame number. This contains the frame number of the last successfully received SOF. In case no SOF was received by the device at the beginning of a frame, the frame number returned is that of the last successfully received SOF. In case the SOF frame number contained a CRC error, the frame number returned will be the corrupted frame number as received by the device."]
     #[inline(always)]
     pub const fn set_frame_nr(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x07ff << 0usize)) | (((val as u32) & 0x07ff) << 0usize);
+        self.0 = (self.0 & !0x07ff) | (((val as u32) & 0x07ff));
     }
     #[doc = "The error code which last occurred:"]
     #[must_use]
@@ -547,13 +547,13 @@ impl Inten {
     #[must_use]
     #[inline(always)]
     pub const fn ep_int_en(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x03ff;
+        let val = self.0 & 0x03ff;
         val as u16
     }
     #[doc = "If this bit is set and the corresponding USB interrupt status bit is set, a HW interrupt is generated on the interrupt line indicated by the corresponding USB interrupt routing bit."]
     #[inline(always)]
     pub const fn set_ep_int_en(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 0usize)) | (((val as u32) & 0x03ff) << 0usize);
+        self.0 = (self.0 & !0x03ff) | (((val as u32) & 0x03ff));
     }
     #[doc = "If this bit is set and the corresponding USB interrupt status bit is set, a HW interrupt is generated on the interrupt line indicated by the corresponding USB interrupt routing bit."]
     #[must_use]
@@ -616,13 +616,13 @@ impl Introuting {
     #[must_use]
     #[inline(always)]
     pub const fn route_int9_0(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x03ff;
+        let val = self.0 & 0x03ff;
         val as u16
     }
     #[doc = "This bit can control on which hardware interrupt line the interrupt will be generated: 0: IRQ interrupt line is selected for this interrupt bit 1: FIQ interrupt line is selected for this interrupt bit"]
     #[inline(always)]
     pub const fn set_route_int9_0(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 0usize)) | (((val as u32) & 0x03ff) << 0usize);
+        self.0 = (self.0 & !0x03ff) | (((val as u32) & 0x03ff));
     }
     #[doc = "This bit can control on which hardware interrupt line the interrupt will be generated: 0: IRQ interrupt line is selected for this interrupt bit 1: FIQ interrupt line is selected for this interrupt bit"]
     #[must_use]
@@ -685,13 +685,13 @@ impl Intsetstat {
     #[must_use]
     #[inline(always)]
     pub const fn ep_set_int(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x03ff;
+        let val = self.0 & 0x03ff;
         val as u16
     }
     #[doc = "If software writes a one to one of these bits, the corresponding USB interrupt status bit is set. When this register is read, the same value as the USB interrupt status register is returned."]
     #[inline(always)]
     pub const fn set_ep_set_int(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 0usize)) | (((val as u32) & 0x03ff) << 0usize);
+        self.0 = (self.0 & !0x03ff) | (((val as u32) & 0x03ff));
     }
     #[doc = "If software writes a one to one of these bits, the corresponding USB interrupt status bit is set. When this register is read, the same value as the USB interrupt status register is returned."]
     #[must_use]
@@ -754,13 +754,13 @@ impl Intstat {
     #[must_use]
     #[inline(always)]
     pub const fn ep0out(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Interrupt status register bit for the Control EP0 OUT direction. This bit will be set if NBytes transitions to zero or the skip bit is set by software or a SETUP packet is successfully received for the control EP0. If the IntOnNAK_CO is set, this bit will also be set when a NAK is transmitted for the Control EP0 OUT direction. Software can clear this bit by writing a one to it."]
     #[inline(always)]
     pub const fn set_ep0out(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Interrupt status register bit for the Control EP0 IN direction. This bit will be set if NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_CI is set, this bit will also be set when a NAK is transmitted for the Control EP0 IN direction. Software can clear this bit by writing a one to it."]
     #[must_use]
@@ -949,13 +949,13 @@ impl Lpm {
     #[must_use]
     #[inline(always)]
     pub const fn hird_hw(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x0f;
+        let val = self.0 & 0x0f;
         val as u8
     }
     #[doc = "Host Initiated Resume Duration - HW. This is the HIRD value from the last received LPM token"]
     #[inline(always)]
     pub const fn set_hird_hw(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        self.0 = (self.0 & !0x0f) | (((val as u32) & 0x0f));
     }
     #[doc = "Host Initiated Resume Duration - SW. This is the time duration required by the USB device system to come out of LPM initiated suspend after receiving the host initiated LPM resume."]
     #[must_use]

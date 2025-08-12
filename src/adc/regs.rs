@@ -7,13 +7,13 @@ impl Cr {
     #[must_use]
     #[inline(always)]
     pub const fn sel(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "Selects which of the AD7:0 pins is (are) to be sampled and converted. Bit 0 selects Pin AD0, bit 1 selects pin AD1,..., and bit 7 selects pin AD7. In software-controlled mode (BURST = 0), only one channel can be selected, i.e. only one of these bits should be 1. In hardware scan mode (BURST = 1), any numbers of channels can be selected, i.e any or all bits can be set to 1. If all bits are set to 0, channel 0 is selected automatically (SEL = 0x01)."]
     #[inline(always)]
     pub const fn set_sel(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
     #[doc = "The APB clock (PCLK) is divided by CLKDIV +1 to produce the clock for the ADC, which should be less than or equal to 4.5 MHz. Typically, software should program the smallest value in this field that yields a clock of 4.5 MHz or slightly less, but in certain cases (such as a high-impedance analog source) a slower clock may be desirable."]
     #[must_use]
@@ -270,13 +270,13 @@ impl Inten {
     #[must_use]
     #[inline(always)]
     pub const fn adinten(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "These bits allow control over which A/D channels generate interrupts for conversion completion. When bit 0 is one, completion of a conversion on A/D channel 0 will generate an interrupt, when bit 1 is one, completion of a conversion on A/D channel 1 will generate an interrupt, etc."]
     #[inline(always)]
     pub const fn set_adinten(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
     #[doc = "When 1, enables the global DONE flag in ADDR to generate an interrupt. When 0, only the individual A/D channels enabled by ADINTEN 7:0 will generate interrupts. This bit must be set to 0 in burst mode (BURST = 1 in the CR register)."]
     #[must_use]
@@ -325,13 +325,13 @@ impl Stat {
     #[must_use]
     #[inline(always)]
     pub const fn done(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "These bits mirror the DONE status flags that appear in the result register for each A/D channel n."]
     #[inline(always)]
     pub const fn set_done(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
     #[doc = "These bits mirror the OVERRRUN status flags that appear in the result register for each A/D channel n. Reading ADSTAT allows checking the status of all A/D channels simultaneously."]
     #[must_use]

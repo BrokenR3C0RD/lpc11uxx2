@@ -119,7 +119,7 @@ impl Port {
     #[inline(always)]
     pub const fn b(self, n: usize) -> regs::B {
         assert!(n < 2usize);
-        unsafe { regs::B::from_ptr(self.ptr.add(0x0usize + n * 32usize) as _) }
+        unsafe { regs::B::from_ptr(self.ptr.add(n * 32usize) as _) }
     }
     #[doc = "Word pin registers port 0"]
     #[inline(always)]

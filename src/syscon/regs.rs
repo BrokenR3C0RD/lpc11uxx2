@@ -7,13 +7,13 @@ impl Bodctrl {
     #[must_use]
     #[inline(always)]
     pub const fn bodrstlev(&self) -> super::vals::Bodrstlev {
-        let val = (self.0 >> 0usize) & 0x03;
+        let val = self.0 & 0x03;
         super::vals::Bodrstlev::from_bits(val as u8)
     }
     #[doc = "BOD reset level"]
     #[inline(always)]
     pub const fn set_bodrstlev(&mut self, val: super::vals::Bodrstlev) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        self.0 = (self.0 & !0x03) | (((val.to_bits() as u32) & 0x03));
     }
     #[doc = "BOD interrupt level"]
     #[must_use]
@@ -76,13 +76,13 @@ impl Clkoutdiv {
     #[must_use]
     #[inline(always)]
     pub const fn div(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "CLKOUT clock divider values 0: Disable CLKOUT clock divider. 1: Divide by 1. to 255: Divide by 255."]
     #[inline(always)]
     pub const fn set_div(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Clkoutdiv {
@@ -113,13 +113,13 @@ impl Clkoutsel {
     #[must_use]
     #[inline(always)]
     pub const fn sel(&self) -> super::vals::ClkoutselSel {
-        let val = (self.0 >> 0usize) & 0x03;
+        let val = self.0 & 0x03;
         super::vals::ClkoutselSel::from_bits(val as u8)
     }
     #[doc = "CLKOUT clock source"]
     #[inline(always)]
     pub const fn set_sel(&mut self, val: super::vals::ClkoutselSel) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        self.0 = (self.0 & !0x03) | (((val.to_bits() as u32) & 0x03));
     }
 }
 impl Default for Clkoutsel {
@@ -150,13 +150,13 @@ impl Clkoutuen {
     #[must_use]
     #[inline(always)]
     pub const fn ena(&self) -> super::vals::UenEna {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::UenEna::from_bits(val as u8)
     }
     #[doc = "Enable CLKOUT clock source update"]
     #[inline(always)]
     pub const fn set_ena(&mut self, val: super::vals::UenEna) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
 }
 impl Default for Clkoutuen {
@@ -187,13 +187,13 @@ impl Irqlatency {
     #[must_use]
     #[inline(always)]
     pub const fn latency(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "8-bit latency value"]
     #[inline(always)]
     pub const fn set_latency(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Irqlatency {
@@ -224,13 +224,13 @@ impl Mainclksel {
     #[must_use]
     #[inline(always)]
     pub const fn sel(&self) -> super::vals::MainclkselSel {
-        let val = (self.0 >> 0usize) & 0x03;
+        let val = self.0 & 0x03;
         super::vals::MainclkselSel::from_bits(val as u8)
     }
     #[doc = "Clock source for main clock"]
     #[inline(always)]
     pub const fn set_sel(&mut self, val: super::vals::MainclkselSel) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        self.0 = (self.0 & !0x03) | (((val.to_bits() as u32) & 0x03));
     }
 }
 impl Default for Mainclksel {
@@ -261,13 +261,13 @@ impl Mainclkuen {
     #[must_use]
     #[inline(always)]
     pub const fn ena(&self) -> super::vals::UenEna {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::UenEna::from_bits(val as u8)
     }
     #[doc = "Enable main clock source update"]
     #[inline(always)]
     pub const fn set_ena(&mut self, val: super::vals::UenEna) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
 }
 impl Default for Mainclkuen {
@@ -298,13 +298,13 @@ impl Nmisrc {
     #[must_use]
     #[inline(always)]
     pub const fn irqno(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x1f;
+        let val = self.0 & 0x1f;
         val as u8
     }
     #[doc = "The IRQ number of the interrupt that acts as the Non-Maskable Interrupt (NMI) if bit 31 is 1. See Table 58 for the list of interrupt sources and their IRQ numbers."]
     #[inline(always)]
     pub const fn set_irqno(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
+        self.0 = (self.0 & !0x1f) | (((val as u32) & 0x1f));
     }
     #[doc = "Write a 1 to this bit to enable the Non-Maskable Interrupt (NMI) source selected by bits 4:0."]
     #[must_use]
@@ -353,13 +353,13 @@ impl Pdcfg {
     #[must_use]
     #[inline(always)]
     pub const fn ircout_pd(&self) -> super::vals::PdCfg {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::PdCfg::from_bits(val as u8)
     }
     #[doc = "IRC oscillator output wake-up configuration"]
     #[inline(always)]
     pub const fn set_ircout_pd(&mut self, val: super::vals::PdCfg) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "IRC oscillator power-down wake-up configuration"]
     #[must_use]
@@ -575,13 +575,13 @@ impl Pintsel {
     #[must_use]
     #[inline(always)]
     pub const fn intpin(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x3f;
+        let val = self.0 & 0x3f;
         val as u8
     }
     #[doc = "Pin number select for pin interrupt. (PIO0_0 to PIO0_23 correspond to numbers 0 to 23 and PIO1_0 to PIO1_31 correspond to numbers 24 to 55)."]
     #[inline(always)]
     pub const fn set_intpin(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x3f << 0usize)) | (((val as u32) & 0x3f) << 0usize);
+        self.0 = (self.0 & !0x3f) | (((val as u32) & 0x3f));
     }
 }
 impl Default for Pintsel {
@@ -613,7 +613,7 @@ impl Pioporcap0 {
     #[inline(always)]
     pub const fn pio(&self, n: usize) -> bool {
         assert!(n < 24usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -621,7 +621,7 @@ impl Pioporcap0 {
     #[inline(always)]
     pub const fn set_pio(&mut self, n: usize, val: bool) {
         assert!(n < 24usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -704,7 +704,7 @@ impl Pioporcap1 {
     #[inline(always)]
     pub const fn pio(&self, n: usize) -> bool {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -712,7 +712,7 @@ impl Pioporcap1 {
     #[inline(always)]
     pub const fn set_pio(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -810,13 +810,13 @@ impl Presetctrl {
     #[must_use]
     #[inline(always)]
     pub const fn ssp0_rst_n(&self) -> super::vals::RstN {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::RstN::from_bits(val as u8)
     }
     #[doc = "SSP0 reset control"]
     #[inline(always)]
     pub const fn set_ssp0_rst_n(&mut self, val: super::vals::RstN) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "I2C reset control"]
     #[must_use]
@@ -879,13 +879,13 @@ impl Sspclkdiv {
     #[must_use]
     #[inline(always)]
     pub const fn div(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "SPI0_PCLK clock divider values. 0: System clock disabled. 1: Divide by 1. to 255: Divide by 255."]
     #[inline(always)]
     pub const fn set_div(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Sspclkdiv {
@@ -917,7 +917,7 @@ impl Starterp0 {
     #[inline(always)]
     pub const fn pint(&self, n: usize) -> bool {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -925,7 +925,7 @@ impl Starterp0 {
     #[inline(always)]
     pub const fn set_pint(&mut self, n: usize, val: bool) {
         assert!(n < 8usize);
-        let offs = 0usize + n * 1usize;
+        let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
 }
@@ -1145,7 +1145,7 @@ impl Sysahbclkctrl {
     #[inline(always)]
     pub const fn ct16b(&self, n: usize) -> bool {
         assert!(n < 2usize);
-        let offs = 7usize + n * 1usize;
+        let offs = 7usize + n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -1153,7 +1153,7 @@ impl Sysahbclkctrl {
     #[inline(always)]
     pub const fn set_ct16b(&mut self, n: usize, val: bool) {
         assert!(n < 2usize);
-        let offs = 7usize + n * 1usize;
+        let offs = 7usize + n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Enables clock for 32-bit counter/timer 0."]
@@ -1161,7 +1161,7 @@ impl Sysahbclkctrl {
     #[inline(always)]
     pub const fn ct32b(&self, n: usize) -> bool {
         assert!(n < 2usize);
-        let offs = 9usize + n * 1usize;
+        let offs = 9usize + n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -1169,7 +1169,7 @@ impl Sysahbclkctrl {
     #[inline(always)]
     pub const fn set_ct32b(&mut self, n: usize, val: bool) {
         assert!(n < 2usize);
-        let offs = 9usize + n * 1usize;
+        let offs = 9usize + n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Enables clock for SSP0."]
@@ -1265,7 +1265,7 @@ impl Sysahbclkctrl {
     #[inline(always)]
     pub const fn groupint(&self, n: usize) -> bool {
         assert!(n < 2usize);
-        let offs = 23usize + n * 1usize;
+        let offs = 23usize + n;
         let val = (self.0 >> offs) & 0x01;
         val != 0
     }
@@ -1273,7 +1273,7 @@ impl Sysahbclkctrl {
     #[inline(always)]
     pub const fn set_groupint(&mut self, n: usize, val: bool) {
         assert!(n < 2usize);
-        let offs = 23usize + n * 1usize;
+        let offs = 23usize + n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Enables SRAM1 block at address 0x2000 0000. See Section 3.1 for availability of this bit."]
@@ -1375,13 +1375,13 @@ impl Sysahbclkdiv {
     #[must_use]
     #[inline(always)]
     pub const fn div(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "System AHB clock divider values 0: System clock disabled. 1: Divide by 1. to 255: Divide by 255."]
     #[inline(always)]
     pub const fn set_div(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Sysahbclkdiv {
@@ -1412,13 +1412,13 @@ impl Sysmemremap {
     #[must_use]
     #[inline(always)]
     pub const fn map(&self) -> super::vals::Map {
-        let val = (self.0 >> 0usize) & 0x03;
+        let val = self.0 & 0x03;
         super::vals::Map::from_bits(val as u8)
     }
     #[doc = "System memory remap. Value 0x3 is reserved."]
     #[inline(always)]
     pub const fn set_map(&mut self, val: super::vals::Map) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        self.0 = (self.0 & !0x03) | (((val.to_bits() as u32) & 0x03));
     }
 }
 impl Default for Sysmemremap {
@@ -1449,13 +1449,13 @@ impl Sysoscctrl {
     #[must_use]
     #[inline(always)]
     pub const fn bypass(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Bypass system oscillator"]
     #[inline(always)]
     pub const fn set_bypass(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Determines frequency range for Low-power oscillator."]
     #[must_use]
@@ -1504,13 +1504,13 @@ impl Syspllclksel {
     #[must_use]
     #[inline(always)]
     pub const fn sel(&self) -> super::vals::PllclkselSel {
-        let val = (self.0 >> 0usize) & 0x03;
+        let val = self.0 & 0x03;
         super::vals::PllclkselSel::from_bits(val as u8)
     }
     #[doc = "System PLL clock source"]
     #[inline(always)]
     pub const fn set_sel(&mut self, val: super::vals::PllclkselSel) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        self.0 = (self.0 & !0x03) | (((val.to_bits() as u32) & 0x03));
     }
 }
 impl Default for Syspllclksel {
@@ -1541,13 +1541,13 @@ impl Syspllclkuen {
     #[must_use]
     #[inline(always)]
     pub const fn ena(&self) -> super::vals::UenEna {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::UenEna::from_bits(val as u8)
     }
     #[doc = "Enable system PLL clock source update"]
     #[inline(always)]
     pub const fn set_ena(&mut self, val: super::vals::UenEna) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
 }
 impl Default for Syspllclkuen {
@@ -1578,13 +1578,13 @@ impl Syspllctrl {
     #[must_use]
     #[inline(always)]
     pub const fn msel(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x1f;
+        let val = self.0 & 0x1f;
         val as u8
     }
     #[doc = "Feedback divider value. The division value M is the programmed MSEL value + 1. 00000: Division ratio M = 1 to 11111: Division ratio M = 32"]
     #[inline(always)]
     pub const fn set_msel(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
+        self.0 = (self.0 & !0x1f) | (((val as u32) & 0x1f));
     }
     #[doc = "Post divider ratio P. The division ratio is 2 x P."]
     #[must_use]
@@ -1633,13 +1633,13 @@ impl Syspllstat {
     #[must_use]
     #[inline(always)]
     pub const fn lock(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "PLL lock status"]
     #[inline(always)]
     pub const fn set_lock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
 }
 impl Default for Syspllstat {
@@ -1670,13 +1670,13 @@ impl Sysrststat {
     #[must_use]
     #[inline(always)]
     pub const fn por(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "POR reset status"]
     #[inline(always)]
     pub const fn set_por(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "External reset status"]
     #[must_use]
@@ -1767,13 +1767,13 @@ impl Systckcal {
     #[must_use]
     #[inline(always)]
     pub const fn cal(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x03ff_ffff;
-        val as u32
+        
+        self.0 & 0x03ff_ffff
     }
     #[doc = "System tick timer calibration value"]
     #[inline(always)]
     pub const fn set_cal(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x03ff_ffff << 0usize)) | (((val as u32) & 0x03ff_ffff) << 0usize);
+        self.0 = (self.0 & !0x03ff_ffff) | ((val & 0x03ff_ffff));
     }
 }
 impl Default for Systckcal {
@@ -1804,13 +1804,13 @@ impl Uartclkdiv {
     #[must_use]
     #[inline(always)]
     pub const fn div(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "UART_PCLK clock divider values 0: Disable UART_PCLK. 1: Divide by 1. to 255: Divide by 255."]
     #[inline(always)]
     pub const fn set_div(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Uartclkdiv {
@@ -1841,13 +1841,13 @@ impl Usbclkctrl {
     #[must_use]
     #[inline(always)]
     pub const fn ap_clk(&self) -> super::vals::ApClk {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::ApClk::from_bits(val as u8)
     }
     #[doc = "USB need_clock signal control"]
     #[inline(always)]
     pub const fn set_ap_clk(&mut self, val: super::vals::ApClk) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "USB need_clock polarity for triggering the USB wake-up interrupt"]
     #[must_use]
@@ -1896,13 +1896,13 @@ impl Usbclkdiv {
     #[must_use]
     #[inline(always)]
     pub const fn div(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "USB clock divider values 0: Disable USB clock. 1: Divide by 1. to 255: Divide by 255."]
     #[inline(always)]
     pub const fn set_div(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Usbclkdiv {
@@ -1933,13 +1933,13 @@ impl Usbclksel {
     #[must_use]
     #[inline(always)]
     pub const fn sel(&self) -> super::vals::UsbclkselSel {
-        let val = (self.0 >> 0usize) & 0x03;
+        let val = self.0 & 0x03;
         super::vals::UsbclkselSel::from_bits(val as u8)
     }
     #[doc = "USB clock source. Values 0x2 and 0x3 are reserved."]
     #[inline(always)]
     pub const fn set_sel(&mut self, val: super::vals::UsbclkselSel) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        self.0 = (self.0 & !0x03) | (((val.to_bits() as u32) & 0x03));
     }
 }
 impl Default for Usbclksel {
@@ -1970,13 +1970,13 @@ impl Usbclkst {
     #[must_use]
     #[inline(always)]
     pub const fn need_clkst(&self) -> super::vals::NeedClkst {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::NeedClkst::from_bits(val as u8)
     }
     #[doc = "USB need_clock signal status"]
     #[inline(always)]
     pub const fn set_need_clkst(&mut self, val: super::vals::NeedClkst) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
 }
 impl Default for Usbclkst {
@@ -2007,13 +2007,13 @@ impl Usbclkuen {
     #[must_use]
     #[inline(always)]
     pub const fn ena(&self) -> super::vals::UenEna {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::UenEna::from_bits(val as u8)
     }
     #[doc = "Enable USB clock source update"]
     #[inline(always)]
     pub const fn set_ena(&mut self, val: super::vals::UenEna) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
 }
 impl Default for Usbclkuen {
@@ -2044,13 +2044,13 @@ impl Usbpllclksel {
     #[must_use]
     #[inline(always)]
     pub const fn sel(&self) -> super::vals::PllclkselSel {
-        let val = (self.0 >> 0usize) & 0x03;
+        let val = self.0 & 0x03;
         super::vals::PllclkselSel::from_bits(val as u8)
     }
     #[doc = "USB PLL clock source"]
     #[inline(always)]
     pub const fn set_sel(&mut self, val: super::vals::PllclkselSel) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        self.0 = (self.0 & !0x03) | (((val.to_bits() as u32) & 0x03));
     }
 }
 impl Default for Usbpllclksel {
@@ -2081,13 +2081,13 @@ impl Usbpllclkuen {
     #[must_use]
     #[inline(always)]
     pub const fn ena(&self) -> super::vals::UenEna {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::UenEna::from_bits(val as u8)
     }
     #[doc = "Enable USB PLL clock source update"]
     #[inline(always)]
     pub const fn set_ena(&mut self, val: super::vals::UenEna) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
 }
 impl Default for Usbpllclkuen {
@@ -2118,13 +2118,13 @@ impl Usbpllctrl {
     #[must_use]
     #[inline(always)]
     pub const fn msel(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x1f;
+        let val = self.0 & 0x1f;
         val as u8
     }
     #[doc = "Feedback divider value. The division value M is the programmed MSEL value + 1. 00000: Division ratio M = 1 to 11111: Division ratio M = 32"]
     #[inline(always)]
     pub const fn set_msel(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
+        self.0 = (self.0 & !0x1f) | (((val as u32) & 0x1f));
     }
     #[doc = "Post divider ratio P. The division ratio is 2 x P."]
     #[must_use]
@@ -2173,13 +2173,13 @@ impl Usbpllstat {
     #[must_use]
     #[inline(always)]
     pub const fn lock(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "PLL lock status"]
     #[inline(always)]
     pub const fn set_lock(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
 }
 impl Default for Usbpllstat {
@@ -2210,13 +2210,13 @@ impl Wdtoscctrl {
     #[must_use]
     #[inline(always)]
     pub const fn divsel(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x1f;
+        let val = self.0 & 0x1f;
         val as u8
     }
     #[doc = "Select divider for Fclkana. wdt_osc_clk = Fclkana/ (2 x (1 + DIVSEL)) 00000: 2 x (1 + DIVSEL) = 2 00001: 2 x (1 + DIVSEL) = 4 to 11111: 2 x (1 + DIVSEL) = 64"]
     #[inline(always)]
     pub const fn set_divsel(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x1f << 0usize)) | (((val as u32) & 0x1f) << 0usize);
+        self.0 = (self.0 & !0x1f) | (((val as u32) & 0x1f));
     }
     #[doc = "Select watchdog oscillator analog output frequency (Fclkana)."]
     #[must_use]

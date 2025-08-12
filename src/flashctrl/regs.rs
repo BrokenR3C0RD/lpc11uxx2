@@ -7,13 +7,13 @@ impl Eemssig {
     #[must_use]
     #[inline(always)]
     pub const fn data_sig(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0xffff;
+        let val = self.0 & 0xffff;
         val as u16
     }
     #[doc = "BIST 16-bit signature calculated from only the data bytes"]
     #[inline(always)]
     pub const fn set_data_sig(&mut self, val: u16) {
-        self.0 = (self.0 & !(0xffff << 0usize)) | (((val as u32) & 0xffff) << 0usize);
+        self.0 = (self.0 & !0xffff) | (((val as u32) & 0xffff));
     }
     #[doc = "BIST 16-bit signature calculated from only the parity bits of the data bytes"]
     #[must_use]
@@ -62,13 +62,13 @@ impl Eemsstart {
     #[must_use]
     #[inline(always)]
     pub const fn starta(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x3fff;
+        let val = self.0 & 0x3fff;
         val as u16
     }
     #[doc = "BIST start address: Bit 0 is fixed zero since only even addresses are allowed."]
     #[inline(always)]
     pub const fn set_starta(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x3fff << 0usize)) | (((val as u32) & 0x3fff) << 0usize);
+        self.0 = (self.0 & !0x3fff) | (((val as u32) & 0x3fff));
     }
 }
 impl Default for Eemsstart {
@@ -99,13 +99,13 @@ impl Eemsstop {
     #[must_use]
     #[inline(always)]
     pub const fn stopa(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x3fff;
+        let val = self.0 & 0x3fff;
         val as u16
     }
     #[doc = "BIST stop address: Bit 0 is fixed zero since only even addresses are allowed."]
     #[inline(always)]
     pub const fn set_stopa(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x3fff << 0usize)) | (((val as u32) & 0x3fff) << 0usize);
+        self.0 = (self.0 & !0x3fff) | (((val as u32) & 0x3fff));
     }
     #[doc = "BIST device select bit 0: the BIST signature is generated over the total memory space. Singe pages are interleaved over the EEPROM devices when multiple devices are used, the signature is generated over memory of multiple devices. 1: the BIST signature is generated only over a memory range located on a single EEPROM device. Therefore the internal address generation is done such that the address' CS bits are kept stable to select only the same device. The address' MSB and LSB bits are used to step through the memory range specified by the start and stop address fields. Note: if this bit is set the start and stop address fields must be programmed such that they both address the same EEPROM device. Therefore the address' CS bits in both the start and stop address must be the same."]
     #[must_use]
@@ -168,13 +168,13 @@ impl Flashcfg {
     #[must_use]
     #[inline(always)]
     pub const fn flashtim(&self) -> super::vals::Flashtim {
-        let val = (self.0 >> 0usize) & 0x03;
+        let val = self.0 & 0x03;
         super::vals::Flashtim::from_bits(val as u8)
     }
     #[doc = "Flash memory access time. FLASHTIM +1 is equal to the number of system clocks used for flash access."]
     #[inline(always)]
     pub const fn set_flashtim(&mut self, val: super::vals::Flashtim) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        self.0 = (self.0 & !0x03) | (((val.to_bits() as u32) & 0x03));
     }
 }
 impl Default for Flashcfg {
@@ -205,13 +205,13 @@ impl Fmsstart {
     #[must_use]
     #[inline(always)]
     pub const fn start(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0001_ffff;
-        val as u32
+        
+        self.0 & 0x0001_ffff
     }
     #[doc = "Signature generation start address (corresponds to AHB byte address bits\\[20:4\\])."]
     #[inline(always)]
     pub const fn set_start(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
+        self.0 = (self.0 & !0x0001_ffff) | ((val & 0x0001_ffff));
     }
 }
 impl Default for Fmsstart {
@@ -242,13 +242,13 @@ impl Fmsstop {
     #[must_use]
     #[inline(always)]
     pub const fn stop(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x0001_ffff;
-        val as u32
+        
+        self.0 & 0x0001_ffff
     }
     #[doc = "BIST stop address divided by 16 (corresponds to AHB byte address \\[20:4\\])."]
     #[inline(always)]
     pub const fn set_stop(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x0001_ffff << 0usize)) | (((val as u32) & 0x0001_ffff) << 0usize);
+        self.0 = (self.0 & !0x0001_ffff) | ((val & 0x0001_ffff));
     }
     #[doc = "Start control bit for signature generation."]
     #[must_use]

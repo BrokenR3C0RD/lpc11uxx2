@@ -7,13 +7,13 @@ impl Acr {
     #[must_use]
     #[inline(always)]
     pub const fn start(&self) -> super::vals::Start {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::Start::from_bits(val as u8)
     }
     #[doc = "This bit is automatically cleared after auto-baud completion."]
     #[inline(always)]
     pub const fn set_start(&mut self, val: super::vals::Start) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "Auto-baud mode select bit."]
     #[must_use]
@@ -104,13 +104,13 @@ impl Dll {
     #[must_use]
     #[inline(always)]
     pub const fn dllsb(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "The USART Divisor Latch LSB Register, along with the DLM register, determines the baud rate of the USART."]
     #[inline(always)]
     pub const fn set_dllsb(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Dll {
@@ -139,13 +139,13 @@ impl Dlm {
     #[must_use]
     #[inline(always)]
     pub const fn dlmsb(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "The USART Divisor Latch MSB Register, along with the DLL register, determines the baud rate of the USART."]
     #[inline(always)]
     pub const fn set_dlmsb(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Dlm {
@@ -174,13 +174,13 @@ impl Fcr {
     #[must_use]
     #[inline(always)]
     pub const fn fifoen(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "FIFO enable"]
     #[inline(always)]
     pub const fn set_fifoen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "RX FIFO Reset"]
     #[must_use]
@@ -257,13 +257,13 @@ impl Fdr {
     #[must_use]
     #[inline(always)]
     pub const fn divaddval(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x0f;
+        let val = self.0 & 0x0f;
         val as u8
     }
     #[doc = "Baud rate generation pre-scaler divisor value. If this field is 0, fractional baud rate generator will not impact the USART baud rate."]
     #[inline(always)]
     pub const fn set_divaddval(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x0f << 0usize)) | (((val as u32) & 0x0f) << 0usize);
+        self.0 = (self.0 & !0x0f) | (((val as u32) & 0x0f));
     }
     #[doc = "Baud rate pre-scaler multiplier value. This field must be greater or equal 1 for USART to operate properly, regardless of whether the fractional baud rate generator is used or not."]
     #[must_use]
@@ -312,13 +312,13 @@ impl Hden {
     #[must_use]
     #[inline(always)]
     pub const fn hden(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Half-duplex mode enable"]
     #[inline(always)]
     pub const fn set_hden(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
 }
 impl Default for Hden {
@@ -347,13 +347,13 @@ impl Icr {
     #[must_use]
     #[inline(always)]
     pub const fn irdaen(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "IrDA mode enable"]
     #[inline(always)]
     pub const fn set_irdaen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Serial input inverter"]
     #[must_use]
@@ -430,13 +430,13 @@ impl Ier {
     #[must_use]
     #[inline(always)]
     pub const fn rbrinten(&self) -> super::vals::Rbrinten {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::Rbrinten::from_bits(val as u8)
     }
     #[doc = "RBR Interrupt Enable. Enables the Receive Data Available interrupt. It also controls the Character Receive Time-out interrupt."]
     #[inline(always)]
     pub const fn set_rbrinten(&mut self, val: super::vals::Rbrinten) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "THRE Interrupt Enable. Enables the THRE interrupt. The status of this interrupt can be read from LSR\\[5\\]."]
     #[must_use]
@@ -541,13 +541,13 @@ impl Iir {
     #[must_use]
     #[inline(always)]
     pub const fn intstatus(&self) -> super::vals::Intstatus {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::Intstatus::from_bits(val as u8)
     }
     #[doc = "Interrupt status. Note that IIR\\[0\\] is active low. The pending interrupt can be determined by evaluating IIR\\[3:1\\]."]
     #[inline(always)]
     pub const fn set_intstatus(&mut self, val: super::vals::Intstatus) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "Interrupt identification. IER\\[3:1\\] identifies an interrupt corresponding to the USART Rx FIFO. All other values of IER\\[3:1\\] not listed below are reserved."]
     #[must_use]
@@ -638,13 +638,13 @@ impl Lcr {
     #[must_use]
     #[inline(always)]
     pub const fn wls(&self) -> super::vals::Wls {
-        let val = (self.0 >> 0usize) & 0x03;
+        let val = self.0 & 0x03;
         super::vals::Wls::from_bits(val as u8)
     }
     #[doc = "Word Length Select"]
     #[inline(always)]
     pub const fn set_wls(&mut self, val: super::vals::Wls) {
-        self.0 = (self.0 & !(0x03 << 0usize)) | (((val.to_bits() as u32) & 0x03) << 0usize);
+        self.0 = (self.0 & !0x03) | (((val.to_bits() as u32) & 0x03));
     }
     #[doc = "Stop Bit Select"]
     #[must_use]
@@ -749,13 +749,13 @@ impl Lsr {
     #[must_use]
     #[inline(always)]
     pub const fn rdr(&self) -> super::vals::Rdr {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::Rdr::from_bits(val as u8)
     }
     #[doc = "Receiver Data Ready:LSR\\[0\\] is set when the RBR holds an unread character and is cleared when the USART RBR FIFO is empty."]
     #[inline(always)]
     pub const fn set_rdr(&mut self, val: super::vals::Rdr) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "Overrun Error. The overrun error condition is set as soon as it occurs. A LSR read clears LSR\\[1\\]. LSR\\[1\\] is set when USART RSR has a new character assembled and the USART RBR FIFO is full. In this case, the USART RBR FIFO will not be overwritten and the character in the USART RSR will be lost."]
     #[must_use]
@@ -902,13 +902,13 @@ impl Mcr {
     #[must_use]
     #[inline(always)]
     pub const fn dtrctrl(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Source for modem output pin DTR. This bit reads as 0 when modem loopback mode is active."]
     #[inline(always)]
     pub const fn set_dtrctrl(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Source for modem output pin RTS. This bit reads as 0 when modem loopback mode is active."]
     #[must_use]
@@ -999,13 +999,13 @@ impl Msr {
     #[must_use]
     #[inline(always)]
     pub const fn dcts(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Delta CTS. Set upon state change of input CTS. Cleared on an MSR read."]
     #[inline(always)]
     pub const fn set_dcts(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Delta DSR. Set upon state change of input DSR. Cleared on an MSR read."]
     #[must_use]
@@ -1207,13 +1207,13 @@ impl Rbr {
     #[must_use]
     #[inline(always)]
     pub const fn rbr(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "The USART Receiver Buffer Register contains the oldest received byte in the USART RX FIFO."]
     #[inline(always)]
     pub const fn set_rbr(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Rbr {
@@ -1242,13 +1242,13 @@ impl Rs485adrmatch {
     #[must_use]
     #[inline(always)]
     pub const fn adrmatch(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "Contains the address match value."]
     #[inline(always)]
     pub const fn set_adrmatch(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Rs485adrmatch {
@@ -1279,13 +1279,13 @@ impl Rs485ctrl {
     #[must_use]
     #[inline(always)]
     pub const fn nmmen(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "NMM enable."]
     #[inline(always)]
     pub const fn set_nmmen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Receiver enable."]
     #[must_use]
@@ -1390,13 +1390,13 @@ impl Rs485dly {
     #[must_use]
     #[inline(always)]
     pub const fn dly(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "Contains the direction control (RTS or DTR) delay value. This register works in conjunction with an 8-bit counter."]
     #[inline(always)]
     pub const fn set_dly(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Rs485dly {
@@ -1427,13 +1427,13 @@ impl Scictrl {
     #[must_use]
     #[inline(always)]
     pub const fn scien(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Smart Card Interface Enable."]
     #[inline(always)]
     pub const fn set_scien(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "NACK response disable. Only applicable in T=0."]
     #[must_use]
@@ -1524,13 +1524,13 @@ impl Scr {
     #[must_use]
     #[inline(always)]
     pub const fn pad(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "A readable, writable byte."]
     #[inline(always)]
     pub const fn set_pad(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Scr {
@@ -1559,13 +1559,13 @@ impl Syncctrl {
     #[must_use]
     #[inline(always)]
     pub const fn sync(&self) -> bool {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         val != 0
     }
     #[doc = "Enables synchronous mode."]
     #[inline(always)]
     pub const fn set_sync(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
     }
     #[doc = "Clock source select."]
     #[must_use]
@@ -1719,13 +1719,13 @@ impl Thr {
     #[must_use]
     #[inline(always)]
     pub const fn thr(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "Writing to the USART Transmit Holding Register causes the data to be stored in the USART transmit FIFO. The byte will be sent when it is the oldest byte in the FIFO and the transmitter is available."]
     #[inline(always)]
     pub const fn set_thr(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Thr {

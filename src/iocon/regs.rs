@@ -16,7 +16,7 @@ impl Port0 {
     #[inline(always)]
     pub const fn p(self, n: usize) -> crate::common::Reg<Pio, crate::common::RW> {
         assert!(n < 24usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x0usize + n * 4usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(n * 4usize) as _) }
     }
 }
 #[derive(Copy, Clone, Eq, PartialEq)]
@@ -37,7 +37,7 @@ impl Port1 {
     #[inline(always)]
     pub const fn p(self, n: usize) -> crate::common::Reg<Pio, crate::common::RW> {
         assert!(n < 32usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x0usize + n * 4usize) as _) }
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(n * 4usize) as _) }
     }
 }
 #[repr(transparent)]
@@ -48,13 +48,13 @@ impl Pio {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         val as u8
     }
     #[doc = "Selects pin function"]
     #[inline(always)]
     pub const fn set_func(&mut self, val: u8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -187,13 +187,13 @@ impl Pio0_0 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_0 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_0::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_0) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -284,13 +284,13 @@ impl Pio0_1 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_1 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_1::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_1) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -381,13 +381,13 @@ impl Pio0_10 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_10 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_10::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_10) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -478,13 +478,13 @@ impl Pio0_11 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_11 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_11::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_11) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -603,13 +603,13 @@ impl Pio0_12 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_12 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_12::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_12) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -728,13 +728,13 @@ impl Pio0_13 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_13 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_13::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_13) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -853,13 +853,13 @@ impl Pio0_14 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_14 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_14::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_14) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -978,13 +978,13 @@ impl Pio0_15 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_15 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_15::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_15) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -1103,13 +1103,13 @@ impl Pio0_16 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_16 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_16::from_bits(val as u8)
     }
     #[doc = "Selects pin function. This pin functions as WAKEUP pin if the LPC11Uxx is in Deep power-down mode regardless of the value of FUNC. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_16) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -1228,13 +1228,13 @@ impl Pio0_17 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_17 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_17::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_17) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -1325,13 +1325,13 @@ impl Pio0_18 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_18 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_18::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_18) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -1422,13 +1422,13 @@ impl Pio0_19 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_19 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_19::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_19) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -1519,13 +1519,13 @@ impl Pio0_2 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_2 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_2::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_2) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -1616,13 +1616,13 @@ impl Pio0_20 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_20 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_20::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_20) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -1713,13 +1713,13 @@ impl Pio0_21 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_21 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_21::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_21) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -1810,13 +1810,13 @@ impl Pio0_22 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_22 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_22::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_22) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -1935,13 +1935,13 @@ impl Pio0_23 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_23 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_23::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_23) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -2060,13 +2060,13 @@ impl Pio0_3 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_3 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_3::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_3) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -2157,13 +2157,13 @@ impl Pio0_4 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_4 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_4::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_4) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects I2C mode (see Section 7.3.8). Select Standard mode (I2CMODE = 00, default) or Standard I/O functionality (I2CMODE = 01) if the pin function is GPIO (FUNC = 000)."]
     #[must_use]
@@ -2212,13 +2212,13 @@ impl Pio0_5 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_5 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_5::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_5) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects I2C mode (see Section 7.3.8). Select Standard mode (I2CMODE = 00, default) or Standard I/O functionality (I2CMODE = 01) if the pin function is GPIO (FUNC = 000)."]
     #[must_use]
@@ -2267,13 +2267,13 @@ impl Pio0_6 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_6 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_6::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_6) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -2364,13 +2364,13 @@ impl Pio0_7 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_7 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_7::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_7) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -2461,13 +2461,13 @@ impl Pio0_8 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_8 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_8::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -2558,13 +2558,13 @@ impl Pio0_9 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio0_9 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio0_9::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio0_9) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -2655,13 +2655,13 @@ impl Pio1_0 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_0 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_0::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_0) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -2752,13 +2752,13 @@ impl Pio1_1 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_1 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_1::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_1) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -2849,13 +2849,13 @@ impl Pio1_10 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_10 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_10::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x1 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_10) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -2946,13 +2946,13 @@ impl Pio1_11 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_11 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_11::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x1 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_11) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -3043,13 +3043,13 @@ impl Pio1_12 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_12 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_12::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x1 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_12) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -3140,13 +3140,13 @@ impl Pio1_13 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_13 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_13::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_13) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -3237,13 +3237,13 @@ impl Pio1_14 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_14 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_14::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_14) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -3334,13 +3334,13 @@ impl Pio1_15 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_15 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_15::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_15) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -3431,13 +3431,13 @@ impl Pio1_16 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_16 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_16::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_16) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -3528,13 +3528,13 @@ impl Pio1_17 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_17 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_17::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_17) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -3625,13 +3625,13 @@ impl Pio1_18 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_18 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_18::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_18) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -3722,13 +3722,13 @@ impl Pio1_19 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_19 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_19::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_19) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -3819,13 +3819,13 @@ impl Pio1_2 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_2 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_2::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_2) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -3916,13 +3916,13 @@ impl Pio1_20 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_20 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_20::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_20) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4013,13 +4013,13 @@ impl Pio1_21 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_21 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_21::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_21) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4110,13 +4110,13 @@ impl Pio1_22 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_22 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_22::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_22) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4207,13 +4207,13 @@ impl Pio1_23 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_23 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_23::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_23) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4304,13 +4304,13 @@ impl Pio1_24 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_24 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_24::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_24) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4401,13 +4401,13 @@ impl Pio1_25 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_25 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_25::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_25) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4498,13 +4498,13 @@ impl Pio1_26 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_26 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_26::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_26) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4595,13 +4595,13 @@ impl Pio1_27 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_27 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_27::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_27) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4692,13 +4692,13 @@ impl Pio1_28 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_28 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_28::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_28) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4789,13 +4789,13 @@ impl Pio1_29 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_29 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_29::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_29) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4886,13 +4886,13 @@ impl Pio1_3 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_3 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_3::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_3) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -4983,13 +4983,13 @@ impl Pio1_31 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_31 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_31::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x1 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_31) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -5080,13 +5080,13 @@ impl Pio1_4 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_4 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_4::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_4) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -5177,13 +5177,13 @@ impl Pio1_5 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_5 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_5::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_5) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -5274,13 +5274,13 @@ impl Pio1_6 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_6 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_6::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_6) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -5371,13 +5371,13 @@ impl Pio1_7 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_7 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_7::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_7) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -5468,13 +5468,13 @@ impl Pio1_8 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_8 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_8::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x1 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_8) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]
@@ -5565,13 +5565,13 @@ impl Pio1_9 {
     #[must_use]
     #[inline(always)]
     pub const fn func(&self) -> super::vals::FuncPio1_9 {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::FuncPio1_9::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x1 to 0x7 are reserved."]
     #[inline(always)]
     pub const fn set_func(&mut self, val: super::vals::FuncPio1_9) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
     #[must_use]

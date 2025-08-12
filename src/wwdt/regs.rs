@@ -7,13 +7,13 @@ impl Clksel {
     #[must_use]
     #[inline(always)]
     pub const fn clksel(&self) -> super::vals::Clksel {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::Clksel::from_bits(val as u8)
     }
     #[doc = "Selects source of WDT clock"]
     #[inline(always)]
     pub const fn set_clksel(&mut self, val: super::vals::Clksel) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "If this bit is set to one writing to this register does not affect bit 0. The clock source can only be changed by first clearing this bit, then writing the new value of bit 0."]
     #[must_use]
@@ -62,13 +62,13 @@ impl Feed {
     #[must_use]
     #[inline(always)]
     pub const fn feed(&self) -> u8 {
-        let val = (self.0 >> 0usize) & 0xff;
+        let val = self.0 & 0xff;
         val as u8
     }
     #[doc = "Feed value should be 0xAA followed by 0x55."]
     #[inline(always)]
     pub const fn set_feed(&mut self, val: u8) {
-        self.0 = (self.0 & !(0xff << 0usize)) | (((val as u32) & 0xff) << 0usize);
+        self.0 = (self.0 & !0xff) | (((val as u32) & 0xff));
     }
 }
 impl Default for Feed {
@@ -97,13 +97,13 @@ impl Mod {
     #[must_use]
     #[inline(always)]
     pub const fn wden(&self) -> super::vals::Wden {
-        let val = (self.0 >> 0usize) & 0x01;
+        let val = self.0 & 0x01;
         super::vals::Wden::from_bits(val as u8)
     }
     #[doc = "Watchdog enable bit. Once this bit has been written with a 1 it cannot be rewritten with a 0."]
     #[inline(always)]
     pub const fn set_wden(&mut self, val: super::vals::Wden) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "Watchdog reset enable bit. Once this bit has been written with a 1 it cannot be rewritten with a 0."]
     #[must_use]
@@ -208,13 +208,13 @@ impl Tc {
     #[must_use]
     #[inline(always)]
     pub const fn count(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x00ff_ffff;
-        val as u32
+        
+        self.0 & 0x00ff_ffff
     }
     #[doc = "Watchdog time-out value."]
     #[inline(always)]
     pub const fn set_count(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
+        self.0 = (self.0 & !0x00ff_ffff) | ((val & 0x00ff_ffff));
     }
 }
 impl Default for Tc {
@@ -243,13 +243,13 @@ impl Tv {
     #[must_use]
     #[inline(always)]
     pub const fn count(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x00ff_ffff;
-        val as u32
+        
+        self.0 & 0x00ff_ffff
     }
     #[doc = "Counter timer value."]
     #[inline(always)]
     pub const fn set_count(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
+        self.0 = (self.0 & !0x00ff_ffff) | ((val & 0x00ff_ffff));
     }
 }
 impl Default for Tv {
@@ -278,13 +278,13 @@ impl Warnint {
     #[must_use]
     #[inline(always)]
     pub const fn warnint(&self) -> u16 {
-        let val = (self.0 >> 0usize) & 0x03ff;
+        let val = self.0 & 0x03ff;
         val as u16
     }
     #[doc = "Watchdog warning interrupt compare value."]
     #[inline(always)]
     pub const fn set_warnint(&mut self, val: u16) {
-        self.0 = (self.0 & !(0x03ff << 0usize)) | (((val as u32) & 0x03ff) << 0usize);
+        self.0 = (self.0 & !0x03ff) | (((val as u32) & 0x03ff));
     }
 }
 impl Default for Warnint {
@@ -315,13 +315,13 @@ impl Window {
     #[must_use]
     #[inline(always)]
     pub const fn window(&self) -> u32 {
-        let val = (self.0 >> 0usize) & 0x00ff_ffff;
-        val as u32
+        
+        self.0 & 0x00ff_ffff
     }
     #[doc = "Watchdog window value."]
     #[inline(always)]
     pub const fn set_window(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x00ff_ffff << 0usize)) | (((val as u32) & 0x00ff_ffff) << 0usize);
+        self.0 = (self.0 & !0x00ff_ffff) | ((val & 0x00ff_ffff));
     }
 }
 impl Default for Window {

@@ -31,4 +31,5 @@ form -i lib.rs -o src
 
 cargo fmt
 cargo check
+cargo clippy --fix
 cargo doc --features rt,defmt

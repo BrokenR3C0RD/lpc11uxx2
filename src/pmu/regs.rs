@@ -19,13 +19,13 @@ impl Gpreg4 {
     #[must_use]
     #[inline(always)]
     pub const fn gpdata(&self) -> u32 {
-        let val = (self.0 >> 11usize) & 0x001f_ffff;
-        val as u32
+        
+        (self.0 >> 11usize) & 0x001f_ffff
     }
     #[doc = "Data retained during Deep power-down mode."]
     #[inline(always)]
     pub const fn set_gpdata(&mut self, val: u32) {
-        self.0 = (self.0 & !(0x001f_ffff << 11usize)) | (((val as u32) & 0x001f_ffff) << 11usize);
+        self.0 = (self.0 & !(0x001f_ffff << 11usize)) | ((val & 0x001f_ffff) << 11usize);
     }
 }
 impl Default for Gpreg4 {
@@ -62,13 +62,13 @@ impl Pcon {
     #[must_use]
     #[inline(always)]
     pub const fn pm(&self) -> super::vals::Pm {
-        let val = (self.0 >> 0usize) & 0x07;
+        let val = self.0 & 0x07;
         super::vals::Pm::from_bits(val as u8)
     }
     #[doc = "Power mode"]
     #[inline(always)]
     pub const fn set_pm(&mut self, val: super::vals::Pm) {
-        self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+        self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "A 1 in this bit prevents entry to Deep power-down mode when 0x3 is written to the PM field above, the SLEEPDEEP bit is set, and a WFI is executed. Execution continues after the WFI if this bit is 1. This bit is cleared only by power-on reset, so writing a one to this bit locks the part in a mode in which Deep power-down mode is blocked."]
     #[must_use]
