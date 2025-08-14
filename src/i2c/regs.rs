@@ -403,14 +403,14 @@ impl Mmctrl {
     #[doc = "Monitor mode enable."]
     #[must_use]
     #[inline(always)]
-    pub const fn mm_ena(&self) -> bool {
+    pub const fn mm_ena(&self) -> super::vals::MmEna {
         let val = self.0 & 0x01;
-        val != 0
+        super::vals::MmEna::from_bits(val as u8)
     }
     #[doc = "Monitor mode enable."]
     #[inline(always)]
-    pub const fn set_mm_ena(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
+    pub const fn set_mm_ena(&mut self, val: super::vals::MmEna) {
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "SCL output enable."]
     #[must_use]
@@ -457,7 +457,7 @@ impl defmt::Format for Mmctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Mmctrl {{ mm_ena: {=bool:?}, ena_scl: {:?}, match_all: {:?} }}",
+            "Mmctrl {{ mm_ena: {:?}, ena_scl: {:?}, match_all: {:?} }}",
             self.mm_ena(),
             self.ena_scl(),
             self.match_all()

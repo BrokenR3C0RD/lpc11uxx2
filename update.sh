@@ -21,15 +21,15 @@ fi
 
 rm -rf src/
 
-export RUST_BACKTRACE=1
+export RUST_BACKTRACE=full
 export RUST_LOG=info
 
-chip=lpc11uxx
+chip=LPC11Uxx
 
 chiptool generate --svd svd/$chip.svd --transform transform.yaml
 form -i lib.rs -o src
 
 cargo fmt
 cargo check
-cargo clippy --fix
+cargo clippy --fix --allow-dirty
 cargo doc --features rt,defmt

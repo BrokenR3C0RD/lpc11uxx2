@@ -1,515 +1,700 @@
 transforms:
   # ======= Remove reserved fields
   - !DeleteFields
-      fieldset: .*
-      from: .*reserved.*
+    fieldset: .*
+    from: .*reserved.*
   - !DeleteEnumVariants
-      enum: .*
-      from: .*RESERVED.*
+    enum: .*
+    from: .*RESERVED.*
+  - !RenameEnumVariants
+    enum: .*
+    from: (.+)_
+    to: $1
 
   # ======= GPIO
   - !Rename
-      type: Block
-      from: gpio_port::GpioPort
-      to: gpio::Port
+    type: Block
+    from: gpio_port::GpioPort
+    to: gpio::Gpio
   - !Rename
-      type: All
-      from: gpio_port::(.*)
-      to: gpio::$1
+    type: All
+    from: gpio_port::(.*)
+    to: gpio::$1
   - !Rename
-      type: Block
-      from: gpio_group_int0::GpioGroupInt0
-      to: gpio::GroupInt
+    type: Block
+    from: gpio_group_int0::GpioGroupInt0
+    to: gpio::GroupInt
   - !Rename
-      type: All
-      from: gpio_group_int0::(.*)
-      to: gpio::$1
+    type: All
+    from: gpio_group_int0::(.*)
+    to: gpio::$1
   - !Rename
-      type: Block
-      from: gpio_pin_int::GpioPinInt
-      to: gpio::PinInt
+    type: Block
+    from: gpio_pin_int::GpioPinInt
+    to: gpio::PinInt
   - !Rename
-      type: All
-      from: gpio_pin_int::(.*)
-      to: gpio::$1
+    type: All
+    from: gpio_pin_int::(.*)
+    to: gpio::$1
   - !Rename
-      type: Block
-      from: gpio::B
-      to: gpio::regs::B
+    type: Block
+    from: gpio::B
+    to: gpio::regs::B
   - !MergeFieldsets
-      from: gpio::regs::W[01]
-      to: gpio::regs::W
+    from: gpio::regs::W[01]
+    to: gpio::regs::W
   - !MakeFieldArray
-      fieldsets: gpio::regs::PortPol
-      from: pol_\d+
-      to: pol
+    fieldsets: gpio::regs::PortPol
+    from: pol_\d+
+    to: pol
   - !MakeFieldArray
-      fieldsets: gpio::regs::PortEna
-      from: ena_\d+
-      to: ena
+    fieldsets: gpio::regs::PortEna
+    from: ena_\d+
+    to: ena
   - !MakeFieldArray
-      fieldsets: gpio::regs::Ienf
-      from: enaf\d
-      to: enaf
+    fieldsets: gpio::regs::Ienf
+    from: enaf\d
+    to: enaf
   - !MakeFieldArray
-      fieldsets: gpio::regs::Cienf
-      from: cenaf\d
-      to: cenaf
+    fieldsets: gpio::regs::Cienf
+    from: cenaf\d
+    to: cenaf
   - !MakeFieldArray
-      fieldsets: gpio::regs::Cienr
-      from: cenrl\d
-      to: cenrl
+    fieldsets: gpio::regs::Cienr
+    from: cenrl\d
+    to: cenrl
   - !MakeFieldArray
-      fieldsets: gpio::regs::Clr
-      from: clrp0\d+
-      to: clr
+    fieldsets: gpio::regs::Fall
+    from: fdet\d+
+    to: fdet
   - !MakeFieldArray
-      fieldsets: gpio::regs::Dir
-      from: dirp\d+
-      to: dir
+    fieldsets: gpio::regs::Ienr
+    from: enrl\d+
+    to: enrl
   - !MakeFieldArray
-      fieldsets: gpio::regs::Fall
-      from: fdet\d+
-      to: fdet
+    fieldsets: gpio::regs::Isel
+    from: pmode\d+
+    to: pmode
   - !MakeFieldArray
-      fieldsets: gpio::regs::Ienr
-      from: enrl\d+
-      to: enrl
+    fieldsets: gpio::regs::Ist
+    from: pstat\d+
+    to: pstat
   - !MakeFieldArray
-      fieldsets: gpio::regs::Isel
-      from: pmode\d+
-      to: pmode
+    fieldsets: gpio::regs::Mask
+    from: maskp\d+
+    to: p
   - !MakeFieldArray
-      fieldsets: gpio::regs::Ist
-      from: pstat\d+
-      to: pstat
+    fieldsets: gpio::regs::Mpin
+    from: mportp\d+
+    to: p
   - !MakeFieldArray
-      fieldsets: gpio::regs::Mask
-      from: maskp\d+
-      to: mask
+    fieldsets: gpio::regs::Dir
+    from: dirp\d+
+    to: p
   - !MakeFieldArray
-      fieldsets: gpio::regs::Mpin
-      from: mportp\d+
-      to: mport
+    fieldsets: gpio::regs::Not
+    from: notp\d+
+    to: p
   - !MakeFieldArray
-      fieldsets: gpio::regs::Not
-      from: notp\d+
-      to: not
+    fieldsets: gpio::regs::Set
+    from: setp\d+
+    to: p
   - !MakeFieldArray
-      fieldsets: gpio::regs::Pin
-      from: port\d+
-      to: port
+    fieldsets: gpio::regs::Clr
+    from: clrp0\d+
+    to: p
   - !MakeFieldArray
-      fieldsets: gpio::regs::Rise
-      from: rdet\d+
-      to: rdet
+    fieldsets: gpio::regs::Pin
+    from: port\d+
+    to: p
   - !MakeFieldArray
-      fieldsets: gpio::regs::Set
-      from: setp\d+
-      to: set
+    fieldsets: gpio::regs::Rise
+    from: rdet\d+
+    to: rdet
   - !MakeFieldArray
-      fieldsets: gpio::regs::Sienf
-      from: setenaf\d+
-      to: setenaf
+    fieldsets: gpio::regs::Sienf
+    from: setenaf\d+
+    to: setenaf
   - !MakeFieldArray
-      fieldsets: gpio::regs::Sienr
-      from: setenrl\d+
-      to: setenrl
+    fieldsets: gpio::regs::Sienr
+    from: setenrl\d+
+    to: setenrl
+  - !DeleteRegisters
+    block: gpio::Gpio
+    from: (?:dir|mask|pin|mpin|set|clr|not)
+  - !AddRegisters
+    block: gpio::Gpio
+    registers:
+      - name: dir0
+        description: Direction registers port n
+        byte_offset: 8192
+        fieldset: gpio::regs::Dir
+      - name: dir1
+        description: Direction registers port n
+        byte_offset: 8196
+        fieldset: gpio::regs::Dir
+      - name: mask0
+        description: Mask register port n
+        byte_offset: 8320
+        fieldset: gpio::regs::Mask
+      - name: mask1
+        description: Mask register port n
+        byte_offset: 8324
+        fieldset: gpio::regs::Mask
+      - name: pin0
+        description: Portpin register port n
+        byte_offset: 8448
+        fieldset: gpio::regs::Pin
+      - name: pin1
+        description: Portpin register port n
+        byte_offset: 8452
+        fieldset: gpio::regs::Pin
+      - name: mpin0
+        description: Masked port register port n
+        byte_offset: 8576
+        fieldset: gpio::regs::Mpin
+      - name: mpin1
+        description: Masked port register port n
+        byte_offset: 8580
+        fieldset: gpio::regs::Mpin
+      - name: set0
+        description: 'Write: Set register for port n\nRead: output bits for port n.'
+        byte_offset: 8704
+        fieldset: gpio::regs::Set
+      - name: set1
+        description: 'Write: Set register for port n\nRead: output bits for port n.'
+        byte_offset: 8708
+        fieldset: gpio::regs::Set
+      - name: clr0
+        description: Clear port n
+        byte_offset: 8832
+        fieldset: gpio::regs::Clr
+      - name: clr1
+        description: Clear port n
+        byte_offset: 8836
+        fieldset: gpio::regs::Clr
+      - name: not0
+        description: Toggle port n
+        byte_offset: 8960
+        fieldset: gpio::regs::Not
+      - name: not1
+        description: Toggle port n
+        byte_offset: 8960
+        fieldset: gpio::regs::Not
+  - !MakeBlock
+    blocks: gpio::Gpio
+    from: (dir|mask|pin|mpin|set|clr|not)([01])
+    to_block: gpio::Port
+    to_outer: port$2
+    to_inner: $1
   - !MakeRegisterArray
-      blocks: gpio::Port
-      from: w_[01]
-      to: w
+    blocks: gpio::Gpio
+    from: (b|w|port)[01]
+    to: $1
   # ======= CT
 
   - !MergeBlocks
-      from: ct16b[01]::Ct16b[01]
-      to: ct::Ct16
+    from: ct(16|32)b[01]::Ct(16|32)b[01]
+    to: ct::Ct$1
   - !Delete
-      from: ct16b1::(.*)
-  - !MergeBlocks
-      from: ct32b[01]::Ct32b[01]
-      to: ct::Ct32
-  - !Delete
-      from: ct32b1::(.*)
+    from: ct(16|32)b1::(.*)
   - !RenameEnumVariants
-      enum: ct(?:16|32)b0::vals::Sel[Cc]c
-      from: RISING_EDGE_OF_CT(?:16|32)B_CAP([0-1])
-      to: RISING_EDGE_CAP$1
+    enum: ct(?:16|32)b0::vals::Sel[Cc]c
+    from: RISING_EDGE_OF_CT(?:16|32)B_CAP([0-1])
+    to: RISING_EDGE_CAP$1
   - !RenameEnumVariants
-      enum: ct(?:16|32)b0::vals::Sel[Cc]c
-      from: FALLING_EDGE_OF_CT(?:16|32)_CAP([0-1])
-      to: FALLING_EDGE_CAP$1
+    enum: ct(?:16|32)b0::vals::Sel[Cc]c
+    from: FALLING_EDGE_OF_CT(?:16|32)B_CAP([0-1])
+    to: FALLING_EDGE_CAP$1
   - !MergeEnums
-      from: ct(?:16|32)b0::vals::Sel[Cc]c
-      to: ct::vals::SelCc
+    from: ct(?:16|32)b0::vals::Sel[Cc]c
+    to: ct::vals::SelCc
   - !RenameEnumVariants
-      enum: ct(?:16|32)b0::vals::Cis
-      from: .+_(CAP[0-1])
-      to: $1
+    enum: ct(?:16|32)b0::vals::Cis
+    from: .+_(CAP[0-1])_?
+    to: $1
   - !MergeEnums
-      from: ct(?:16|32)b0::vals::(Ctm|Cer|Crst|Cis|Cen)
-      to: ct::vals::$1
+    from: ct(?:16|32)b0::vals::(Ctm|Cer|Crst|Cis|Cen)
+    to: ct::vals::$1
   - !MergeEnums
-      from: ct(?:16|32)b0::vals::Emc[0-3]
-      to: ct::vals::Emc
+    from: ct(?:16|32)b0::vals::Emc[0-3]
+    to: ct::vals::Emc
   - !MergeEnums
-      from: ct(?:16|32)b0::vals::Cap[0-1]re
-      to: ct::vals::CapRe
+    from: ct(?:16|32)b0::vals::Cap[0-1]re
+    to: ct::vals::CapRe
   - !MergeEnums
-      from: ct(?:16|32)b0::vals::Cap[0-1]fe
-      to: ct::vals::CapFe
+    from: ct(?:16|32)b0::vals::Cap[0-1]fe
+    to: ct::vals::CapFe
   - !MergeEnums
-      from: ct(?:16|32)b0::vals::Cap[0-1]i
-      to: ct::vals::CapI
+    from: ct(?:16|32)b0::vals::Cap[0-1]i
+    to: ct::vals::CapI
   - !MergeEnums
-      from: ct(?:16|32)b0::vals::Mr[0-3]i
-      to: ct::vals::MrI
+    from: ct(?:16|32)b0::vals::Mr[0-3]i
+    to: ct::vals::MrI
   - !MergeEnums
-      from: ct(?:16|32)b0::vals::Mr[0-3]s
-      to: ct::vals::MrS
+    from: ct(?:16|32)b0::vals::Mr[0-3]s
+    to: ct::vals::MrS
   - !MergeEnums
-      from: ct(?:16|32)b0::vals::Mr[0-3]r
-      to: ct::vals::MrR
+    from: ct(?:16|32)b0::vals::Mr[0-3]r
+    to: ct::vals::MrR
   - !RenameEnumVariants
-      enum: ct(?:16|32)b0::vals::Pwmen[0-3]
-      from: EM\d
-      to: DISABLED
+    enum: ct(?:16|32)b0::vals::Pwmen[0-3]
+    from: CT(16|32)BN_MAT\d+_IS_CONTR?
+    to: DISABLED
+  - !RenameEnumVariants
+    enum: ct(?:16|32)b0::vals::Pwmen[0-3]
+    from: PWM_MODE_IS_ENABLED
+    to: ENABLED
   - !MergeEnums
-      from: ct(?:16|32)b0::vals::Pwmen[0-3]
-      to: ct::vals::PwmEn
+    from: ct(?:16|32)b0::vals::Pwmen[0-3]
+    to: ct::vals::PwmEn
   - !MergeFieldsets
-      from: ct(16|32)b0::regs::Cr[01]
-      to: ct::regs::Cr$1
+    from: ct(16|32)b0::regs::Cr[01]
+    to: ct::regs::Cr$1
   - !MakeRegisterArray
-      blocks: ct::Ct32
-      from: .*cr[01]
-      to: cr
+    blocks: ct::Ct32
+    from: .*cr[01]
+    to: cr
   - !RenameFields
-      fieldset: ct32b0::regs::Ctcr
-      from: sel_cc
-      to: selcc
+    fieldset: ct32b0::regs::Ctcr
+    from: sel_cc
+    to: selcc
   - !MergeFieldsets
-      from: ct(?:16|32)b0::regs::(Ccr|Ctcr|Emr|Ir|Mcr|Pwmc|Tcr)
-      to: ct::regs::$1
+    from: ct(?:16|32)b0::regs::(Ccr|Ctcr|Emr|Ir|Mcr|Pwmc|Tcr)
+    to: ct::regs::$1
   - !Rename
-      type: Fieldset
-      from: ct(16|32)b0::regs::(Mr|Pc|Pr|Tc)
-      to: ct::regs::$2$1
+    type: Fieldset
+    from: ct(16|32)b0::regs::(Mr|Pc|Pr|Tc)
+    to: ct::regs::$2$1
   - !Rename
-      type: All
-      from: ct32b0::(.*)
-      to: ct::$1
+    type: All
+    from: ct32b0::(.*)
+    to: ct::$1
 
   # ======= SSP
   - !Rename
-      type: Block
-      from: ssp0::Ssp0
-      to: ssp::Ssp
+    type: Block
+    from: ssp0::Ssp0
+    to: ssp::Ssp
   - !Rename
-      type: All
-      from: ssp0::(.*)
-      to: ssp::$1
+    type: All
+    from: ssp0::(.*)
+    to: ssp::$1
 
   # ======= SYSCON
-  - !RenameEnumVariants
-      enum: syscon::vals::PdawakecfgUsbpadPd
-      from: USB_TRANSCEIVER_POWERED(_DOWN)?
-      to: POWERED$1
-  - !RenameEnumVariants
-      enum: syscon::vals::PdruncfgUsbpadPd
-      from: USB_TRANSCEIVER_POWEERED(_DOWN)?
-      to: POWERED$1
   - !MergeEnums
-      from: syscon::vals::Pd(awake|run|sleep)cfg.*Pd
-      to: syscon::vals::PdCfg
+    from: syscon::vals::Pd(awake|run|sleep)cfg.*Pd
+    to: syscon::vals::PdCfg
   - !DeleteFields
-      fieldset: syscon::regs::Sysahbclkctrl
-      from: sys
+    fieldset: syscon::regs::Sysahbclkctrl
+    from: sys
   - !DeleteEnums
-      from: syscon::vals::Sys
+    from: syscon::vals::Sys
   - !MergeEnums
-      from: syscon::vals::(Rom|Ram[01]|Flashreg|Flasharray|I2c|Gpio|Ct(?:16|32)b[01]|Ssp[01]|Usart|Adc|Usb|Wwdt|Iocon|Pint|Group[01]int|Usbram)
-      to: syscon::vals::SysclkCtrl
+    from: syscon::vals::(Rom|Ram[01]|Flashreg|Flasharray|I2c|Gpio|Ct(?:16|32)b[01]|Ssp[01]|Usart|Adc|Usb|Wwdt|Iocon|Pint|Group[01]int|Usbram)
+    to: syscon::vals::SysclkCtrl
   - !MergeEnums
-      from: syscon::vals::.*uen.*
-      to: syscon::vals::UenEna
+    from: syscon::vals::.*uen.*
+    to: syscon::vals::UenEna
   - !RenameEnumVariants
-      enum: syscon::vals::UenEna
-      from: UPDATE_CLOCK_SOURCE
-      to: UPDATE
+    enum: syscon::vals::UenEna
+    from: UPDATE_CLOCK_SOURCE
+    to: UPDATE
   - !MergeEnums
-      from: syscon::vals::Pint\d
-      to: syscon::vals::Pint
+    from: syscon::vals::Pint\d
+    to: syscon::vals::Pint
   - !RenameEnumVariants
-      enum: syscon::vals::(?:Ssp[01]|I2c)RstN
-      from: RESETS_THE_.*
-      to: ASSERTED
+    enum: syscon::vals::(?:Ssp[01]|I2c)RstN
+    from: RESETS_THE_.*
+    to: ASSERTED
   - !RenameEnumVariants
-      enum: syscon::vals::(?:Ssp[01]|I2c)RstN
-      from: .*_RESET_DE_ASSERT.*
-      to: DEASSERTED
+    enum: syscon::vals::(?:Ssp[01]|I2c)RstN
+    from: .*_RESET_DE_ASSERT.*
+    to: DEASSERTED
   - !MergeEnums
-      from: syscon::vals::(?:Ssp[01]|I2c)RstN
-      to: syscon::vals::RstN
+    from: syscon::vals::(?:Ssp[01]|I2c)RstN
+    to: syscon::vals::RstN
   - !MergeEnums
-      from: syscon::vals::Gpioint[01]
-      to: syscon::vals::GpioInt
+    from: syscon::vals::Gpioint[01]
+    to: syscon::vals::GpioInt
   - !MakeFieldArray
-      fieldsets: syscon::regs::Starterp0
-      from: pint\d
-      to: pint
+    fieldsets: syscon::regs::Starterp0
+    from: pint\d
+    to: pint
   - !RenameEnumVariants
-      enum: syscon::vals::(Bodintval|Bodrstlev)
-      from: (LEVEL_\d).+
-      to: $1
+    enum: syscon::vals::(Bodintval|Bodrstlev)
+    from: (LEVEL_\d).+
+    to: $1
   - !DeleteEnums
-      from: syscon::vals::(?:Sysrst|Bod|Por|Bodrstena|Extrst|(Sys|Usb)pllstatLock|Wdt)
+    from: syscon::vals::(?:Sysrst|Bod|Por|Bodrstena|Extrst|(Sys|Usb)pllstatLock|Wdt)
   - !RenameEnumVariants
-      enum: syscon::vals::Map
-      from: (.+)_MODE.+
-      to: $1
+    enum: syscon::vals::Map
+    from: (.+)_MODE.+
+    to: $1
   - !RenameEnumVariants
-      enum: syscon::vals::SyspllclkselSel
-      from: CRYSTAL_OSCILLATOR
-      to: SYSOSC
+    enum: syscon::vals::SyspllclkselSel
+    from: CRYSTAL_OSCILLATOR
+    to: SYSOSC
+    
   - !MergeEnums
-      from: syscon::vals::(Usb|Sys)pllctrlPsel
-      to: syscon::vals::PllctrlPsel
+    from: syscon::vals::(Usb|Sys)pllctrlPsel
+    to: syscon::vals::PllctrlPsel
   - !RenameEnumVariants
-      enum: syscon::vals::Freqrange
-      from: (.+_MHZ)_.+
-      to: $1
+    enum: syscon::vals::Freqrange
+    from: (.+_MHZ)_.+
+    to: $1
   - !RenameEnumVariants
-      enum: syscon::vals::MainclkselSel
-      from: IRC_OSCILLATOR
-      to: IRC
+    enum: syscon::vals::MainclkselSel
+    from: IRC_OSCILLATOR
+    to: IRC
   - !RenameEnumVariants
-      enum: syscon::vals::MainclkselSel
-      from: PLL_INPUT
-      to: PLL_IN
+    enum: syscon::vals::MainclkselSel
+    from: PLL_INPUT
+    to: PLL_IN
   - !RenameEnumVariants
-      enum: syscon::vals::MainclkselSel
-      from: PLL_OUTPUT
-      to: PLL_OUT
+    enum: syscon::vals::MainclkselSel
+    from: PLL_OUTPUT
+    to: PLL_OUT
   - !RenameEnumVariants
-      enum: syscon::vals::MainclkselSel
-      from: WATCHDOG_OSCILLATOR
-      to: WDTOSC
+    enum: syscon::vals::MainclkselSel
+    from: WATCHDOG_OSCILLATOR
+    to: WDTOSC
   - !RenameEnumVariants
-      enum: syscon::vals::UsbclkselSel
-      from: MAIN_CLOCK
-      to: MAINCLK
+    enum: syscon::vals::UsbclkselSel
+    from: MAIN_CLOCK
+    to: MAINCLK
   - !RenameEnumVariants
-      enum: syscon::vals::UsbpllclkselSel
-      from: IRC_THE_USB_PLL_CLO
-      to: IRC
+    enum: syscon::vals::UsbpllclkselSel
+    from: IRC_THE_USB_PLL_CLO
+    to: IRC
   - !RenameEnumVariants
-      enum: syscon::vals::UsbpllclkselSel
-      from: SYSTEM_OSCILLATOR
-      to: SYSOSC
+    enum: syscon::vals::UsbpllclkselSel
+    from: SYSTEM_OSCILLATOR
+    to: SYSOSC
   - !MergeEnums
-      from: syscon::vals::(Sys|Usb)pllclkselSel
-      to: syscon::vals::PllclkselSel
+    from: syscon::vals::(Sys|Usb)pllclkselSel
+    to: syscon::vals::PllclkselSel
   - !MergeFieldsets
-      from: syscon::regs::Ssp[01]clkdiv
-      to: syscon::regs::Sspclkdiv
+    from: syscon::regs::Ssp[01]clkdiv
+    to: syscon::regs::Sspclkdiv
   - !MergeFieldsets
-      from: syscon::regs::Pd(?:awake|run)cfg
-      to: syscon::regs::Pdcfg
+    from: syscon::regs::Pd(?:awake|run)cfg
+    to: syscon::regs::Pdcfg
   - !MakeFieldArray
-      fieldsets: syscon::regs::Sysahbclkctrl
-      from: (ssp|ct32b|ct16b)[01]
-      to: $1
+    fieldsets: syscon::regs::Sysahbclkctrl
+    from: (ssp|ct32b|ct16b)[01]
+    to: $1
   - !MakeFieldArray
-      fieldsets: syscon::regs::Sysahbclkctrl
-      from: group[01]int
-      to: groupint
+    fieldsets: syscon::regs::Sysahbclkctrl
+    from: group[01]int
+    to: groupint
 
   - !Add
-      ir:
-        fieldset/syscon::regs::Pioporcap0:
-          description: POR captured PIO status 0
-          fields:
-            - name: pio
-              description: State of PIO0_23 through PIO0_0 at power-on reset.
-              bit_offset: 0
-              bit_size: 1
-              array:
-                  len: 24
-                  stride: 1
-        fieldset/syscon::regs::Pioporcap1:
-          description: POR captured PIO status 1
-          fields:
-            - name: pio
-              description: State of PIO1_31 through PIO0_0 at power-on reset.
-              bit_offset: 0
-              bit_size: 1
-              array:
-                  len: 32
-                  stride: 1
-                      
+    ir:
+      fieldset/syscon::regs::Pioporcap0:
+        description: POR captured PIO status 0
+        fields:
+          - name: pio
+            description: State of PIO0_23 through PIO0_0 at power-on reset.
+            bit_offset: 0
+            bit_size: 1
+            array:
+              len: 24
+              stride: 1
+      fieldset/syscon::regs::Pioporcap1:
+        description: POR captured PIO status 1
+        fields:
+          - name: pio
+            description: State of PIO1_31 through PIO0_0 at power-on reset.
+            bit_offset: 0
+            bit_size: 1
+            array:
+              len: 32
+              stride: 1
+
   # ======= IOCON
   - !Rename
-      type: Fieldset
-      from: iocon::regs::.*Pio0(\d+)
-      to: iocon::regs::Pio0_$1
+    type: Fieldset
+    from: iocon::regs::.*Pio0(\d+)
+    to: iocon::regs::Pio0_$1
   - !Rename
-      type: Fieldset
-      from: iocon::regs::Pio1(\d+)
-      to: iocon::regs::Pio1_$1
+    type: Fieldset
+    from: iocon::regs::Pio1(\d+)
+    to: iocon::regs::Pio1_$1
   - !MergeEnums
-      from: iocon::vals::.+(Mode|Od|Admode|Filtr|I2cmode)
-      to: iocon::vals::$1
-  - !Rename
-      type: Enum
-      from: iocon::vals::.*Pio0(\d+)Func
-      to: iocon::vals::FuncPio0_$1
-  - !Rename
-      type: Enum
-      from: iocon::vals::Pio1(\d+)Func
-      to: iocon::vals::FuncPio1_$1
-  - !RenameRegisters
-      block: iocon::Iocon
-      from: .+(pio.+)
-      to: $1
+    from: iocon::vals::.+(Mode|Od|Admode|Filtr|I2cmode)
+    to: iocon::vals::$1
+  - !DeleteEnums
+    from: iocon::vals::(Od|Filtr)
   - !RenameEnumVariants
-      enum: iocon::vals::Func.+
-      from: PIO.+
-      to: PIO
+    enum: iocon::vals::Admode
+    from: (ANALOG|DIGITAL)_.+
+    to: $1
+  - !RenameEnumVariants
+    enum: iocon::vals::I2cmode
+    from: STANDARD_MODE_FAST
+    to: STANDARD_FAST_I2C
+  - !RenameEnumVariants
+    enum: iocon::vals::I2cmode
+    from: STANDARD_IO_FUNCTIO
+    to: PIO
+  - !RenameEnumVariants
+    enum: iocon::vals::Mode
+    from: INACTIVE_NO_PULL_DO
+    to: FLOATING
+  - !RenameEnumVariants
+    enum: iocon::vals::Mode
+    from: PULL_(UP|DOWN).+
+    to: PULL_$1
+  - !Rename
+    type: Enum
+    from: iocon::vals::.*Pio0(\d+)Func
+    to: iocon::vals::FuncPIO0_$1
+  - !Rename
+    type: Enum
+    from: iocon::vals::Pio1(\d+)Func
+    to: iocon::vals::FuncPio1_$1
+  - !RenameRegisters
+    block: iocon::Iocon
+    from: .+(pio.+)
+    to: $1
+  - !RenameEnumVariants
+    enum: iocon::vals::Func.+
+    from: PIO.+
+    to: PIO
   - !Add
-      ir:
-        fieldset/iocon::regs::Pio:
-          fields:
-            - name: func
-              description: Selects pin function
-              bit_offset: 0
-              bit_size: 3
-            - name: mode
-              description: Selects function mode (on-chip pull-up/pull-down resistor control).
-              bit_offset: 3
-              bit_size: 2
-              enum: iocon::vals::Mode
-            - name: hys
-              description: Hysteresis.
-              bit_offset: 5
-              bit_size: 1
-            - name: inv
-              description: Invert input.
-              bit_offset: 6
-              bit_size: 1
-            - name: od
-              description: Open-drain mode.
-              bit_offset: 10
-              bit_size: 1
-              enum: iocon::vals::Od
-            - name: admode
-              description: Selects Analog/Digital mode.
-              bit_offset: 7
-              bit_size: 1
-              enum: iocon::vals::Admode
-            - name: filter
-              description: Selects 10 ns input glitch filter.
-              bit_offset: 8
-              bit_size: 1
-              enum: iocon::vals::Filtr
-            - name: i2cmode
-              description: Selects I2C mode (see Section 7.3.8). Select Standard mode (I2CMODE = 00, default) or Standard I/O functionality (I2CMODE = 01) if the pin function is GPIO (FUNC = 000).
-              bit_offset: 8
-              bit_size: 2
-              enum: iocon::vals::I2cmode
-        block/iocon::regs::Port0:
-          items:
-            - name: p
-              byte_offset: 0
-              fieldset: iocon::regs::Pio
-              array:
-                len: 24
-                stride: 4
-        block/iocon::regs::Port1:
-          items:
-            - name: p
-              byte_offset: 0
-              fieldset: iocon::regs::Pio
-              array:
-                len: 32
-                stride: 4
+    ir:
+      fieldset/iocon::regs::Pio:
+        fields:
+          - name: func
+            description: Selects pin function
+            bit_offset: 0
+            bit_size: 3
+          - name: mode
+            description: Selects function mode (on-chip pull-up/pull-down resistor control).
+            bit_offset: 3
+            bit_size: 2
+            enum: iocon::vals::Mode
+          - name: hys
+            description: Hysteresis.
+            bit_offset: 5
+            bit_size: 1
+          - name: inv
+            description: Invert input.
+            bit_offset: 6
+            bit_size: 1
+          - name: od
+            description: Open-drain mode.
+            bit_offset: 10
+            bit_size: 1
+          - name: admode
+            description: Selects Analog/Digital mode.
+            bit_offset: 7
+            bit_size: 1
+            enum: iocon::vals::Admode
+          - name: filter
+            description: Selects 10 ns input glitch filter.
+            bit_offset: 8
+            bit_size: 1
+          - name: i2cmode
+            description: Selects I2C mode (see Section 7.3.8). Select Standard mode (I2CMODE = 00, default) or Standard I/O functionality (I2CMODE = 01) if the pin function is GPIO (FUNC = 000).
+            bit_offset: 8
+            bit_size: 2
+            enum: iocon::vals::I2cmode
+      block/iocon::regs::Port0:
+        items:
+          - name: p
+            byte_offset: 0
+            fieldset: iocon::regs::Pio
+            array:
+              len: 24
+              stride: 4
+      block/iocon::regs::Port1:
+        items:
+          - name: p
+            byte_offset: 0
+            fieldset: iocon::regs::Pio
+            array:
+              len: 32
+              stride: 4
   - !AddRegisters
-      block: iocon::Iocon
-      registers:
-        - name: port0
-          byte_offset: 0
-          block: iocon::regs::Port0
-        - name: port1
-          byte_offset: 0x60
-          block: iocon::regs::Port1
+    block: iocon::Iocon
+    registers:
+      - name: port0
+        byte_offset: 0
+        block: iocon::regs::Port0
+      - name: port1
+        byte_offset: 0x60
+        block: iocon::regs::Port1
 
   # ====== ADC
   - !RenameEnumVariants
-      enum: adc::vals::Start
-      from: NO_START_THIS_VALUE
-      to: NO_START
+    enum: adc::vals::Start
+    from: NO_START_THIS_VALUE
+    to: NO_START
   - !RenameEnumVariants
-      enum: adc::vals::Start
-      from: START_CONVERSION_NOW
-      to: START_NOW
+    enum: adc::vals::Start
+    from: START_CONVERSION_NOW
+    to: START_NOW
 
   # ====== USART
   - !DeleteEnums
-      from: usart::vals::(Autorestart|Bc|Cscen|Ctsen|Dctrl|Dcts|Ddcd|Ddsr|Lms|Msinten|Rlsinten|Rtsen|Rxfe|Scien|Teri|Threinten)
+    from: usart::vals::(Autorestart|Bc|Cscen|Ctsen|Dctrl|Dcts|Ddcd|Ddsr|Lms|Msinten|Rlsinten|Rtsen|Rxfe|Scien|Teri|Threinten)
   - !MergeEnums
-      from: usart::vals::.*intclr
-      to: usart::vals::Intclr
+    from: usart::vals::.*intclr
+    to: usart::vals::Intclr
   - !RenameEnumVariants
-      enum: usart::vals::Csrc
-      from: SYNCHRONOUS_(SLAVE|MASTER).+
-      to: $1
+    enum: usart::vals::Csrc
+    from: SYNCHRONOUS_(SLAVE|MASTER).+
+    to: $1
   - !RenameEnumVariants
-      enum: usart::vals::Dlab
-      from: DISABLE_.+
-      to: LOCK
+    enum: usart::vals::Dlab
+    from: DISABLE_.+
+    to: LOCK
   - !RenameEnumVariants
-      enum: usart::vals::Dlab
-      from: ENABLE_.+
-      to: UNLOCK
+    enum: usart::vals::Dlab
+    from: ENABLE_.+
+    to: UNLOCK
   - !RenameEnumVariants
-      enum: usart::vals::Start
-      from: AUTO_BAUD_(STOP|START).+
-      to: $1
+    enum: usart::vals::Start
+    from: AUTO_BAUD_(STOP|START).+
+    to: $1
   - !RenameEnumVariants
-      enum: usart::vals::Wls
-      from: (_\d_BIT)_.+
-      to: $1
+    enum: usart::vals::Wls
+    from: (_\d_BIT)_.+
+    to: $1
 
   # ======= USB
   - !MergeEnums
-      from: usb::vals::Intonnak[AC][io]
-      to: usb::vals::Intonnak
+    from: usb::vals::Intonnak[AC][io]
+    to: usb::vals::Intonnak
   - !DeleteEnums
-      from: usb::vals::PllOn
+    from: usb::vals::PllOn
+  - !RenameFields
+    fieldset: usb::regs::Introuting
+    from: route_int30
+    to: route_frame_int
+  - !RenameFields
+    fieldset: usb::regs::Introuting
+    from: route_int31
+    to: route_dev_int
+  - !DeleteFields
+    fieldset: usb::regs::Introuting
+    from: route_int9_0
+  - !AddFields
+    fieldset: usb::regs::Introuting
+    fields:
+      - name: route_ep_out_int
+        description: >
+          This bit can control on which hardware interrupt line
+          the interrupt will be generated:
+          0: IRQ interrupt line is selected for this interrupt bit
+          1: FIQ interrupt line is selected for this interrupt bit
+        bit_offset: 0
+        bit_size: 1
+        array:
+          len: 5
+          stride: 2
+      - name: route_ep_in_int
+        description: >
+          This bit can control on which hardware interrupt line
+          the interrupt will be generated:
+          0: IRQ interrupt line is selected for this interrupt bit
+          1: FIQ interrupt line is selected for this interrupt bit
+        bit_offset: 1
+        bit_size: 1
+        array:
+          len: 5
+          stride: 2
+
+  - !DeleteFields
+    fieldset: usb::regs::Inten
+    from: ep_int_en
+  - !AddFields
+    fieldset: usb::regs::Inten
+    fields:
+      - name: ep_out_int_en
+        description: >
+          If this bit is set and the corresponding USB
+          interrupt status bit is set, a HW interrupt is
+          generated on the interrupt line indicated by the
+          corresponding USB interrupt routing bit.
+        bit_offset: 0
+        bit_size: 1
+        array:
+          len: 5
+          stride: 2
+      - name: ep_in_int_en
+        description: >
+          If this bit is set and the corresponding USB
+          interrupt status bit is set, a HW interrupt is
+          generated on the interrupt line indicated by the
+          corresponding USB interrupt routing bit.
+        bit_offset: 1
+        bit_size: 1
+        array:
+          len: 5
+          stride: 2
+  - !DeleteFields
+    fieldset: usb::regs::Intsetstat
+    from: ep_set_int
+  - !AddFields
+    fieldset: usb::regs::Intsetstat
+    fields:
+      - name: ep_out_set_int
+        description: >
+          If software writes a one to one of these bits,
+          the corresponding USB interrupt status bit is set.
+          When this register is read, the same value as the
+          USB interrupt status register is returned.
+        bit_offset: 0
+        bit_size: 1
+        array:
+          len: 5
+          stride: 2
+      - name: ep_in_set_int
+        description: >
+          If software writes a one to one of these bits,
+          the corresponding USB interrupt status bit is set.
+          When this register is read, the same value as the
+          USB interrupt status register is returned.
+        bit_offset: 1
+        bit_size: 1
+        array:
+          len: 5
+          stride: 2
+  - !MakeFieldArray
+      fieldsets: usb::regs::Intstat
+      from: ep\dout
+      to: ep_out
+  - !MakeFieldArray
+      fieldsets: usb::regs::Intstat
+      from: ep\din
+      to: ep_in
 
   # ======= WWDT
   - !RenameEnumVariants
-      enum: wwdt::vals::Clksel
-      from: WATCHDOG_OSCILLATOR
-      to: WDTOSC
+    enum: wwdt::vals::Clksel
+    from: WATCHDOG_OSCILLATOR
+    to: WDTOSC
 
   # ======= FLASHCTRL
   - !RenameEnumVariants
-      enum: flashctrl::vals::Flashtim
-      from: (_\d)_SYSTEM_CLOCK.+
-      to: $1
+    enum: flashctrl::vals::Flashtim
+    from: (_\d)_SYSTEM_CLOCK.+
+    to: $1
   - !RenameEnumVariants
-      enum: flashctrl::vals::SigStart
-      from: SIGNATURE_GENERATION
-      to: STOPPED
+    enum: flashctrl::vals::SigStart
+    from: SIGNATURE_GENERATION
+    to: STOPPED
   - !RenameEnumVariants
-      enum: flashctrl::vals::SigStart
-      from: INITIATE_SIGNATURE_G
-      to: STARTED
+    enum: flashctrl::vals::SigStart
+    from: INITIATE_SIGNATURE_G
+    to: STARTED
 
   # ======= Cleanup
   - !DeleteUselessEnums
   - !DeleteFieldsets
-      from: .*
-      useless: true
+    from: .*
+    useless: true
   - !Sort

@@ -1,24 +1,71 @@
-#[doc = "Byte pin registers"]
+#[doc = "Byte pin registers port 0; pins PIO0_0 to PIO0_31"]
+#[repr(transparent)]
 #[derive(Copy, Clone, Eq, PartialEq)]
-pub struct B {
-    ptr: *mut u8,
+pub struct B0(pub u8);
+impl B0 {
+    #[doc = "Read: state of the pin P0_n, regardless of direction, masking, or alternate function, except that pins configured as analog I/O always read as 0. Write: loads the pin's output bit."]
+    #[must_use]
+    #[inline(always)]
+    pub const fn pbyte(&self) -> bool {
+        let val = self.0 & 0x01;
+        val != 0
+    }
+    #[doc = "Read: state of the pin P0_n, regardless of direction, masking, or alternate function, except that pins configured as analog I/O always read as 0. Write: loads the pin's output bit."]
+    #[inline(always)]
+    pub const fn set_pbyte(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u8) & 0x01));
+    }
 }
-unsafe impl Send for B {}
-unsafe impl Sync for B {}
-impl B {
+impl Default for B0 {
     #[inline(always)]
-    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
-        Self { ptr: ptr as _ }
+    fn default() -> B0 {
+        B0(0)
     }
-    #[inline(always)]
-    pub const fn as_ptr(&self) -> *mut () {
-        self.ptr as _
+}
+impl core::fmt::Debug for B0 {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("B0").field("pbyte", &self.pbyte()).finish()
     }
-    #[doc = "Byte pin registers port %s; pins PIO%s_0 to PIO%s_31"]
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for B0 {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "B0 {{ pbyte: {=bool:?} }}", self.pbyte())
+    }
+}
+#[doc = "Byte pin registers port 1"]
+#[repr(transparent)]
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct B1(pub u8);
+impl B1 {
+    #[doc = "Read: state of the pin P1_n, regardless of direction, masking, or alternate function, except that pins configured as analog I/O always read as 0. Write: loads the pin's output bit."]
+    #[must_use]
     #[inline(always)]
-    pub const fn p(self, n: usize) -> crate::common::Reg<P, crate::common::RW> {
-        assert!(n < 32usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(n) as _) }
+    pub const fn pbyte(&self) -> bool {
+        let val = self.0 & 0x01;
+        val != 0
+    }
+    #[doc = "Read: state of the pin P1_n, regardless of direction, masking, or alternate function, except that pins configured as analog I/O always read as 0. Write: loads the pin's output bit."]
+    #[inline(always)]
+    pub const fn set_pbyte(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u8) & 0x01));
+    }
+}
+impl Default for B1 {
+    #[inline(always)]
+    fn default() -> B1 {
+        B1(0)
+    }
+}
+impl core::fmt::Debug for B1 {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("B1").field("pbyte", &self.pbyte()).finish()
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for B1 {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "B1 {{ pbyte: {=bool:?} }}", self.pbyte())
     }
 }
 #[doc = "Clear Pin Interrupt Enable Falling Edge / Active Level address"]
@@ -147,7 +194,7 @@ impl Clr {
     #[doc = "Clear output bits: 0 = No operation. 1 = Clear output bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn clr(&self, n: usize) -> bool {
+    pub const fn p(&self, n: usize) -> bool {
         assert!(n < 32usize);
         let offs = n;
         let val = (self.0 >> offs) & 0x01;
@@ -155,7 +202,7 @@ impl Clr {
     }
     #[doc = "Clear output bits: 0 = No operation. 1 = Clear output bit."]
     #[inline(always)]
-    pub const fn set_clr(&mut self, n: usize, val: bool) {
+    pub const fn set_p(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
         let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -170,38 +217,38 @@ impl Default for Clr {
 impl core::fmt::Debug for Clr {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Clr")
-            .field("clr[0]", &self.clr(0usize))
-            .field("clr[1]", &self.clr(1usize))
-            .field("clr[2]", &self.clr(2usize))
-            .field("clr[3]", &self.clr(3usize))
-            .field("clr[4]", &self.clr(4usize))
-            .field("clr[5]", &self.clr(5usize))
-            .field("clr[6]", &self.clr(6usize))
-            .field("clr[7]", &self.clr(7usize))
-            .field("clr[8]", &self.clr(8usize))
-            .field("clr[9]", &self.clr(9usize))
-            .field("clr[10]", &self.clr(10usize))
-            .field("clr[11]", &self.clr(11usize))
-            .field("clr[12]", &self.clr(12usize))
-            .field("clr[13]", &self.clr(13usize))
-            .field("clr[14]", &self.clr(14usize))
-            .field("clr[15]", &self.clr(15usize))
-            .field("clr[16]", &self.clr(16usize))
-            .field("clr[17]", &self.clr(17usize))
-            .field("clr[18]", &self.clr(18usize))
-            .field("clr[19]", &self.clr(19usize))
-            .field("clr[20]", &self.clr(20usize))
-            .field("clr[21]", &self.clr(21usize))
-            .field("clr[22]", &self.clr(22usize))
-            .field("clr[23]", &self.clr(23usize))
-            .field("clr[24]", &self.clr(24usize))
-            .field("clr[25]", &self.clr(25usize))
-            .field("clr[26]", &self.clr(26usize))
-            .field("clr[27]", &self.clr(27usize))
-            .field("clr[28]", &self.clr(28usize))
-            .field("clr[29]", &self.clr(29usize))
-            .field("clr[30]", &self.clr(30usize))
-            .field("clr[31]", &self.clr(31usize))
+            .field("p[0]", &self.p(0usize))
+            .field("p[1]", &self.p(1usize))
+            .field("p[2]", &self.p(2usize))
+            .field("p[3]", &self.p(3usize))
+            .field("p[4]", &self.p(4usize))
+            .field("p[5]", &self.p(5usize))
+            .field("p[6]", &self.p(6usize))
+            .field("p[7]", &self.p(7usize))
+            .field("p[8]", &self.p(8usize))
+            .field("p[9]", &self.p(9usize))
+            .field("p[10]", &self.p(10usize))
+            .field("p[11]", &self.p(11usize))
+            .field("p[12]", &self.p(12usize))
+            .field("p[13]", &self.p(13usize))
+            .field("p[14]", &self.p(14usize))
+            .field("p[15]", &self.p(15usize))
+            .field("p[16]", &self.p(16usize))
+            .field("p[17]", &self.p(17usize))
+            .field("p[18]", &self.p(18usize))
+            .field("p[19]", &self.p(19usize))
+            .field("p[20]", &self.p(20usize))
+            .field("p[21]", &self.p(21usize))
+            .field("p[22]", &self.p(22usize))
+            .field("p[23]", &self.p(23usize))
+            .field("p[24]", &self.p(24usize))
+            .field("p[25]", &self.p(25usize))
+            .field("p[26]", &self.p(26usize))
+            .field("p[27]", &self.p(27usize))
+            .field("p[28]", &self.p(28usize))
+            .field("p[29]", &self.p(29usize))
+            .field("p[30]", &self.p(30usize))
+            .field("p[31]", &self.p(31usize))
             .finish()
     }
 }
@@ -210,39 +257,39 @@ impl defmt::Format for Clr {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Clr {{ clr[0]: {=bool:?}, clr[1]: {=bool:?}, clr[2]: {=bool:?}, clr[3]: {=bool:?}, clr[4]: {=bool:?}, clr[5]: {=bool:?}, clr[6]: {=bool:?}, clr[7]: {=bool:?}, clr[8]: {=bool:?}, clr[9]: {=bool:?}, clr[10]: {=bool:?}, clr[11]: {=bool:?}, clr[12]: {=bool:?}, clr[13]: {=bool:?}, clr[14]: {=bool:?}, clr[15]: {=bool:?}, clr[16]: {=bool:?}, clr[17]: {=bool:?}, clr[18]: {=bool:?}, clr[19]: {=bool:?}, clr[20]: {=bool:?}, clr[21]: {=bool:?}, clr[22]: {=bool:?}, clr[23]: {=bool:?}, clr[24]: {=bool:?}, clr[25]: {=bool:?}, clr[26]: {=bool:?}, clr[27]: {=bool:?}, clr[28]: {=bool:?}, clr[29]: {=bool:?}, clr[30]: {=bool:?}, clr[31]: {=bool:?} }}",
-            self.clr(0usize),
-            self.clr(1usize),
-            self.clr(2usize),
-            self.clr(3usize),
-            self.clr(4usize),
-            self.clr(5usize),
-            self.clr(6usize),
-            self.clr(7usize),
-            self.clr(8usize),
-            self.clr(9usize),
-            self.clr(10usize),
-            self.clr(11usize),
-            self.clr(12usize),
-            self.clr(13usize),
-            self.clr(14usize),
-            self.clr(15usize),
-            self.clr(16usize),
-            self.clr(17usize),
-            self.clr(18usize),
-            self.clr(19usize),
-            self.clr(20usize),
-            self.clr(21usize),
-            self.clr(22usize),
-            self.clr(23usize),
-            self.clr(24usize),
-            self.clr(25usize),
-            self.clr(26usize),
-            self.clr(27usize),
-            self.clr(28usize),
-            self.clr(29usize),
-            self.clr(30usize),
-            self.clr(31usize)
+            "Clr {{ p[0]: {=bool:?}, p[1]: {=bool:?}, p[2]: {=bool:?}, p[3]: {=bool:?}, p[4]: {=bool:?}, p[5]: {=bool:?}, p[6]: {=bool:?}, p[7]: {=bool:?}, p[8]: {=bool:?}, p[9]: {=bool:?}, p[10]: {=bool:?}, p[11]: {=bool:?}, p[12]: {=bool:?}, p[13]: {=bool:?}, p[14]: {=bool:?}, p[15]: {=bool:?}, p[16]: {=bool:?}, p[17]: {=bool:?}, p[18]: {=bool:?}, p[19]: {=bool:?}, p[20]: {=bool:?}, p[21]: {=bool:?}, p[22]: {=bool:?}, p[23]: {=bool:?}, p[24]: {=bool:?}, p[25]: {=bool:?}, p[26]: {=bool:?}, p[27]: {=bool:?}, p[28]: {=bool:?}, p[29]: {=bool:?}, p[30]: {=bool:?}, p[31]: {=bool:?} }}",
+            self.p(0usize),
+            self.p(1usize),
+            self.p(2usize),
+            self.p(3usize),
+            self.p(4usize),
+            self.p(5usize),
+            self.p(6usize),
+            self.p(7usize),
+            self.p(8usize),
+            self.p(9usize),
+            self.p(10usize),
+            self.p(11usize),
+            self.p(12usize),
+            self.p(13usize),
+            self.p(14usize),
+            self.p(15usize),
+            self.p(16usize),
+            self.p(17usize),
+            self.p(18usize),
+            self.p(19usize),
+            self.p(20usize),
+            self.p(21usize),
+            self.p(22usize),
+            self.p(23usize),
+            self.p(24usize),
+            self.p(25usize),
+            self.p(26usize),
+            self.p(27usize),
+            self.p(28usize),
+            self.p(29usize),
+            self.p(30usize),
+            self.p(31usize)
         )
     }
 }
@@ -323,7 +370,7 @@ impl Dir {
     #[doc = "Selects pin direction for pin P0/1_n (bit 0 = P0/1_0, bit 1 = P0_1, ..., bit 31 = P0/1_31). 0 = input. 1 = output."]
     #[must_use]
     #[inline(always)]
-    pub const fn dir(&self, n: usize) -> bool {
+    pub const fn p(&self, n: usize) -> bool {
         assert!(n < 32usize);
         let offs = n;
         let val = (self.0 >> offs) & 0x01;
@@ -331,7 +378,7 @@ impl Dir {
     }
     #[doc = "Selects pin direction for pin P0/1_n (bit 0 = P0/1_0, bit 1 = P0_1, ..., bit 31 = P0/1_31). 0 = input. 1 = output."]
     #[inline(always)]
-    pub const fn set_dir(&mut self, n: usize, val: bool) {
+    pub const fn set_p(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
         let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -346,38 +393,38 @@ impl Default for Dir {
 impl core::fmt::Debug for Dir {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Dir")
-            .field("dir[0]", &self.dir(0usize))
-            .field("dir[1]", &self.dir(1usize))
-            .field("dir[2]", &self.dir(2usize))
-            .field("dir[3]", &self.dir(3usize))
-            .field("dir[4]", &self.dir(4usize))
-            .field("dir[5]", &self.dir(5usize))
-            .field("dir[6]", &self.dir(6usize))
-            .field("dir[7]", &self.dir(7usize))
-            .field("dir[8]", &self.dir(8usize))
-            .field("dir[9]", &self.dir(9usize))
-            .field("dir[10]", &self.dir(10usize))
-            .field("dir[11]", &self.dir(11usize))
-            .field("dir[12]", &self.dir(12usize))
-            .field("dir[13]", &self.dir(13usize))
-            .field("dir[14]", &self.dir(14usize))
-            .field("dir[15]", &self.dir(15usize))
-            .field("dir[16]", &self.dir(16usize))
-            .field("dir[17]", &self.dir(17usize))
-            .field("dir[18]", &self.dir(18usize))
-            .field("dir[19]", &self.dir(19usize))
-            .field("dir[20]", &self.dir(20usize))
-            .field("dir[21]", &self.dir(21usize))
-            .field("dir[22]", &self.dir(22usize))
-            .field("dir[23]", &self.dir(23usize))
-            .field("dir[24]", &self.dir(24usize))
-            .field("dir[25]", &self.dir(25usize))
-            .field("dir[26]", &self.dir(26usize))
-            .field("dir[27]", &self.dir(27usize))
-            .field("dir[28]", &self.dir(28usize))
-            .field("dir[29]", &self.dir(29usize))
-            .field("dir[30]", &self.dir(30usize))
-            .field("dir[31]", &self.dir(31usize))
+            .field("p[0]", &self.p(0usize))
+            .field("p[1]", &self.p(1usize))
+            .field("p[2]", &self.p(2usize))
+            .field("p[3]", &self.p(3usize))
+            .field("p[4]", &self.p(4usize))
+            .field("p[5]", &self.p(5usize))
+            .field("p[6]", &self.p(6usize))
+            .field("p[7]", &self.p(7usize))
+            .field("p[8]", &self.p(8usize))
+            .field("p[9]", &self.p(9usize))
+            .field("p[10]", &self.p(10usize))
+            .field("p[11]", &self.p(11usize))
+            .field("p[12]", &self.p(12usize))
+            .field("p[13]", &self.p(13usize))
+            .field("p[14]", &self.p(14usize))
+            .field("p[15]", &self.p(15usize))
+            .field("p[16]", &self.p(16usize))
+            .field("p[17]", &self.p(17usize))
+            .field("p[18]", &self.p(18usize))
+            .field("p[19]", &self.p(19usize))
+            .field("p[20]", &self.p(20usize))
+            .field("p[21]", &self.p(21usize))
+            .field("p[22]", &self.p(22usize))
+            .field("p[23]", &self.p(23usize))
+            .field("p[24]", &self.p(24usize))
+            .field("p[25]", &self.p(25usize))
+            .field("p[26]", &self.p(26usize))
+            .field("p[27]", &self.p(27usize))
+            .field("p[28]", &self.p(28usize))
+            .field("p[29]", &self.p(29usize))
+            .field("p[30]", &self.p(30usize))
+            .field("p[31]", &self.p(31usize))
             .finish()
     }
 }
@@ -386,39 +433,39 @@ impl defmt::Format for Dir {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Dir {{ dir[0]: {=bool:?}, dir[1]: {=bool:?}, dir[2]: {=bool:?}, dir[3]: {=bool:?}, dir[4]: {=bool:?}, dir[5]: {=bool:?}, dir[6]: {=bool:?}, dir[7]: {=bool:?}, dir[8]: {=bool:?}, dir[9]: {=bool:?}, dir[10]: {=bool:?}, dir[11]: {=bool:?}, dir[12]: {=bool:?}, dir[13]: {=bool:?}, dir[14]: {=bool:?}, dir[15]: {=bool:?}, dir[16]: {=bool:?}, dir[17]: {=bool:?}, dir[18]: {=bool:?}, dir[19]: {=bool:?}, dir[20]: {=bool:?}, dir[21]: {=bool:?}, dir[22]: {=bool:?}, dir[23]: {=bool:?}, dir[24]: {=bool:?}, dir[25]: {=bool:?}, dir[26]: {=bool:?}, dir[27]: {=bool:?}, dir[28]: {=bool:?}, dir[29]: {=bool:?}, dir[30]: {=bool:?}, dir[31]: {=bool:?} }}",
-            self.dir(0usize),
-            self.dir(1usize),
-            self.dir(2usize),
-            self.dir(3usize),
-            self.dir(4usize),
-            self.dir(5usize),
-            self.dir(6usize),
-            self.dir(7usize),
-            self.dir(8usize),
-            self.dir(9usize),
-            self.dir(10usize),
-            self.dir(11usize),
-            self.dir(12usize),
-            self.dir(13usize),
-            self.dir(14usize),
-            self.dir(15usize),
-            self.dir(16usize),
-            self.dir(17usize),
-            self.dir(18usize),
-            self.dir(19usize),
-            self.dir(20usize),
-            self.dir(21usize),
-            self.dir(22usize),
-            self.dir(23usize),
-            self.dir(24usize),
-            self.dir(25usize),
-            self.dir(26usize),
-            self.dir(27usize),
-            self.dir(28usize),
-            self.dir(29usize),
-            self.dir(30usize),
-            self.dir(31usize)
+            "Dir {{ p[0]: {=bool:?}, p[1]: {=bool:?}, p[2]: {=bool:?}, p[3]: {=bool:?}, p[4]: {=bool:?}, p[5]: {=bool:?}, p[6]: {=bool:?}, p[7]: {=bool:?}, p[8]: {=bool:?}, p[9]: {=bool:?}, p[10]: {=bool:?}, p[11]: {=bool:?}, p[12]: {=bool:?}, p[13]: {=bool:?}, p[14]: {=bool:?}, p[15]: {=bool:?}, p[16]: {=bool:?}, p[17]: {=bool:?}, p[18]: {=bool:?}, p[19]: {=bool:?}, p[20]: {=bool:?}, p[21]: {=bool:?}, p[22]: {=bool:?}, p[23]: {=bool:?}, p[24]: {=bool:?}, p[25]: {=bool:?}, p[26]: {=bool:?}, p[27]: {=bool:?}, p[28]: {=bool:?}, p[29]: {=bool:?}, p[30]: {=bool:?}, p[31]: {=bool:?} }}",
+            self.p(0usize),
+            self.p(1usize),
+            self.p(2usize),
+            self.p(3usize),
+            self.p(4usize),
+            self.p(5usize),
+            self.p(6usize),
+            self.p(7usize),
+            self.p(8usize),
+            self.p(9usize),
+            self.p(10usize),
+            self.p(11usize),
+            self.p(12usize),
+            self.p(13usize),
+            self.p(14usize),
+            self.p(15usize),
+            self.p(16usize),
+            self.p(17usize),
+            self.p(18usize),
+            self.p(19usize),
+            self.p(20usize),
+            self.p(21usize),
+            self.p(22usize),
+            self.p(23usize),
+            self.p(24usize),
+            self.p(25usize),
+            self.p(26usize),
+            self.p(27usize),
+            self.p(28usize),
+            self.p(29usize),
+            self.p(30usize),
+            self.p(31usize)
         )
     }
 }
@@ -725,7 +772,7 @@ impl Mask {
     #[doc = "Controls which bits corresponding to P0/1_n are active in the P0/1 PIN register (bit 0 = P0/1_0, bit 1 = P0/1_1, ..., bit 31 = P0/1_31). 0 = Read MPORT: pin state; write MPORT: load output bit. 1 = Read MPORT: 0; write MPORT: output bit not affected."]
     #[must_use]
     #[inline(always)]
-    pub const fn mask(&self, n: usize) -> bool {
+    pub const fn p(&self, n: usize) -> bool {
         assert!(n < 32usize);
         let offs = n;
         let val = (self.0 >> offs) & 0x01;
@@ -733,7 +780,7 @@ impl Mask {
     }
     #[doc = "Controls which bits corresponding to P0/1_n are active in the P0/1 PIN register (bit 0 = P0/1_0, bit 1 = P0/1_1, ..., bit 31 = P0/1_31). 0 = Read MPORT: pin state; write MPORT: load output bit. 1 = Read MPORT: 0; write MPORT: output bit not affected."]
     #[inline(always)]
-    pub const fn set_mask(&mut self, n: usize, val: bool) {
+    pub const fn set_p(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
         let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -748,38 +795,38 @@ impl Default for Mask {
 impl core::fmt::Debug for Mask {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Mask")
-            .field("mask[0]", &self.mask(0usize))
-            .field("mask[1]", &self.mask(1usize))
-            .field("mask[2]", &self.mask(2usize))
-            .field("mask[3]", &self.mask(3usize))
-            .field("mask[4]", &self.mask(4usize))
-            .field("mask[5]", &self.mask(5usize))
-            .field("mask[6]", &self.mask(6usize))
-            .field("mask[7]", &self.mask(7usize))
-            .field("mask[8]", &self.mask(8usize))
-            .field("mask[9]", &self.mask(9usize))
-            .field("mask[10]", &self.mask(10usize))
-            .field("mask[11]", &self.mask(11usize))
-            .field("mask[12]", &self.mask(12usize))
-            .field("mask[13]", &self.mask(13usize))
-            .field("mask[14]", &self.mask(14usize))
-            .field("mask[15]", &self.mask(15usize))
-            .field("mask[16]", &self.mask(16usize))
-            .field("mask[17]", &self.mask(17usize))
-            .field("mask[18]", &self.mask(18usize))
-            .field("mask[19]", &self.mask(19usize))
-            .field("mask[20]", &self.mask(20usize))
-            .field("mask[21]", &self.mask(21usize))
-            .field("mask[22]", &self.mask(22usize))
-            .field("mask[23]", &self.mask(23usize))
-            .field("mask[24]", &self.mask(24usize))
-            .field("mask[25]", &self.mask(25usize))
-            .field("mask[26]", &self.mask(26usize))
-            .field("mask[27]", &self.mask(27usize))
-            .field("mask[28]", &self.mask(28usize))
-            .field("mask[29]", &self.mask(29usize))
-            .field("mask[30]", &self.mask(30usize))
-            .field("mask[31]", &self.mask(31usize))
+            .field("p[0]", &self.p(0usize))
+            .field("p[1]", &self.p(1usize))
+            .field("p[2]", &self.p(2usize))
+            .field("p[3]", &self.p(3usize))
+            .field("p[4]", &self.p(4usize))
+            .field("p[5]", &self.p(5usize))
+            .field("p[6]", &self.p(6usize))
+            .field("p[7]", &self.p(7usize))
+            .field("p[8]", &self.p(8usize))
+            .field("p[9]", &self.p(9usize))
+            .field("p[10]", &self.p(10usize))
+            .field("p[11]", &self.p(11usize))
+            .field("p[12]", &self.p(12usize))
+            .field("p[13]", &self.p(13usize))
+            .field("p[14]", &self.p(14usize))
+            .field("p[15]", &self.p(15usize))
+            .field("p[16]", &self.p(16usize))
+            .field("p[17]", &self.p(17usize))
+            .field("p[18]", &self.p(18usize))
+            .field("p[19]", &self.p(19usize))
+            .field("p[20]", &self.p(20usize))
+            .field("p[21]", &self.p(21usize))
+            .field("p[22]", &self.p(22usize))
+            .field("p[23]", &self.p(23usize))
+            .field("p[24]", &self.p(24usize))
+            .field("p[25]", &self.p(25usize))
+            .field("p[26]", &self.p(26usize))
+            .field("p[27]", &self.p(27usize))
+            .field("p[28]", &self.p(28usize))
+            .field("p[29]", &self.p(29usize))
+            .field("p[30]", &self.p(30usize))
+            .field("p[31]", &self.p(31usize))
             .finish()
     }
 }
@@ -788,39 +835,39 @@ impl defmt::Format for Mask {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Mask {{ mask[0]: {=bool:?}, mask[1]: {=bool:?}, mask[2]: {=bool:?}, mask[3]: {=bool:?}, mask[4]: {=bool:?}, mask[5]: {=bool:?}, mask[6]: {=bool:?}, mask[7]: {=bool:?}, mask[8]: {=bool:?}, mask[9]: {=bool:?}, mask[10]: {=bool:?}, mask[11]: {=bool:?}, mask[12]: {=bool:?}, mask[13]: {=bool:?}, mask[14]: {=bool:?}, mask[15]: {=bool:?}, mask[16]: {=bool:?}, mask[17]: {=bool:?}, mask[18]: {=bool:?}, mask[19]: {=bool:?}, mask[20]: {=bool:?}, mask[21]: {=bool:?}, mask[22]: {=bool:?}, mask[23]: {=bool:?}, mask[24]: {=bool:?}, mask[25]: {=bool:?}, mask[26]: {=bool:?}, mask[27]: {=bool:?}, mask[28]: {=bool:?}, mask[29]: {=bool:?}, mask[30]: {=bool:?}, mask[31]: {=bool:?} }}",
-            self.mask(0usize),
-            self.mask(1usize),
-            self.mask(2usize),
-            self.mask(3usize),
-            self.mask(4usize),
-            self.mask(5usize),
-            self.mask(6usize),
-            self.mask(7usize),
-            self.mask(8usize),
-            self.mask(9usize),
-            self.mask(10usize),
-            self.mask(11usize),
-            self.mask(12usize),
-            self.mask(13usize),
-            self.mask(14usize),
-            self.mask(15usize),
-            self.mask(16usize),
-            self.mask(17usize),
-            self.mask(18usize),
-            self.mask(19usize),
-            self.mask(20usize),
-            self.mask(21usize),
-            self.mask(22usize),
-            self.mask(23usize),
-            self.mask(24usize),
-            self.mask(25usize),
-            self.mask(26usize),
-            self.mask(27usize),
-            self.mask(28usize),
-            self.mask(29usize),
-            self.mask(30usize),
-            self.mask(31usize)
+            "Mask {{ p[0]: {=bool:?}, p[1]: {=bool:?}, p[2]: {=bool:?}, p[3]: {=bool:?}, p[4]: {=bool:?}, p[5]: {=bool:?}, p[6]: {=bool:?}, p[7]: {=bool:?}, p[8]: {=bool:?}, p[9]: {=bool:?}, p[10]: {=bool:?}, p[11]: {=bool:?}, p[12]: {=bool:?}, p[13]: {=bool:?}, p[14]: {=bool:?}, p[15]: {=bool:?}, p[16]: {=bool:?}, p[17]: {=bool:?}, p[18]: {=bool:?}, p[19]: {=bool:?}, p[20]: {=bool:?}, p[21]: {=bool:?}, p[22]: {=bool:?}, p[23]: {=bool:?}, p[24]: {=bool:?}, p[25]: {=bool:?}, p[26]: {=bool:?}, p[27]: {=bool:?}, p[28]: {=bool:?}, p[29]: {=bool:?}, p[30]: {=bool:?}, p[31]: {=bool:?} }}",
+            self.p(0usize),
+            self.p(1usize),
+            self.p(2usize),
+            self.p(3usize),
+            self.p(4usize),
+            self.p(5usize),
+            self.p(6usize),
+            self.p(7usize),
+            self.p(8usize),
+            self.p(9usize),
+            self.p(10usize),
+            self.p(11usize),
+            self.p(12usize),
+            self.p(13usize),
+            self.p(14usize),
+            self.p(15usize),
+            self.p(16usize),
+            self.p(17usize),
+            self.p(18usize),
+            self.p(19usize),
+            self.p(20usize),
+            self.p(21usize),
+            self.p(22usize),
+            self.p(23usize),
+            self.p(24usize),
+            self.p(25usize),
+            self.p(26usize),
+            self.p(27usize),
+            self.p(28usize),
+            self.p(29usize),
+            self.p(30usize),
+            self.p(31usize)
         )
     }
 }
@@ -832,7 +879,7 @@ impl Mpin {
     #[doc = "Masked port register (bit 0 = P0/1_0, bit 1 = P0/1_1, ..., bit 31 = P0/1_31). 0 = Read: pin is LOW and/or the corresponding bit in the MASK register is 1; write: clear output bit if the corresponding bit in the MASK register is 0. 1 = Read: pin is HIGH and the corresponding bit in the MASK register is 0; write: set output bit if the corresponding bit in the MASK register is 0."]
     #[must_use]
     #[inline(always)]
-    pub const fn mport(&self, n: usize) -> bool {
+    pub const fn p(&self, n: usize) -> bool {
         assert!(n < 32usize);
         let offs = n;
         let val = (self.0 >> offs) & 0x01;
@@ -840,7 +887,7 @@ impl Mpin {
     }
     #[doc = "Masked port register (bit 0 = P0/1_0, bit 1 = P0/1_1, ..., bit 31 = P0/1_31). 0 = Read: pin is LOW and/or the corresponding bit in the MASK register is 1; write: clear output bit if the corresponding bit in the MASK register is 0. 1 = Read: pin is HIGH and the corresponding bit in the MASK register is 0; write: set output bit if the corresponding bit in the MASK register is 0."]
     #[inline(always)]
-    pub const fn set_mport(&mut self, n: usize, val: bool) {
+    pub const fn set_p(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
         let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -855,38 +902,38 @@ impl Default for Mpin {
 impl core::fmt::Debug for Mpin {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Mpin")
-            .field("mport[0]", &self.mport(0usize))
-            .field("mport[1]", &self.mport(1usize))
-            .field("mport[2]", &self.mport(2usize))
-            .field("mport[3]", &self.mport(3usize))
-            .field("mport[4]", &self.mport(4usize))
-            .field("mport[5]", &self.mport(5usize))
-            .field("mport[6]", &self.mport(6usize))
-            .field("mport[7]", &self.mport(7usize))
-            .field("mport[8]", &self.mport(8usize))
-            .field("mport[9]", &self.mport(9usize))
-            .field("mport[10]", &self.mport(10usize))
-            .field("mport[11]", &self.mport(11usize))
-            .field("mport[12]", &self.mport(12usize))
-            .field("mport[13]", &self.mport(13usize))
-            .field("mport[14]", &self.mport(14usize))
-            .field("mport[15]", &self.mport(15usize))
-            .field("mport[16]", &self.mport(16usize))
-            .field("mport[17]", &self.mport(17usize))
-            .field("mport[18]", &self.mport(18usize))
-            .field("mport[19]", &self.mport(19usize))
-            .field("mport[20]", &self.mport(20usize))
-            .field("mport[21]", &self.mport(21usize))
-            .field("mport[22]", &self.mport(22usize))
-            .field("mport[23]", &self.mport(23usize))
-            .field("mport[24]", &self.mport(24usize))
-            .field("mport[25]", &self.mport(25usize))
-            .field("mport[26]", &self.mport(26usize))
-            .field("mport[27]", &self.mport(27usize))
-            .field("mport[28]", &self.mport(28usize))
-            .field("mport[29]", &self.mport(29usize))
-            .field("mport[30]", &self.mport(30usize))
-            .field("mport[31]", &self.mport(31usize))
+            .field("p[0]", &self.p(0usize))
+            .field("p[1]", &self.p(1usize))
+            .field("p[2]", &self.p(2usize))
+            .field("p[3]", &self.p(3usize))
+            .field("p[4]", &self.p(4usize))
+            .field("p[5]", &self.p(5usize))
+            .field("p[6]", &self.p(6usize))
+            .field("p[7]", &self.p(7usize))
+            .field("p[8]", &self.p(8usize))
+            .field("p[9]", &self.p(9usize))
+            .field("p[10]", &self.p(10usize))
+            .field("p[11]", &self.p(11usize))
+            .field("p[12]", &self.p(12usize))
+            .field("p[13]", &self.p(13usize))
+            .field("p[14]", &self.p(14usize))
+            .field("p[15]", &self.p(15usize))
+            .field("p[16]", &self.p(16usize))
+            .field("p[17]", &self.p(17usize))
+            .field("p[18]", &self.p(18usize))
+            .field("p[19]", &self.p(19usize))
+            .field("p[20]", &self.p(20usize))
+            .field("p[21]", &self.p(21usize))
+            .field("p[22]", &self.p(22usize))
+            .field("p[23]", &self.p(23usize))
+            .field("p[24]", &self.p(24usize))
+            .field("p[25]", &self.p(25usize))
+            .field("p[26]", &self.p(26usize))
+            .field("p[27]", &self.p(27usize))
+            .field("p[28]", &self.p(28usize))
+            .field("p[29]", &self.p(29usize))
+            .field("p[30]", &self.p(30usize))
+            .field("p[31]", &self.p(31usize))
             .finish()
     }
 }
@@ -895,39 +942,39 @@ impl defmt::Format for Mpin {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Mpin {{ mport[0]: {=bool:?}, mport[1]: {=bool:?}, mport[2]: {=bool:?}, mport[3]: {=bool:?}, mport[4]: {=bool:?}, mport[5]: {=bool:?}, mport[6]: {=bool:?}, mport[7]: {=bool:?}, mport[8]: {=bool:?}, mport[9]: {=bool:?}, mport[10]: {=bool:?}, mport[11]: {=bool:?}, mport[12]: {=bool:?}, mport[13]: {=bool:?}, mport[14]: {=bool:?}, mport[15]: {=bool:?}, mport[16]: {=bool:?}, mport[17]: {=bool:?}, mport[18]: {=bool:?}, mport[19]: {=bool:?}, mport[20]: {=bool:?}, mport[21]: {=bool:?}, mport[22]: {=bool:?}, mport[23]: {=bool:?}, mport[24]: {=bool:?}, mport[25]: {=bool:?}, mport[26]: {=bool:?}, mport[27]: {=bool:?}, mport[28]: {=bool:?}, mport[29]: {=bool:?}, mport[30]: {=bool:?}, mport[31]: {=bool:?} }}",
-            self.mport(0usize),
-            self.mport(1usize),
-            self.mport(2usize),
-            self.mport(3usize),
-            self.mport(4usize),
-            self.mport(5usize),
-            self.mport(6usize),
-            self.mport(7usize),
-            self.mport(8usize),
-            self.mport(9usize),
-            self.mport(10usize),
-            self.mport(11usize),
-            self.mport(12usize),
-            self.mport(13usize),
-            self.mport(14usize),
-            self.mport(15usize),
-            self.mport(16usize),
-            self.mport(17usize),
-            self.mport(18usize),
-            self.mport(19usize),
-            self.mport(20usize),
-            self.mport(21usize),
-            self.mport(22usize),
-            self.mport(23usize),
-            self.mport(24usize),
-            self.mport(25usize),
-            self.mport(26usize),
-            self.mport(27usize),
-            self.mport(28usize),
-            self.mport(29usize),
-            self.mport(30usize),
-            self.mport(31usize)
+            "Mpin {{ p[0]: {=bool:?}, p[1]: {=bool:?}, p[2]: {=bool:?}, p[3]: {=bool:?}, p[4]: {=bool:?}, p[5]: {=bool:?}, p[6]: {=bool:?}, p[7]: {=bool:?}, p[8]: {=bool:?}, p[9]: {=bool:?}, p[10]: {=bool:?}, p[11]: {=bool:?}, p[12]: {=bool:?}, p[13]: {=bool:?}, p[14]: {=bool:?}, p[15]: {=bool:?}, p[16]: {=bool:?}, p[17]: {=bool:?}, p[18]: {=bool:?}, p[19]: {=bool:?}, p[20]: {=bool:?}, p[21]: {=bool:?}, p[22]: {=bool:?}, p[23]: {=bool:?}, p[24]: {=bool:?}, p[25]: {=bool:?}, p[26]: {=bool:?}, p[27]: {=bool:?}, p[28]: {=bool:?}, p[29]: {=bool:?}, p[30]: {=bool:?}, p[31]: {=bool:?} }}",
+            self.p(0usize),
+            self.p(1usize),
+            self.p(2usize),
+            self.p(3usize),
+            self.p(4usize),
+            self.p(5usize),
+            self.p(6usize),
+            self.p(7usize),
+            self.p(8usize),
+            self.p(9usize),
+            self.p(10usize),
+            self.p(11usize),
+            self.p(12usize),
+            self.p(13usize),
+            self.p(14usize),
+            self.p(15usize),
+            self.p(16usize),
+            self.p(17usize),
+            self.p(18usize),
+            self.p(19usize),
+            self.p(20usize),
+            self.p(21usize),
+            self.p(22usize),
+            self.p(23usize),
+            self.p(24usize),
+            self.p(25usize),
+            self.p(26usize),
+            self.p(27usize),
+            self.p(28usize),
+            self.p(29usize),
+            self.p(30usize),
+            self.p(31usize)
         )
     }
 }
@@ -939,7 +986,7 @@ impl Not {
     #[doc = "Toggle output bits: 0 = no operation. 1 = Toggle output bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn not(&self, n: usize) -> bool {
+    pub const fn p(&self, n: usize) -> bool {
         assert!(n < 32usize);
         let offs = n;
         let val = (self.0 >> offs) & 0x01;
@@ -947,7 +994,7 @@ impl Not {
     }
     #[doc = "Toggle output bits: 0 = no operation. 1 = Toggle output bit."]
     #[inline(always)]
-    pub const fn set_not(&mut self, n: usize, val: bool) {
+    pub const fn set_p(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
         let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -962,38 +1009,38 @@ impl Default for Not {
 impl core::fmt::Debug for Not {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Not")
-            .field("not[0]", &self.not(0usize))
-            .field("not[1]", &self.not(1usize))
-            .field("not[2]", &self.not(2usize))
-            .field("not[3]", &self.not(3usize))
-            .field("not[4]", &self.not(4usize))
-            .field("not[5]", &self.not(5usize))
-            .field("not[6]", &self.not(6usize))
-            .field("not[7]", &self.not(7usize))
-            .field("not[8]", &self.not(8usize))
-            .field("not[9]", &self.not(9usize))
-            .field("not[10]", &self.not(10usize))
-            .field("not[11]", &self.not(11usize))
-            .field("not[12]", &self.not(12usize))
-            .field("not[13]", &self.not(13usize))
-            .field("not[14]", &self.not(14usize))
-            .field("not[15]", &self.not(15usize))
-            .field("not[16]", &self.not(16usize))
-            .field("not[17]", &self.not(17usize))
-            .field("not[18]", &self.not(18usize))
-            .field("not[19]", &self.not(19usize))
-            .field("not[20]", &self.not(20usize))
-            .field("not[21]", &self.not(21usize))
-            .field("not[22]", &self.not(22usize))
-            .field("not[23]", &self.not(23usize))
-            .field("not[24]", &self.not(24usize))
-            .field("not[25]", &self.not(25usize))
-            .field("not[26]", &self.not(26usize))
-            .field("not[27]", &self.not(27usize))
-            .field("not[28]", &self.not(28usize))
-            .field("not[29]", &self.not(29usize))
-            .field("not[30]", &self.not(30usize))
-            .field("not[31]", &self.not(31usize))
+            .field("p[0]", &self.p(0usize))
+            .field("p[1]", &self.p(1usize))
+            .field("p[2]", &self.p(2usize))
+            .field("p[3]", &self.p(3usize))
+            .field("p[4]", &self.p(4usize))
+            .field("p[5]", &self.p(5usize))
+            .field("p[6]", &self.p(6usize))
+            .field("p[7]", &self.p(7usize))
+            .field("p[8]", &self.p(8usize))
+            .field("p[9]", &self.p(9usize))
+            .field("p[10]", &self.p(10usize))
+            .field("p[11]", &self.p(11usize))
+            .field("p[12]", &self.p(12usize))
+            .field("p[13]", &self.p(13usize))
+            .field("p[14]", &self.p(14usize))
+            .field("p[15]", &self.p(15usize))
+            .field("p[16]", &self.p(16usize))
+            .field("p[17]", &self.p(17usize))
+            .field("p[18]", &self.p(18usize))
+            .field("p[19]", &self.p(19usize))
+            .field("p[20]", &self.p(20usize))
+            .field("p[21]", &self.p(21usize))
+            .field("p[22]", &self.p(22usize))
+            .field("p[23]", &self.p(23usize))
+            .field("p[24]", &self.p(24usize))
+            .field("p[25]", &self.p(25usize))
+            .field("p[26]", &self.p(26usize))
+            .field("p[27]", &self.p(27usize))
+            .field("p[28]", &self.p(28usize))
+            .field("p[29]", &self.p(29usize))
+            .field("p[30]", &self.p(30usize))
+            .field("p[31]", &self.p(31usize))
             .finish()
     }
 }
@@ -1002,75 +1049,40 @@ impl defmt::Format for Not {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Not {{ not[0]: {=bool:?}, not[1]: {=bool:?}, not[2]: {=bool:?}, not[3]: {=bool:?}, not[4]: {=bool:?}, not[5]: {=bool:?}, not[6]: {=bool:?}, not[7]: {=bool:?}, not[8]: {=bool:?}, not[9]: {=bool:?}, not[10]: {=bool:?}, not[11]: {=bool:?}, not[12]: {=bool:?}, not[13]: {=bool:?}, not[14]: {=bool:?}, not[15]: {=bool:?}, not[16]: {=bool:?}, not[17]: {=bool:?}, not[18]: {=bool:?}, not[19]: {=bool:?}, not[20]: {=bool:?}, not[21]: {=bool:?}, not[22]: {=bool:?}, not[23]: {=bool:?}, not[24]: {=bool:?}, not[25]: {=bool:?}, not[26]: {=bool:?}, not[27]: {=bool:?}, not[28]: {=bool:?}, not[29]: {=bool:?}, not[30]: {=bool:?}, not[31]: {=bool:?} }}",
-            self.not(0usize),
-            self.not(1usize),
-            self.not(2usize),
-            self.not(3usize),
-            self.not(4usize),
-            self.not(5usize),
-            self.not(6usize),
-            self.not(7usize),
-            self.not(8usize),
-            self.not(9usize),
-            self.not(10usize),
-            self.not(11usize),
-            self.not(12usize),
-            self.not(13usize),
-            self.not(14usize),
-            self.not(15usize),
-            self.not(16usize),
-            self.not(17usize),
-            self.not(18usize),
-            self.not(19usize),
-            self.not(20usize),
-            self.not(21usize),
-            self.not(22usize),
-            self.not(23usize),
-            self.not(24usize),
-            self.not(25usize),
-            self.not(26usize),
-            self.not(27usize),
-            self.not(28usize),
-            self.not(29usize),
-            self.not(30usize),
-            self.not(31usize)
+            "Not {{ p[0]: {=bool:?}, p[1]: {=bool:?}, p[2]: {=bool:?}, p[3]: {=bool:?}, p[4]: {=bool:?}, p[5]: {=bool:?}, p[6]: {=bool:?}, p[7]: {=bool:?}, p[8]: {=bool:?}, p[9]: {=bool:?}, p[10]: {=bool:?}, p[11]: {=bool:?}, p[12]: {=bool:?}, p[13]: {=bool:?}, p[14]: {=bool:?}, p[15]: {=bool:?}, p[16]: {=bool:?}, p[17]: {=bool:?}, p[18]: {=bool:?}, p[19]: {=bool:?}, p[20]: {=bool:?}, p[21]: {=bool:?}, p[22]: {=bool:?}, p[23]: {=bool:?}, p[24]: {=bool:?}, p[25]: {=bool:?}, p[26]: {=bool:?}, p[27]: {=bool:?}, p[28]: {=bool:?}, p[29]: {=bool:?}, p[30]: {=bool:?}, p[31]: {=bool:?} }}",
+            self.p(0usize),
+            self.p(1usize),
+            self.p(2usize),
+            self.p(3usize),
+            self.p(4usize),
+            self.p(5usize),
+            self.p(6usize),
+            self.p(7usize),
+            self.p(8usize),
+            self.p(9usize),
+            self.p(10usize),
+            self.p(11usize),
+            self.p(12usize),
+            self.p(13usize),
+            self.p(14usize),
+            self.p(15usize),
+            self.p(16usize),
+            self.p(17usize),
+            self.p(18usize),
+            self.p(19usize),
+            self.p(20usize),
+            self.p(21usize),
+            self.p(22usize),
+            self.p(23usize),
+            self.p(24usize),
+            self.p(25usize),
+            self.p(26usize),
+            self.p(27usize),
+            self.p(28usize),
+            self.p(29usize),
+            self.p(30usize),
+            self.p(31usize)
         )
-    }
-}
-#[doc = "Byte pin registers port %s; pins PIO%s_0 to PIO%s_31"]
-#[repr(transparent)]
-#[derive(Copy, Clone, Eq, PartialEq)]
-pub struct P(pub u8);
-impl P {
-    #[doc = "Read: state of the pin P0_n, regardless of direction, masking, or alternate function, except that pins configured as analog I/O always read as 0. Write: loads the pin's output bit."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn pbyte(&self) -> bool {
-        let val = self.0 & 0x01;
-        val != 0
-    }
-    #[doc = "Read: state of the pin P0_n, regardless of direction, masking, or alternate function, except that pins configured as analog I/O always read as 0. Write: loads the pin's output bit."]
-    #[inline(always)]
-    pub const fn set_pbyte(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u8) & 0x01));
-    }
-}
-impl Default for P {
-    #[inline(always)]
-    fn default() -> P {
-        P(0)
-    }
-}
-impl core::fmt::Debug for P {
-    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("P").field("pbyte", &self.pbyte()).finish()
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for P {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "P {{ pbyte: {=bool:?} }}", self.pbyte())
     }
 }
 #[doc = "Portpin register port 0"]
@@ -1081,7 +1093,7 @@ impl Pin {
     #[doc = "Reads pin states or loads output bits (bit 0 = P0/1_0, bit 1 = P0/1_1, ..., bit 31 = P0/1_31). 0 = Read: pin is low; write: clear output bit. 1 = Read: pin is high; write: set output bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn port(&self, n: usize) -> bool {
+    pub const fn p(&self, n: usize) -> bool {
         assert!(n < 32usize);
         let offs = n;
         let val = (self.0 >> offs) & 0x01;
@@ -1089,7 +1101,7 @@ impl Pin {
     }
     #[doc = "Reads pin states or loads output bits (bit 0 = P0/1_0, bit 1 = P0/1_1, ..., bit 31 = P0/1_31). 0 = Read: pin is low; write: clear output bit. 1 = Read: pin is high; write: set output bit."]
     #[inline(always)]
-    pub const fn set_port(&mut self, n: usize, val: bool) {
+    pub const fn set_p(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
         let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -1104,38 +1116,38 @@ impl Default for Pin {
 impl core::fmt::Debug for Pin {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Pin")
-            .field("port[0]", &self.port(0usize))
-            .field("port[1]", &self.port(1usize))
-            .field("port[2]", &self.port(2usize))
-            .field("port[3]", &self.port(3usize))
-            .field("port[4]", &self.port(4usize))
-            .field("port[5]", &self.port(5usize))
-            .field("port[6]", &self.port(6usize))
-            .field("port[7]", &self.port(7usize))
-            .field("port[8]", &self.port(8usize))
-            .field("port[9]", &self.port(9usize))
-            .field("port[10]", &self.port(10usize))
-            .field("port[11]", &self.port(11usize))
-            .field("port[12]", &self.port(12usize))
-            .field("port[13]", &self.port(13usize))
-            .field("port[14]", &self.port(14usize))
-            .field("port[15]", &self.port(15usize))
-            .field("port[16]", &self.port(16usize))
-            .field("port[17]", &self.port(17usize))
-            .field("port[18]", &self.port(18usize))
-            .field("port[19]", &self.port(19usize))
-            .field("port[20]", &self.port(20usize))
-            .field("port[21]", &self.port(21usize))
-            .field("port[22]", &self.port(22usize))
-            .field("port[23]", &self.port(23usize))
-            .field("port[24]", &self.port(24usize))
-            .field("port[25]", &self.port(25usize))
-            .field("port[26]", &self.port(26usize))
-            .field("port[27]", &self.port(27usize))
-            .field("port[28]", &self.port(28usize))
-            .field("port[29]", &self.port(29usize))
-            .field("port[30]", &self.port(30usize))
-            .field("port[31]", &self.port(31usize))
+            .field("p[0]", &self.p(0usize))
+            .field("p[1]", &self.p(1usize))
+            .field("p[2]", &self.p(2usize))
+            .field("p[3]", &self.p(3usize))
+            .field("p[4]", &self.p(4usize))
+            .field("p[5]", &self.p(5usize))
+            .field("p[6]", &self.p(6usize))
+            .field("p[7]", &self.p(7usize))
+            .field("p[8]", &self.p(8usize))
+            .field("p[9]", &self.p(9usize))
+            .field("p[10]", &self.p(10usize))
+            .field("p[11]", &self.p(11usize))
+            .field("p[12]", &self.p(12usize))
+            .field("p[13]", &self.p(13usize))
+            .field("p[14]", &self.p(14usize))
+            .field("p[15]", &self.p(15usize))
+            .field("p[16]", &self.p(16usize))
+            .field("p[17]", &self.p(17usize))
+            .field("p[18]", &self.p(18usize))
+            .field("p[19]", &self.p(19usize))
+            .field("p[20]", &self.p(20usize))
+            .field("p[21]", &self.p(21usize))
+            .field("p[22]", &self.p(22usize))
+            .field("p[23]", &self.p(23usize))
+            .field("p[24]", &self.p(24usize))
+            .field("p[25]", &self.p(25usize))
+            .field("p[26]", &self.p(26usize))
+            .field("p[27]", &self.p(27usize))
+            .field("p[28]", &self.p(28usize))
+            .field("p[29]", &self.p(29usize))
+            .field("p[30]", &self.p(30usize))
+            .field("p[31]", &self.p(31usize))
             .finish()
     }
 }
@@ -1144,39 +1156,39 @@ impl defmt::Format for Pin {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pin {{ port[0]: {=bool:?}, port[1]: {=bool:?}, port[2]: {=bool:?}, port[3]: {=bool:?}, port[4]: {=bool:?}, port[5]: {=bool:?}, port[6]: {=bool:?}, port[7]: {=bool:?}, port[8]: {=bool:?}, port[9]: {=bool:?}, port[10]: {=bool:?}, port[11]: {=bool:?}, port[12]: {=bool:?}, port[13]: {=bool:?}, port[14]: {=bool:?}, port[15]: {=bool:?}, port[16]: {=bool:?}, port[17]: {=bool:?}, port[18]: {=bool:?}, port[19]: {=bool:?}, port[20]: {=bool:?}, port[21]: {=bool:?}, port[22]: {=bool:?}, port[23]: {=bool:?}, port[24]: {=bool:?}, port[25]: {=bool:?}, port[26]: {=bool:?}, port[27]: {=bool:?}, port[28]: {=bool:?}, port[29]: {=bool:?}, port[30]: {=bool:?}, port[31]: {=bool:?} }}",
-            self.port(0usize),
-            self.port(1usize),
-            self.port(2usize),
-            self.port(3usize),
-            self.port(4usize),
-            self.port(5usize),
-            self.port(6usize),
-            self.port(7usize),
-            self.port(8usize),
-            self.port(9usize),
-            self.port(10usize),
-            self.port(11usize),
-            self.port(12usize),
-            self.port(13usize),
-            self.port(14usize),
-            self.port(15usize),
-            self.port(16usize),
-            self.port(17usize),
-            self.port(18usize),
-            self.port(19usize),
-            self.port(20usize),
-            self.port(21usize),
-            self.port(22usize),
-            self.port(23usize),
-            self.port(24usize),
-            self.port(25usize),
-            self.port(26usize),
-            self.port(27usize),
-            self.port(28usize),
-            self.port(29usize),
-            self.port(30usize),
-            self.port(31usize)
+            "Pin {{ p[0]: {=bool:?}, p[1]: {=bool:?}, p[2]: {=bool:?}, p[3]: {=bool:?}, p[4]: {=bool:?}, p[5]: {=bool:?}, p[6]: {=bool:?}, p[7]: {=bool:?}, p[8]: {=bool:?}, p[9]: {=bool:?}, p[10]: {=bool:?}, p[11]: {=bool:?}, p[12]: {=bool:?}, p[13]: {=bool:?}, p[14]: {=bool:?}, p[15]: {=bool:?}, p[16]: {=bool:?}, p[17]: {=bool:?}, p[18]: {=bool:?}, p[19]: {=bool:?}, p[20]: {=bool:?}, p[21]: {=bool:?}, p[22]: {=bool:?}, p[23]: {=bool:?}, p[24]: {=bool:?}, p[25]: {=bool:?}, p[26]: {=bool:?}, p[27]: {=bool:?}, p[28]: {=bool:?}, p[29]: {=bool:?}, p[30]: {=bool:?}, p[31]: {=bool:?} }}",
+            self.p(0usize),
+            self.p(1usize),
+            self.p(2usize),
+            self.p(3usize),
+            self.p(4usize),
+            self.p(5usize),
+            self.p(6usize),
+            self.p(7usize),
+            self.p(8usize),
+            self.p(9usize),
+            self.p(10usize),
+            self.p(11usize),
+            self.p(12usize),
+            self.p(13usize),
+            self.p(14usize),
+            self.p(15usize),
+            self.p(16usize),
+            self.p(17usize),
+            self.p(18usize),
+            self.p(19usize),
+            self.p(20usize),
+            self.p(21usize),
+            self.p(22usize),
+            self.p(23usize),
+            self.p(24usize),
+            self.p(25usize),
+            self.p(26usize),
+            self.p(27usize),
+            self.p(28usize),
+            self.p(29usize),
+            self.p(30usize),
+            self.p(31usize)
         )
     }
 }
@@ -1461,7 +1473,7 @@ impl Set {
     #[doc = "Read or set output bits. 0 = Read: output bit: write: no operation. 1 = Read: output bit; write: set output bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn set(&self, n: usize) -> bool {
+    pub const fn p(&self, n: usize) -> bool {
         assert!(n < 32usize);
         let offs = n;
         let val = (self.0 >> offs) & 0x01;
@@ -1469,7 +1481,7 @@ impl Set {
     }
     #[doc = "Read or set output bits. 0 = Read: output bit: write: no operation. 1 = Read: output bit; write: set output bit."]
     #[inline(always)]
-    pub const fn set_set(&mut self, n: usize, val: bool) {
+    pub const fn set_p(&mut self, n: usize, val: bool) {
         assert!(n < 32usize);
         let offs = n;
         self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
@@ -1484,38 +1496,38 @@ impl Default for Set {
 impl core::fmt::Debug for Set {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Set")
-            .field("set[0]", &self.set(0usize))
-            .field("set[1]", &self.set(1usize))
-            .field("set[2]", &self.set(2usize))
-            .field("set[3]", &self.set(3usize))
-            .field("set[4]", &self.set(4usize))
-            .field("set[5]", &self.set(5usize))
-            .field("set[6]", &self.set(6usize))
-            .field("set[7]", &self.set(7usize))
-            .field("set[8]", &self.set(8usize))
-            .field("set[9]", &self.set(9usize))
-            .field("set[10]", &self.set(10usize))
-            .field("set[11]", &self.set(11usize))
-            .field("set[12]", &self.set(12usize))
-            .field("set[13]", &self.set(13usize))
-            .field("set[14]", &self.set(14usize))
-            .field("set[15]", &self.set(15usize))
-            .field("set[16]", &self.set(16usize))
-            .field("set[17]", &self.set(17usize))
-            .field("set[18]", &self.set(18usize))
-            .field("set[19]", &self.set(19usize))
-            .field("set[20]", &self.set(20usize))
-            .field("set[21]", &self.set(21usize))
-            .field("set[22]", &self.set(22usize))
-            .field("set[23]", &self.set(23usize))
-            .field("set[24]", &self.set(24usize))
-            .field("set[25]", &self.set(25usize))
-            .field("set[26]", &self.set(26usize))
-            .field("set[27]", &self.set(27usize))
-            .field("set[28]", &self.set(28usize))
-            .field("set[29]", &self.set(29usize))
-            .field("set[30]", &self.set(30usize))
-            .field("set[31]", &self.set(31usize))
+            .field("p[0]", &self.p(0usize))
+            .field("p[1]", &self.p(1usize))
+            .field("p[2]", &self.p(2usize))
+            .field("p[3]", &self.p(3usize))
+            .field("p[4]", &self.p(4usize))
+            .field("p[5]", &self.p(5usize))
+            .field("p[6]", &self.p(6usize))
+            .field("p[7]", &self.p(7usize))
+            .field("p[8]", &self.p(8usize))
+            .field("p[9]", &self.p(9usize))
+            .field("p[10]", &self.p(10usize))
+            .field("p[11]", &self.p(11usize))
+            .field("p[12]", &self.p(12usize))
+            .field("p[13]", &self.p(13usize))
+            .field("p[14]", &self.p(14usize))
+            .field("p[15]", &self.p(15usize))
+            .field("p[16]", &self.p(16usize))
+            .field("p[17]", &self.p(17usize))
+            .field("p[18]", &self.p(18usize))
+            .field("p[19]", &self.p(19usize))
+            .field("p[20]", &self.p(20usize))
+            .field("p[21]", &self.p(21usize))
+            .field("p[22]", &self.p(22usize))
+            .field("p[23]", &self.p(23usize))
+            .field("p[24]", &self.p(24usize))
+            .field("p[25]", &self.p(25usize))
+            .field("p[26]", &self.p(26usize))
+            .field("p[27]", &self.p(27usize))
+            .field("p[28]", &self.p(28usize))
+            .field("p[29]", &self.p(29usize))
+            .field("p[30]", &self.p(30usize))
+            .field("p[31]", &self.p(31usize))
             .finish()
     }
 }
@@ -1524,39 +1536,39 @@ impl defmt::Format for Set {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Set {{ set[0]: {=bool:?}, set[1]: {=bool:?}, set[2]: {=bool:?}, set[3]: {=bool:?}, set[4]: {=bool:?}, set[5]: {=bool:?}, set[6]: {=bool:?}, set[7]: {=bool:?}, set[8]: {=bool:?}, set[9]: {=bool:?}, set[10]: {=bool:?}, set[11]: {=bool:?}, set[12]: {=bool:?}, set[13]: {=bool:?}, set[14]: {=bool:?}, set[15]: {=bool:?}, set[16]: {=bool:?}, set[17]: {=bool:?}, set[18]: {=bool:?}, set[19]: {=bool:?}, set[20]: {=bool:?}, set[21]: {=bool:?}, set[22]: {=bool:?}, set[23]: {=bool:?}, set[24]: {=bool:?}, set[25]: {=bool:?}, set[26]: {=bool:?}, set[27]: {=bool:?}, set[28]: {=bool:?}, set[29]: {=bool:?}, set[30]: {=bool:?}, set[31]: {=bool:?} }}",
-            self.set(0usize),
-            self.set(1usize),
-            self.set(2usize),
-            self.set(3usize),
-            self.set(4usize),
-            self.set(5usize),
-            self.set(6usize),
-            self.set(7usize),
-            self.set(8usize),
-            self.set(9usize),
-            self.set(10usize),
-            self.set(11usize),
-            self.set(12usize),
-            self.set(13usize),
-            self.set(14usize),
-            self.set(15usize),
-            self.set(16usize),
-            self.set(17usize),
-            self.set(18usize),
-            self.set(19usize),
-            self.set(20usize),
-            self.set(21usize),
-            self.set(22usize),
-            self.set(23usize),
-            self.set(24usize),
-            self.set(25usize),
-            self.set(26usize),
-            self.set(27usize),
-            self.set(28usize),
-            self.set(29usize),
-            self.set(30usize),
-            self.set(31usize)
+            "Set {{ p[0]: {=bool:?}, p[1]: {=bool:?}, p[2]: {=bool:?}, p[3]: {=bool:?}, p[4]: {=bool:?}, p[5]: {=bool:?}, p[6]: {=bool:?}, p[7]: {=bool:?}, p[8]: {=bool:?}, p[9]: {=bool:?}, p[10]: {=bool:?}, p[11]: {=bool:?}, p[12]: {=bool:?}, p[13]: {=bool:?}, p[14]: {=bool:?}, p[15]: {=bool:?}, p[16]: {=bool:?}, p[17]: {=bool:?}, p[18]: {=bool:?}, p[19]: {=bool:?}, p[20]: {=bool:?}, p[21]: {=bool:?}, p[22]: {=bool:?}, p[23]: {=bool:?}, p[24]: {=bool:?}, p[25]: {=bool:?}, p[26]: {=bool:?}, p[27]: {=bool:?}, p[28]: {=bool:?}, p[29]: {=bool:?}, p[30]: {=bool:?}, p[31]: {=bool:?} }}",
+            self.p(0usize),
+            self.p(1usize),
+            self.p(2usize),
+            self.p(3usize),
+            self.p(4usize),
+            self.p(5usize),
+            self.p(6usize),
+            self.p(7usize),
+            self.p(8usize),
+            self.p(9usize),
+            self.p(10usize),
+            self.p(11usize),
+            self.p(12usize),
+            self.p(13usize),
+            self.p(14usize),
+            self.p(15usize),
+            self.p(16usize),
+            self.p(17usize),
+            self.p(18usize),
+            self.p(19usize),
+            self.p(20usize),
+            self.p(21usize),
+            self.p(22usize),
+            self.p(23usize),
+            self.p(24usize),
+            self.p(25usize),
+            self.p(26usize),
+            self.p(27usize),
+            self.p(28usize),
+            self.p(29usize),
+            self.p(30usize),
+            self.p(31usize)
         )
     }
 }

@@ -1,3 +1,37 @@
+#[doc = "GPIO port"]
+#[derive(Copy, Clone, Eq, PartialEq)]
+pub struct Gpio {
+    ptr: *mut u8,
+}
+unsafe impl Send for Gpio {}
+unsafe impl Sync for Gpio {}
+impl Gpio {
+    #[inline(always)]
+    pub const unsafe fn from_ptr(ptr: *mut ()) -> Self {
+        Self { ptr: ptr as _ }
+    }
+    #[inline(always)]
+    pub const fn as_ptr(&self) -> *mut () {
+        self.ptr as _
+    }
+    #[doc = "Byte pin registers port 0; pins PIO0_0 to PIO0_31"]
+    #[inline(always)]
+    pub const fn b(self, n: usize) -> crate::common::Reg<regs::B0, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(n * 32usize) as _) }
+    }
+    #[doc = "Word pin registers port 0"]
+    #[inline(always)]
+    pub const fn w(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
+        assert!(n < 2usize);
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x1000usize + n * 128usize) as _) }
+    }
+    #[inline(always)]
+    pub const fn port(self, n: usize) -> Port {
+        assert!(n < 2usize);
+        unsafe { Port::from_ptr(self.ptr.add(0x2000usize + n * 4usize) as _) }
+    }
+}
 #[doc = "GPIO group interrupt"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct GroupInt {
@@ -99,7 +133,6 @@ impl PinInt {
         unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x24usize) as _) }
     }
 }
-#[doc = "GPIO port"]
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct Port {
     ptr: *mut u8,
@@ -115,59 +148,40 @@ impl Port {
     pub const fn as_ptr(&self) -> *mut () {
         self.ptr as _
     }
-    #[doc = "Byte pin registers"]
+    #[doc = "Direction registers port n"]
     #[inline(always)]
-    pub const fn b(self, n: usize) -> regs::B {
-        assert!(n < 2usize);
-        unsafe { regs::B::from_ptr(self.ptr.add(n * 32usize) as _) }
+    pub const fn dir(self) -> crate::common::Reg<regs::Dir, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x0usize) as _) }
     }
-    #[doc = "Word pin registers port 0"]
+    #[doc = "Mask register port n"]
     #[inline(always)]
-    pub const fn w(self, n: usize) -> crate::common::Reg<u32, crate::common::RW> {
-        assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x1000usize + n * 128usize) as _) }
+    pub const fn mask(self) -> crate::common::Reg<regs::Mask, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x80usize) as _) }
     }
-    #[doc = "Direction registers port 0/1"]
+    #[doc = "Portpin register port n"]
     #[inline(always)]
-    pub const fn dir(self, n: usize) -> crate::common::Reg<regs::Dir, crate::common::RW> {
-        assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x2000usize + n * 4usize) as _) }
+    pub const fn pin(self) -> crate::common::Reg<regs::Pin, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x0100usize) as _) }
     }
-    #[doc = "Mask register port 0/1"]
+    #[doc = "Masked port register port n"]
     #[inline(always)]
-    pub const fn mask(self, n: usize) -> crate::common::Reg<regs::Mask, crate::common::RW> {
-        assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x2080usize + n * 4usize) as _) }
+    pub const fn mpin(self) -> crate::common::Reg<regs::Mpin, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x0180usize) as _) }
     }
-    #[doc = "Portpin register port 0"]
+    #[doc = "Write: Set register for port n Read: output bits for port n."]
     #[inline(always)]
-    pub const fn pin(self, n: usize) -> crate::common::Reg<regs::Pin, crate::common::RW> {
-        assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x2100usize + n * 4usize) as _) }
+    pub const fn set(self) -> crate::common::Reg<regs::Set, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x0200usize) as _) }
     }
-    #[doc = "Masked port register port 0/1"]
+    #[doc = "Clear port n"]
     #[inline(always)]
-    pub const fn mpin(self, n: usize) -> crate::common::Reg<regs::Mpin, crate::common::RW> {
-        assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x2180usize + n * 4usize) as _) }
+    pub const fn clr(self) -> crate::common::Reg<regs::Clr, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x0280usize) as _) }
     }
-    #[doc = "Write: Set register for port 0/1 Read: output bits for port 0/1"]
+    #[doc = "Toggle port n"]
     #[inline(always)]
-    pub const fn set(self, n: usize) -> crate::common::Reg<regs::Set, crate::common::RW> {
-        assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x2200usize + n * 4usize) as _) }
-    }
-    #[doc = "Clear port 0/1"]
-    #[inline(always)]
-    pub const fn clr(self, n: usize) -> crate::common::Reg<regs::Clr, crate::common::W> {
-        assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x2280usize + n * 4usize) as _) }
-    }
-    #[doc = "Toggle port 0/1"]
-    #[inline(always)]
-    pub const fn not(self, n: usize) -> crate::common::Reg<regs::Not, crate::common::W> {
-        assert!(n < 2usize);
-        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x2300usize + n * 4usize) as _) }
+    pub const fn not(self) -> crate::common::Reg<regs::Not, crate::common::RW> {
+        unsafe { crate::common::Reg::from_ptr(self.ptr.add(0x02fcusize) as _) }
     }
 }
 pub mod regs;

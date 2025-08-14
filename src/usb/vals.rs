@@ -88,3 +88,34 @@ impl From<Intonnak> for u8 {
         Intonnak::to_bits(val)
     }
 }
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum LpmSup {
+    #[doc = "LPM not supported."]
+    LPM_NOT_SUPPORTED = 0x0,
+    #[doc = "LPM supported."]
+    LPM_SUPPORTED = 0x01,
+}
+impl LpmSup {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> LpmSup {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for LpmSup {
+    #[inline(always)]
+    fn from(val: u8) -> LpmSup {
+        LpmSup::from_bits(val)
+    }
+}
+impl From<LpmSup> for u8 {
+    #[inline(always)]
+    fn from(val: LpmSup) -> u8 {
+        LpmSup::to_bits(val)
+    }
+}

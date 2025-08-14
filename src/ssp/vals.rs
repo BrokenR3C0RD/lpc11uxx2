@@ -155,9 +155,9 @@ impl From<Frf> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Lbm {
     #[doc = "During normal operation."]
-    NORMAL_OPERATION = 0x0,
+    DURING_NORMAL_OPERAT = 0x0,
     #[doc = "Serial input is taken from the serial output (MOSI or MISO) rather than the serial input pin (MISO or MOSI respectively)."]
-    SERIAL_OUTPUT = 0x01,
+    SERIAL_INPUT_IS_TAKE = 0x01,
 }
 impl Lbm {
     #[inline(always)]

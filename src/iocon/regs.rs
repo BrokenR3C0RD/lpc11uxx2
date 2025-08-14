@@ -107,14 +107,14 @@ impl Pio {
     #[doc = "Selects 10 ns input glitch filter."]
     #[must_use]
     #[inline(always)]
-    pub const fn filter(&self) -> super::vals::Filtr {
+    pub const fn filter(&self) -> bool {
         let val = (self.0 >> 8usize) & 0x01;
-        super::vals::Filtr::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Selects 10 ns input glitch filter."]
     #[inline(always)]
-    pub const fn set_filter(&mut self, val: super::vals::Filtr) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+    pub const fn set_filter(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
     }
     #[doc = "Selects I2C mode (see Section 7.3.8). Select Standard mode (I2CMODE = 00, default) or Standard I/O functionality (I2CMODE = 01) if the pin function is GPIO (FUNC = 000)."]
     #[must_use]
@@ -131,14 +131,14 @@ impl Pio {
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio {
@@ -166,7 +166,7 @@ impl defmt::Format for Pio {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio {{ func: {=u8:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, admode: {:?}, filter: {:?}, i2cmode: {:?}, od: {:?} }}",
+            "Pio {{ func: {=u8:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, admode: {:?}, filter: {=bool:?}, i2cmode: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -186,13 +186,13 @@ impl Pio0_0 {
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_0 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_0 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_0::from_bits(val as u8)
+        super::vals::FuncPIO0_0::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_0) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_0) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -222,26 +222,26 @@ impl Pio0_0 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::ResetPio00Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::ResetPio00Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::ResetPio00Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_0 {
@@ -266,7 +266,7 @@ impl defmt::Format for Pio0_0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_0 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_0 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -283,13 +283,13 @@ impl Pio0_1 {
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_1 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_1 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_1::from_bits(val as u8)
+        super::vals::FuncPIO0_1::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_1) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_1) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -319,26 +319,26 @@ impl Pio0_1 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio01Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio01Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio01Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_1 {
@@ -363,7 +363,7 @@ impl defmt::Format for Pio0_1 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_1 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_1 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -380,13 +380,13 @@ impl Pio0_10 {
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_10 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_10 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_10::from_bits(val as u8)
+        super::vals::FuncPIO0_10::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_10) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_10) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -416,26 +416,26 @@ impl Pio0_10 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::SwclkPio010Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::SwclkPio010Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::SwclkPio010Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_10 {
@@ -460,7 +460,7 @@ impl defmt::Format for Pio0_10 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_10 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_10 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -477,13 +477,13 @@ impl Pio0_11 {
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_11 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_11 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_11::from_bits(val as u8)
+        super::vals::FuncPIO0_11::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_11) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_11) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -513,14 +513,14 @@ impl Pio0_11 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::TdiPio011Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::TdiPio011Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::TdiPio011Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Selects Analog/Digital mode."]
     #[must_use]
@@ -537,26 +537,26 @@ impl Pio0_11 {
     #[doc = "Selects 10 ns input glitch filter."]
     #[must_use]
     #[inline(always)]
-    pub const fn filtr(&self) -> super::vals::Filtr {
+    pub const fn filtr(&self) -> bool {
         let val = (self.0 >> 8usize) & 0x01;
-        super::vals::Filtr::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Selects 10 ns input glitch filter."]
     #[inline(always)]
-    pub const fn set_filtr(&mut self, val: super::vals::Filtr) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+    pub const fn set_filtr(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_11 {
@@ -583,7 +583,7 @@ impl defmt::Format for Pio0_11 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_11 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, admode: {:?}, filtr: {:?}, od: {:?} }}",
+            "Pio0_11 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, admode: {:?}, filtr: {=bool:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -602,13 +602,13 @@ impl Pio0_12 {
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_12 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_12 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_12::from_bits(val as u8)
+        super::vals::FuncPIO0_12::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_12) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_12) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -638,14 +638,14 @@ impl Pio0_12 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::TmsPio012Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::TmsPio012Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::TmsPio012Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Selects Analog/Digital mode."]
     #[must_use]
@@ -662,26 +662,26 @@ impl Pio0_12 {
     #[doc = "Selects 10 ns input glitch filter."]
     #[must_use]
     #[inline(always)]
-    pub const fn filtr(&self) -> super::vals::Filtr {
+    pub const fn filtr(&self) -> bool {
         let val = (self.0 >> 8usize) & 0x01;
-        super::vals::Filtr::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Selects 10 ns input glitch filter."]
     #[inline(always)]
-    pub const fn set_filtr(&mut self, val: super::vals::Filtr) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+    pub const fn set_filtr(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_12 {
@@ -708,7 +708,7 @@ impl defmt::Format for Pio0_12 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_12 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, admode: {:?}, filtr: {:?}, od: {:?} }}",
+            "Pio0_12 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, admode: {:?}, filtr: {=bool:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -727,13 +727,13 @@ impl Pio0_13 {
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_13 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_13 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_13::from_bits(val as u8)
+        super::vals::FuncPIO0_13::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_13) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_13) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -763,14 +763,14 @@ impl Pio0_13 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::TdoPio013Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::TdoPio013Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::TdoPio013Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Selects Analog/Digital mode."]
     #[must_use]
@@ -787,26 +787,26 @@ impl Pio0_13 {
     #[doc = "Selects 10 ns input glitch filter."]
     #[must_use]
     #[inline(always)]
-    pub const fn filtr(&self) -> super::vals::Filtr {
+    pub const fn filtr(&self) -> bool {
         let val = (self.0 >> 8usize) & 0x01;
-        super::vals::Filtr::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Selects 10 ns input glitch filter."]
     #[inline(always)]
-    pub const fn set_filtr(&mut self, val: super::vals::Filtr) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+    pub const fn set_filtr(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_13 {
@@ -833,7 +833,7 @@ impl defmt::Format for Pio0_13 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_13 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, admode: {:?}, filtr: {:?}, od: {:?} }}",
+            "Pio0_13 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, admode: {:?}, filtr: {=bool:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -852,13 +852,13 @@ impl Pio0_14 {
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_14 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_14 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_14::from_bits(val as u8)
+        super::vals::FuncPIO0_14::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_14) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_14) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -888,14 +888,14 @@ impl Pio0_14 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::TrstPio014Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::TrstPio014Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::TrstPio014Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Selects Analog/Digital mode."]
     #[must_use]
@@ -912,26 +912,26 @@ impl Pio0_14 {
     #[doc = "Selects 10 ns input glitch filter."]
     #[must_use]
     #[inline(always)]
-    pub const fn filtr(&self) -> super::vals::Filtr {
+    pub const fn filtr(&self) -> bool {
         let val = (self.0 >> 8usize) & 0x01;
-        super::vals::Filtr::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Selects 10 ns input glitch filter."]
     #[inline(always)]
-    pub const fn set_filtr(&mut self, val: super::vals::Filtr) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+    pub const fn set_filtr(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_14 {
@@ -958,7 +958,7 @@ impl defmt::Format for Pio0_14 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_14 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, admode: {:?}, filtr: {:?}, od: {:?} }}",
+            "Pio0_14 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, admode: {:?}, filtr: {=bool:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -977,13 +977,13 @@ impl Pio0_15 {
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_15 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_15 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_15::from_bits(val as u8)
+        super::vals::FuncPIO0_15::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_15) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_15) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -1013,14 +1013,14 @@ impl Pio0_15 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::SwdioPio015Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::SwdioPio015Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::SwdioPio015Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Selects Analog/Digital mode."]
     #[must_use]
@@ -1037,26 +1037,26 @@ impl Pio0_15 {
     #[doc = "Selects 10 ns input glitch filter."]
     #[must_use]
     #[inline(always)]
-    pub const fn filtr(&self) -> super::vals::Filtr {
+    pub const fn filtr(&self) -> bool {
         let val = (self.0 >> 8usize) & 0x01;
-        super::vals::Filtr::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Selects 10 ns input glitch filter."]
     #[inline(always)]
-    pub const fn set_filtr(&mut self, val: super::vals::Filtr) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+    pub const fn set_filtr(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_15 {
@@ -1083,7 +1083,7 @@ impl defmt::Format for Pio0_15 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_15 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, admode: {:?}, filtr: {:?}, od: {:?} }}",
+            "Pio0_15 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, admode: {:?}, filtr: {=bool:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -1102,13 +1102,13 @@ impl Pio0_16 {
     #[doc = "Selects pin function. This pin functions as WAKEUP pin if the LPC11Uxx is in Deep power-down mode regardless of the value of FUNC. Values 0x3 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_16 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_16 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_16::from_bits(val as u8)
+        super::vals::FuncPIO0_16::from_bits(val as u8)
     }
     #[doc = "Selects pin function. This pin functions as WAKEUP pin if the LPC11Uxx is in Deep power-down mode regardless of the value of FUNC. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_16) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_16) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -1138,14 +1138,14 @@ impl Pio0_16 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio016Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio016Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio016Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Selects Analog/Digital mode."]
     #[must_use]
@@ -1162,26 +1162,26 @@ impl Pio0_16 {
     #[doc = "Selects 10 ns input glitch filter."]
     #[must_use]
     #[inline(always)]
-    pub const fn filtr(&self) -> super::vals::Filtr {
+    pub const fn filtr(&self) -> bool {
         let val = (self.0 >> 8usize) & 0x01;
-        super::vals::Filtr::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Selects 10 ns input glitch filter."]
     #[inline(always)]
-    pub const fn set_filtr(&mut self, val: super::vals::Filtr) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+    pub const fn set_filtr(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_16 {
@@ -1208,7 +1208,7 @@ impl defmt::Format for Pio0_16 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_16 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, admode: {:?}, filtr: {:?}, od: {:?} }}",
+            "Pio0_16 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, admode: {:?}, filtr: {=bool:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -1227,13 +1227,13 @@ impl Pio0_17 {
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_17 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_17 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_17::from_bits(val as u8)
+        super::vals::FuncPIO0_17::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_17) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_17) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -1263,26 +1263,26 @@ impl Pio0_17 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio017Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio017Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio017Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_17 {
@@ -1307,7 +1307,7 @@ impl defmt::Format for Pio0_17 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_17 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_17 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -1324,13 +1324,13 @@ impl Pio0_18 {
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_18 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_18 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_18::from_bits(val as u8)
+        super::vals::FuncPIO0_18::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_18) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_18) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -1360,26 +1360,26 @@ impl Pio0_18 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio018Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio018Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio018Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_18 {
@@ -1404,7 +1404,7 @@ impl defmt::Format for Pio0_18 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_18 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_18 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -1421,13 +1421,13 @@ impl Pio0_19 {
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_19 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_19 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_19::from_bits(val as u8)
+        super::vals::FuncPIO0_19::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_19) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_19) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -1457,26 +1457,26 @@ impl Pio0_19 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio019Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio019Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio019Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_19 {
@@ -1501,7 +1501,7 @@ impl defmt::Format for Pio0_19 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_19 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_19 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -1518,13 +1518,13 @@ impl Pio0_2 {
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_2 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_2 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_2::from_bits(val as u8)
+        super::vals::FuncPIO0_2::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_2) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_2) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -1554,26 +1554,26 @@ impl Pio0_2 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio02Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio02Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio02Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_2 {
@@ -1598,7 +1598,7 @@ impl defmt::Format for Pio0_2 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_2 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_2 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -1615,13 +1615,13 @@ impl Pio0_20 {
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_20 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_20 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_20::from_bits(val as u8)
+        super::vals::FuncPIO0_20::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_20) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_20) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -1651,26 +1651,26 @@ impl Pio0_20 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio020Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio020Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio020Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_20 {
@@ -1695,7 +1695,7 @@ impl defmt::Format for Pio0_20 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_20 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_20 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -1712,13 +1712,13 @@ impl Pio0_21 {
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_21 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_21 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_21::from_bits(val as u8)
+        super::vals::FuncPIO0_21::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_21) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_21) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -1748,26 +1748,26 @@ impl Pio0_21 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio021Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio021Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio021Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_21 {
@@ -1792,7 +1792,7 @@ impl defmt::Format for Pio0_21 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_21 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_21 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -1809,13 +1809,13 @@ impl Pio0_22 {
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_22 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_22 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_22::from_bits(val as u8)
+        super::vals::FuncPIO0_22::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x4 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_22) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_22) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -1845,14 +1845,14 @@ impl Pio0_22 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio022Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio022Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio022Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Selects Analog/Digital mode."]
     #[must_use]
@@ -1869,26 +1869,26 @@ impl Pio0_22 {
     #[doc = "Selects 10 ns input glitch filter."]
     #[must_use]
     #[inline(always)]
-    pub const fn filtr(&self) -> super::vals::Filtr {
+    pub const fn filtr(&self) -> bool {
         let val = (self.0 >> 8usize) & 0x01;
-        super::vals::Filtr::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Selects 10 ns input glitch filter."]
     #[inline(always)]
-    pub const fn set_filtr(&mut self, val: super::vals::Filtr) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+    pub const fn set_filtr(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_22 {
@@ -1915,7 +1915,7 @@ impl defmt::Format for Pio0_22 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_22 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, admode: {:?}, filtr: {:?}, od: {:?} }}",
+            "Pio0_22 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, admode: {:?}, filtr: {=bool:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -1934,13 +1934,13 @@ impl Pio0_23 {
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_23 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_23 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_23::from_bits(val as u8)
+        super::vals::FuncPIO0_23::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_23) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_23) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -1970,14 +1970,14 @@ impl Pio0_23 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio023Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio023Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio023Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Selects Analog/Digital mode."]
     #[must_use]
@@ -1994,26 +1994,26 @@ impl Pio0_23 {
     #[doc = "Selects 10 ns input glitch filter."]
     #[must_use]
     #[inline(always)]
-    pub const fn filtr(&self) -> super::vals::Filtr {
+    pub const fn filtr(&self) -> bool {
         let val = (self.0 >> 8usize) & 0x01;
-        super::vals::Filtr::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Selects 10 ns input glitch filter."]
     #[inline(always)]
-    pub const fn set_filtr(&mut self, val: super::vals::Filtr) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
+    pub const fn set_filtr(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_23 {
@@ -2040,7 +2040,7 @@ impl defmt::Format for Pio0_23 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_23 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, admode: {:?}, filtr: {:?}, od: {:?} }}",
+            "Pio0_23 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, admode: {:?}, filtr: {=bool:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -2059,13 +2059,13 @@ impl Pio0_3 {
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_3 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_3 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_3::from_bits(val as u8)
+        super::vals::FuncPIO0_3::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_3) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_3) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -2095,26 +2095,26 @@ impl Pio0_3 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio03Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio03Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio03Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_3 {
@@ -2139,7 +2139,7 @@ impl defmt::Format for Pio0_3 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_3 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_3 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -2156,13 +2156,13 @@ impl Pio0_4 {
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_4 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_4 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_4::from_bits(val as u8)
+        super::vals::FuncPIO0_4::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_4) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_4) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects I2C mode (see Section 7.3.8). Select Standard mode (I2CMODE = 00, default) or Standard I/O functionality (I2CMODE = 01) if the pin function is GPIO (FUNC = 000)."]
@@ -2211,13 +2211,13 @@ impl Pio0_5 {
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_5 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_5 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_5::from_bits(val as u8)
+        super::vals::FuncPIO0_5::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_5) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_5) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects I2C mode (see Section 7.3.8). Select Standard mode (I2CMODE = 00, default) or Standard I/O functionality (I2CMODE = 01) if the pin function is GPIO (FUNC = 000)."]
@@ -2266,13 +2266,13 @@ impl Pio0_6 {
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_6 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_6 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_6::from_bits(val as u8)
+        super::vals::FuncPIO0_6::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_6) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_6) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -2302,26 +2302,26 @@ impl Pio0_6 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio06Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio06Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio06Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_6 {
@@ -2346,7 +2346,7 @@ impl defmt::Format for Pio0_6 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_6 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_6 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -2363,13 +2363,13 @@ impl Pio0_7 {
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_7 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_7 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_7::from_bits(val as u8)
+        super::vals::FuncPIO0_7::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x2 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_7) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_7) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -2399,26 +2399,26 @@ impl Pio0_7 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio07Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio07Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio07Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_7 {
@@ -2443,7 +2443,7 @@ impl defmt::Format for Pio0_7 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_7 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_7 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -2460,13 +2460,13 @@ impl Pio0_8 {
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_8 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_8 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_8::from_bits(val as u8)
+        super::vals::FuncPIO0_8::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_8) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_8) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -2496,26 +2496,26 @@ impl Pio0_8 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio08Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio08Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio08Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_8 {
@@ -2540,7 +2540,7 @@ impl defmt::Format for Pio0_8 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_8 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_8 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -2557,13 +2557,13 @@ impl Pio0_9 {
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[must_use]
     #[inline(always)]
-    pub const fn func(&self) -> super::vals::FuncPio0_9 {
+    pub const fn func(&self) -> super::vals::FuncPIO0_9 {
         let val = self.0 & 0x07;
-        super::vals::FuncPio0_9::from_bits(val as u8)
+        super::vals::FuncPIO0_9::from_bits(val as u8)
     }
     #[doc = "Selects pin function. Values 0x3 to 0x7 are reserved."]
     #[inline(always)]
-    pub const fn set_func(&mut self, val: super::vals::FuncPio0_9) {
+    pub const fn set_func(&mut self, val: super::vals::FuncPIO0_9) {
         self.0 = (self.0 & !0x07) | (((val.to_bits() as u32) & 0x07));
     }
     #[doc = "Selects function mode (on-chip pull-up/pull-down resistor control)."]
@@ -2593,26 +2593,26 @@ impl Pio0_9 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio09Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio09Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio09Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio0_9 {
@@ -2637,7 +2637,7 @@ impl defmt::Format for Pio0_9 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio0_9 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio0_9 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -2690,26 +2690,26 @@ impl Pio1_0 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio10Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio10Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio10Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_0 {
@@ -2734,7 +2734,7 @@ impl defmt::Format for Pio1_0 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_0 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_0 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -2787,26 +2787,26 @@ impl Pio1_1 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio11Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio11Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio11Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_1 {
@@ -2831,7 +2831,7 @@ impl defmt::Format for Pio1_1 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_1 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_1 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -2884,26 +2884,26 @@ impl Pio1_10 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio110Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio110Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio110Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_10 {
@@ -2928,7 +2928,7 @@ impl defmt::Format for Pio1_10 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_10 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_10 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -2981,26 +2981,26 @@ impl Pio1_11 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio111Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio111Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio111Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_11 {
@@ -3025,7 +3025,7 @@ impl defmt::Format for Pio1_11 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_11 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_11 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -3078,26 +3078,26 @@ impl Pio1_12 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio112Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio112Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio112Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_12 {
@@ -3122,7 +3122,7 @@ impl defmt::Format for Pio1_12 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_12 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_12 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -3175,26 +3175,26 @@ impl Pio1_13 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio113Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio113Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio113Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_13 {
@@ -3219,7 +3219,7 @@ impl defmt::Format for Pio1_13 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_13 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_13 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -3272,26 +3272,26 @@ impl Pio1_14 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio114Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio114Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio114Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_14 {
@@ -3316,7 +3316,7 @@ impl defmt::Format for Pio1_14 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_14 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_14 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -3369,26 +3369,26 @@ impl Pio1_15 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio115Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio115Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio115Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_15 {
@@ -3413,7 +3413,7 @@ impl defmt::Format for Pio1_15 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_15 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_15 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -3466,26 +3466,26 @@ impl Pio1_16 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio116Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio116Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio116Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_16 {
@@ -3510,7 +3510,7 @@ impl defmt::Format for Pio1_16 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_16 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_16 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -3563,26 +3563,26 @@ impl Pio1_17 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio117Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio117Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio117Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_17 {
@@ -3607,7 +3607,7 @@ impl defmt::Format for Pio1_17 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_17 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_17 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -3660,26 +3660,26 @@ impl Pio1_18 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio118Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio118Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio118Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_18 {
@@ -3704,7 +3704,7 @@ impl defmt::Format for Pio1_18 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_18 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_18 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -3757,26 +3757,26 @@ impl Pio1_19 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio119Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio119Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio119Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_19 {
@@ -3801,7 +3801,7 @@ impl defmt::Format for Pio1_19 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_19 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_19 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -3854,26 +3854,26 @@ impl Pio1_2 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio12Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio12Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio12Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_2 {
@@ -3898,7 +3898,7 @@ impl defmt::Format for Pio1_2 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_2 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_2 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -3951,26 +3951,26 @@ impl Pio1_20 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio120Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio120Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio120Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_20 {
@@ -3995,7 +3995,7 @@ impl defmt::Format for Pio1_20 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_20 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_20 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -4048,26 +4048,26 @@ impl Pio1_21 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio121Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio121Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio121Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_21 {
@@ -4092,7 +4092,7 @@ impl defmt::Format for Pio1_21 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_21 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_21 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -4145,26 +4145,26 @@ impl Pio1_22 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio122Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio122Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio122Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_22 {
@@ -4189,7 +4189,7 @@ impl defmt::Format for Pio1_22 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_22 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_22 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -4242,26 +4242,26 @@ impl Pio1_23 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio123Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio123Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio123Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_23 {
@@ -4286,7 +4286,7 @@ impl defmt::Format for Pio1_23 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_23 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_23 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -4339,26 +4339,26 @@ impl Pio1_24 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio124Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio124Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio124Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_24 {
@@ -4383,7 +4383,7 @@ impl defmt::Format for Pio1_24 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_24 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_24 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -4436,26 +4436,26 @@ impl Pio1_25 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio125Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio125Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio125Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_25 {
@@ -4480,7 +4480,7 @@ impl defmt::Format for Pio1_25 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_25 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_25 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -4533,26 +4533,26 @@ impl Pio1_26 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio126Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio126Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio126Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_26 {
@@ -4577,7 +4577,7 @@ impl defmt::Format for Pio1_26 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_26 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_26 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -4630,26 +4630,26 @@ impl Pio1_27 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio127Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio127Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio127Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_27 {
@@ -4674,7 +4674,7 @@ impl defmt::Format for Pio1_27 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_27 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_27 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -4727,26 +4727,26 @@ impl Pio1_28 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio128Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio128Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio128Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_28 {
@@ -4771,7 +4771,7 @@ impl defmt::Format for Pio1_28 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_28 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_28 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -4824,26 +4824,26 @@ impl Pio1_29 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio129Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio129Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio129Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_29 {
@@ -4868,7 +4868,7 @@ impl defmt::Format for Pio1_29 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_29 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_29 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -4921,26 +4921,26 @@ impl Pio1_3 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio13Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio13Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio13Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_3 {
@@ -4965,7 +4965,7 @@ impl defmt::Format for Pio1_3 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_3 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_3 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -5018,26 +5018,26 @@ impl Pio1_31 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio131Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio131Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio131Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_31 {
@@ -5062,7 +5062,7 @@ impl defmt::Format for Pio1_31 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_31 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_31 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -5115,26 +5115,26 @@ impl Pio1_4 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio14Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio14Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio14Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_4 {
@@ -5159,7 +5159,7 @@ impl defmt::Format for Pio1_4 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_4 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_4 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -5212,26 +5212,26 @@ impl Pio1_5 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio15Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio15Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio15Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_5 {
@@ -5256,7 +5256,7 @@ impl defmt::Format for Pio1_5 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_5 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_5 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -5309,26 +5309,26 @@ impl Pio1_6 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio16Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio16Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio16Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_6 {
@@ -5353,7 +5353,7 @@ impl defmt::Format for Pio1_6 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_6 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_6 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -5406,26 +5406,26 @@ impl Pio1_7 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio17Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio17Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio17Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_7 {
@@ -5450,7 +5450,7 @@ impl defmt::Format for Pio1_7 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_7 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_7 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -5503,26 +5503,26 @@ impl Pio1_8 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio18Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio18Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio18Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_8 {
@@ -5547,7 +5547,7 @@ impl defmt::Format for Pio1_8 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_8 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_8 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),
@@ -5600,26 +5600,26 @@ impl Pio1_9 {
     #[doc = "Invert input"]
     #[must_use]
     #[inline(always)]
-    pub const fn inv(&self) -> bool {
+    pub const fn inv(&self) -> super::vals::Pio19Inv {
         let val = (self.0 >> 6usize) & 0x01;
-        val != 0
+        super::vals::Pio19Inv::from_bits(val as u8)
     }
     #[doc = "Invert input"]
     #[inline(always)]
-    pub const fn set_inv(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
+    pub const fn set_inv(&mut self, val: super::vals::Pio19Inv) {
+        self.0 = (self.0 & !(0x01 << 6usize)) | (((val.to_bits() as u32) & 0x01) << 6usize);
     }
     #[doc = "Open-drain mode."]
     #[must_use]
     #[inline(always)]
-    pub const fn od(&self) -> super::vals::Od {
+    pub const fn od(&self) -> bool {
         let val = (self.0 >> 10usize) & 0x01;
-        super::vals::Od::from_bits(val as u8)
+        val != 0
     }
     #[doc = "Open-drain mode."]
     #[inline(always)]
-    pub const fn set_od(&mut self, val: super::vals::Od) {
-        self.0 = (self.0 & !(0x01 << 10usize)) | (((val.to_bits() as u32) & 0x01) << 10usize);
+    pub const fn set_od(&mut self, val: bool) {
+        self.0 = (self.0 & !(0x01 << 10usize)) | (((val as u32) & 0x01) << 10usize);
     }
 }
 impl Default for Pio1_9 {
@@ -5644,7 +5644,7 @@ impl defmt::Format for Pio1_9 {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Pio1_9 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {=bool:?}, od: {:?} }}",
+            "Pio1_9 {{ func: {:?}, mode: {:?}, hys: {=bool:?}, inv: {:?}, od: {=bool:?} }}",
             self.func(),
             self.mode(),
             self.hys(),

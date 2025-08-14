@@ -32,38 +32,7 @@ impl From<Admode> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Filtr {
-    #[doc = "Filter enabled."]
-    ENABLED = 0x0,
-    #[doc = "Filter disabled."]
-    DISABLED = 0x01,
-}
-impl Filtr {
-    #[inline(always)]
-    pub const fn from_bits(val: u8) -> Filtr {
-        unsafe { core::mem::transmute(val & 0x01) }
-    }
-    #[inline(always)]
-    pub const fn to_bits(self) -> u8 {
-        unsafe { core::mem::transmute(self) }
-    }
-}
-impl From<u8> for Filtr {
-    #[inline(always)]
-    fn from(val: u8) -> Filtr {
-        Filtr::from_bits(val)
-    }
-}
-impl From<Filtr> for u8 {
-    #[inline(always)]
-    fn from(val: Filtr) -> u8 {
-        Filtr::to_bits(val)
-    }
-}
-#[repr(u8)]
-#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_0 {
+pub enum FuncPIO0_0 {
     #[doc = "RESET."]
     RESET = 0x0,
     #[doc = "PIO0_0."]
@@ -75,9 +44,9 @@ pub enum FuncPio0_0 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_0 {
+impl FuncPIO0_0 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_0 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_0 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -85,22 +54,22 @@ impl FuncPio0_0 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_0 {
+impl From<u8> for FuncPIO0_0 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_0 {
-        FuncPio0_0::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_0 {
+        FuncPIO0_0::from_bits(val)
     }
 }
-impl From<FuncPio0_0> for u8 {
+impl From<FuncPIO0_0> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_0) -> u8 {
-        FuncPio0_0::to_bits(val)
+    fn from(val: FuncPIO0_0) -> u8 {
+        FuncPIO0_0::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_1 {
+pub enum FuncPIO0_1 {
     #[doc = "PIO0_1."]
     PIO = 0x0,
     #[doc = "CLKOUT."]
@@ -114,9 +83,9 @@ pub enum FuncPio0_1 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_1 {
+impl FuncPIO0_1 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_1 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_1 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -124,22 +93,22 @@ impl FuncPio0_1 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_1 {
+impl From<u8> for FuncPIO0_1 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_1 {
-        FuncPio0_1::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_1 {
+        FuncPIO0_1::from_bits(val)
     }
 }
-impl From<FuncPio0_1> for u8 {
+impl From<FuncPIO0_1> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_1) -> u8 {
-        FuncPio0_1::to_bits(val)
+    fn from(val: FuncPIO0_1) -> u8 {
+        FuncPIO0_1::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_10 {
+pub enum FuncPIO0_10 {
     #[doc = "SWCLK."]
     SWCLK = 0x0,
     #[doc = "PIO0_10."]
@@ -153,9 +122,9 @@ pub enum FuncPio0_10 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_10 {
+impl FuncPIO0_10 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_10 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_10 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -163,22 +132,22 @@ impl FuncPio0_10 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_10 {
+impl From<u8> for FuncPIO0_10 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_10 {
-        FuncPio0_10::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_10 {
+        FuncPIO0_10::from_bits(val)
     }
 }
-impl From<FuncPio0_10> for u8 {
+impl From<FuncPIO0_10> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_10) -> u8 {
-        FuncPio0_10::to_bits(val)
+    fn from(val: FuncPIO0_10) -> u8 {
+        FuncPIO0_10::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_11 {
+pub enum FuncPIO0_11 {
     #[doc = "TDI."]
     TDI = 0x0,
     #[doc = "PIO0_11."]
@@ -192,9 +161,9 @@ pub enum FuncPio0_11 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_11 {
+impl FuncPIO0_11 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_11 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_11 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -202,22 +171,22 @@ impl FuncPio0_11 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_11 {
+impl From<u8> for FuncPIO0_11 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_11 {
-        FuncPio0_11::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_11 {
+        FuncPIO0_11::from_bits(val)
     }
 }
-impl From<FuncPio0_11> for u8 {
+impl From<FuncPIO0_11> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_11) -> u8 {
-        FuncPio0_11::to_bits(val)
+    fn from(val: FuncPIO0_11) -> u8 {
+        FuncPIO0_11::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_12 {
+pub enum FuncPIO0_12 {
     #[doc = "TMS."]
     TMS = 0x0,
     #[doc = "PIO0_12."]
@@ -231,9 +200,9 @@ pub enum FuncPio0_12 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_12 {
+impl FuncPIO0_12 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_12 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_12 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -241,22 +210,22 @@ impl FuncPio0_12 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_12 {
+impl From<u8> for FuncPIO0_12 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_12 {
-        FuncPio0_12::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_12 {
+        FuncPIO0_12::from_bits(val)
     }
 }
-impl From<FuncPio0_12> for u8 {
+impl From<FuncPIO0_12> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_12) -> u8 {
-        FuncPio0_12::to_bits(val)
+    fn from(val: FuncPIO0_12) -> u8 {
+        FuncPIO0_12::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_13 {
+pub enum FuncPIO0_13 {
     #[doc = "TDO."]
     TDO = 0x0,
     #[doc = "PIO0_13."]
@@ -270,9 +239,9 @@ pub enum FuncPio0_13 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_13 {
+impl FuncPIO0_13 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_13 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_13 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -280,22 +249,22 @@ impl FuncPio0_13 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_13 {
+impl From<u8> for FuncPIO0_13 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_13 {
-        FuncPio0_13::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_13 {
+        FuncPIO0_13::from_bits(val)
     }
 }
-impl From<FuncPio0_13> for u8 {
+impl From<FuncPIO0_13> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_13) -> u8 {
-        FuncPio0_13::to_bits(val)
+    fn from(val: FuncPIO0_13) -> u8 {
+        FuncPIO0_13::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_14 {
+pub enum FuncPIO0_14 {
     #[doc = "TRST."]
     TRST = 0x0,
     #[doc = "PIO0_14."]
@@ -309,9 +278,9 @@ pub enum FuncPio0_14 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_14 {
+impl FuncPIO0_14 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_14 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_14 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -319,22 +288,22 @@ impl FuncPio0_14 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_14 {
+impl From<u8> for FuncPIO0_14 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_14 {
-        FuncPio0_14::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_14 {
+        FuncPIO0_14::from_bits(val)
     }
 }
-impl From<FuncPio0_14> for u8 {
+impl From<FuncPIO0_14> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_14) -> u8 {
-        FuncPio0_14::to_bits(val)
+    fn from(val: FuncPIO0_14) -> u8 {
+        FuncPIO0_14::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_15 {
+pub enum FuncPIO0_15 {
     #[doc = "SWDIO."]
     SWDIO = 0x0,
     #[doc = "PIO0_15."]
@@ -348,9 +317,9 @@ pub enum FuncPio0_15 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_15 {
+impl FuncPIO0_15 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_15 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_15 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -358,22 +327,22 @@ impl FuncPio0_15 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_15 {
+impl From<u8> for FuncPIO0_15 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_15 {
-        FuncPio0_15::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_15 {
+        FuncPIO0_15::from_bits(val)
     }
 }
-impl From<FuncPio0_15> for u8 {
+impl From<FuncPIO0_15> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_15) -> u8 {
-        FuncPio0_15::to_bits(val)
+    fn from(val: FuncPIO0_15) -> u8 {
+        FuncPIO0_15::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_16 {
+pub enum FuncPIO0_16 {
     #[doc = "PIO0_16."]
     PIO = 0x0,
     #[doc = "AD5."]
@@ -386,9 +355,9 @@ pub enum FuncPio0_16 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_16 {
+impl FuncPIO0_16 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_16 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_16 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -396,22 +365,22 @@ impl FuncPio0_16 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_16 {
+impl From<u8> for FuncPIO0_16 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_16 {
-        FuncPio0_16::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_16 {
+        FuncPIO0_16::from_bits(val)
     }
 }
-impl From<FuncPio0_16> for u8 {
+impl From<FuncPIO0_16> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_16) -> u8 {
-        FuncPio0_16::to_bits(val)
+    fn from(val: FuncPIO0_16) -> u8 {
+        FuncPIO0_16::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_17 {
+pub enum FuncPIO0_17 {
     #[doc = "PIO0_17."]
     PIO = 0x0,
     #[doc = "RTS."]
@@ -425,9 +394,9 @@ pub enum FuncPio0_17 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_17 {
+impl FuncPIO0_17 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_17 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_17 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -435,22 +404,22 @@ impl FuncPio0_17 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_17 {
+impl From<u8> for FuncPIO0_17 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_17 {
-        FuncPio0_17::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_17 {
+        FuncPIO0_17::from_bits(val)
     }
 }
-impl From<FuncPio0_17> for u8 {
+impl From<FuncPIO0_17> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_17) -> u8 {
-        FuncPio0_17::to_bits(val)
+    fn from(val: FuncPIO0_17) -> u8 {
+        FuncPIO0_17::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_18 {
+pub enum FuncPIO0_18 {
     #[doc = "PIO0_18."]
     PIO = 0x0,
     #[doc = "RXD."]
@@ -463,9 +432,9 @@ pub enum FuncPio0_18 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_18 {
+impl FuncPIO0_18 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_18 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_18 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -473,22 +442,22 @@ impl FuncPio0_18 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_18 {
+impl From<u8> for FuncPIO0_18 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_18 {
-        FuncPio0_18::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_18 {
+        FuncPIO0_18::from_bits(val)
     }
 }
-impl From<FuncPio0_18> for u8 {
+impl From<FuncPIO0_18> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_18) -> u8 {
-        FuncPio0_18::to_bits(val)
+    fn from(val: FuncPIO0_18) -> u8 {
+        FuncPIO0_18::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_19 {
+pub enum FuncPIO0_19 {
     #[doc = "PIO0_19."]
     PIO = 0x0,
     #[doc = "TXD."]
@@ -501,9 +470,9 @@ pub enum FuncPio0_19 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_19 {
+impl FuncPIO0_19 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_19 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_19 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -511,22 +480,22 @@ impl FuncPio0_19 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_19 {
+impl From<u8> for FuncPIO0_19 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_19 {
-        FuncPio0_19::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_19 {
+        FuncPIO0_19::from_bits(val)
     }
 }
-impl From<FuncPio0_19> for u8 {
+impl From<FuncPIO0_19> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_19) -> u8 {
-        FuncPio0_19::to_bits(val)
+    fn from(val: FuncPIO0_19) -> u8 {
+        FuncPIO0_19::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_2 {
+pub enum FuncPIO0_2 {
     #[doc = "PIO0_2."]
     PIO = 0x0,
     #[doc = "SSEL0."]
@@ -539,9 +508,9 @@ pub enum FuncPio0_2 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_2 {
+impl FuncPIO0_2 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_2 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_2 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -549,22 +518,22 @@ impl FuncPio0_2 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_2 {
+impl From<u8> for FuncPIO0_2 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_2 {
-        FuncPio0_2::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_2 {
+        FuncPIO0_2::from_bits(val)
     }
 }
-impl From<FuncPio0_2> for u8 {
+impl From<FuncPIO0_2> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_2) -> u8 {
-        FuncPio0_2::to_bits(val)
+    fn from(val: FuncPIO0_2) -> u8 {
+        FuncPIO0_2::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_20 {
+pub enum FuncPIO0_20 {
     #[doc = "PIO0_20."]
     PIO = 0x0,
     #[doc = "CT16B1_CAP0."]
@@ -576,9 +545,9 @@ pub enum FuncPio0_20 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_20 {
+impl FuncPIO0_20 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_20 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_20 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -586,22 +555,22 @@ impl FuncPio0_20 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_20 {
+impl From<u8> for FuncPIO0_20 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_20 {
-        FuncPio0_20::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_20 {
+        FuncPIO0_20::from_bits(val)
     }
 }
-impl From<FuncPio0_20> for u8 {
+impl From<FuncPIO0_20> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_20) -> u8 {
-        FuncPio0_20::to_bits(val)
+    fn from(val: FuncPIO0_20) -> u8 {
+        FuncPIO0_20::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_21 {
+pub enum FuncPIO0_21 {
     #[doc = "PIO0_21."]
     PIO = 0x0,
     #[doc = "CT16B1_MAT0."]
@@ -614,9 +583,9 @@ pub enum FuncPio0_21 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_21 {
+impl FuncPIO0_21 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_21 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_21 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -624,22 +593,22 @@ impl FuncPio0_21 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_21 {
+impl From<u8> for FuncPIO0_21 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_21 {
-        FuncPio0_21::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_21 {
+        FuncPIO0_21::from_bits(val)
     }
 }
-impl From<FuncPio0_21> for u8 {
+impl From<FuncPIO0_21> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_21) -> u8 {
-        FuncPio0_21::to_bits(val)
+    fn from(val: FuncPIO0_21) -> u8 {
+        FuncPIO0_21::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_22 {
+pub enum FuncPIO0_22 {
     #[doc = "PIO0_22."]
     PIO = 0x0,
     #[doc = "AD6."]
@@ -653,9 +622,9 @@ pub enum FuncPio0_22 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_22 {
+impl FuncPIO0_22 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_22 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_22 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -663,22 +632,22 @@ impl FuncPio0_22 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_22 {
+impl From<u8> for FuncPIO0_22 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_22 {
-        FuncPio0_22::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_22 {
+        FuncPIO0_22::from_bits(val)
     }
 }
-impl From<FuncPio0_22> for u8 {
+impl From<FuncPIO0_22> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_22) -> u8 {
-        FuncPio0_22::to_bits(val)
+    fn from(val: FuncPIO0_22) -> u8 {
+        FuncPIO0_22::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_23 {
+pub enum FuncPIO0_23 {
     #[doc = "PIO0_23."]
     PIO = 0x0,
     #[doc = "AD7."]
@@ -690,9 +659,9 @@ pub enum FuncPio0_23 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_23 {
+impl FuncPIO0_23 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_23 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_23 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -700,22 +669,22 @@ impl FuncPio0_23 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_23 {
+impl From<u8> for FuncPIO0_23 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_23 {
-        FuncPio0_23::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_23 {
+        FuncPIO0_23::from_bits(val)
     }
 }
-impl From<FuncPio0_23> for u8 {
+impl From<FuncPIO0_23> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_23) -> u8 {
-        FuncPio0_23::to_bits(val)
+    fn from(val: FuncPIO0_23) -> u8 {
+        FuncPIO0_23::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_3 {
+pub enum FuncPIO0_3 {
     #[doc = "PIO0_3."]
     PIO = 0x0,
     #[doc = "USB_VBUS."]
@@ -727,9 +696,9 @@ pub enum FuncPio0_3 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_3 {
+impl FuncPIO0_3 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_3 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_3 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -737,26 +706,26 @@ impl FuncPio0_3 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_3 {
+impl From<u8> for FuncPIO0_3 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_3 {
-        FuncPio0_3::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_3 {
+        FuncPIO0_3::from_bits(val)
     }
 }
-impl From<FuncPio0_3> for u8 {
+impl From<FuncPIO0_3> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_3) -> u8 {
-        FuncPio0_3::to_bits(val)
+    fn from(val: FuncPIO0_3) -> u8 {
+        FuncPIO0_3::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_4 {
+pub enum FuncPIO0_4 {
     #[doc = "PIO0_4 (open-drain pin)."]
     PIO = 0x0,
     #[doc = "I2C SCL (open-drain pin)."]
-    I2C_SCL = 0x01,
+    I2C_SCL_OPEN_DRAIN = 0x01,
     _RESERVED_2 = 0x02,
     _RESERVED_3 = 0x03,
     _RESERVED_4 = 0x04,
@@ -764,9 +733,9 @@ pub enum FuncPio0_4 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_4 {
+impl FuncPIO0_4 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_4 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_4 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -774,26 +743,26 @@ impl FuncPio0_4 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_4 {
+impl From<u8> for FuncPIO0_4 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_4 {
-        FuncPio0_4::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_4 {
+        FuncPIO0_4::from_bits(val)
     }
 }
-impl From<FuncPio0_4> for u8 {
+impl From<FuncPIO0_4> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_4) -> u8 {
-        FuncPio0_4::to_bits(val)
+    fn from(val: FuncPIO0_4) -> u8 {
+        FuncPIO0_4::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_5 {
+pub enum FuncPIO0_5 {
     #[doc = "PIO0_5 (open-drain pin)."]
     PIO = 0x0,
     #[doc = "I2C SDA (open-drain pin)."]
-    I2C_SDA = 0x01,
+    I2C_SDA_OPEN_DRAIN = 0x01,
     _RESERVED_2 = 0x02,
     _RESERVED_3 = 0x03,
     _RESERVED_4 = 0x04,
@@ -801,9 +770,9 @@ pub enum FuncPio0_5 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_5 {
+impl FuncPIO0_5 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_5 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_5 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -811,22 +780,22 @@ impl FuncPio0_5 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_5 {
+impl From<u8> for FuncPIO0_5 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_5 {
-        FuncPio0_5::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_5 {
+        FuncPIO0_5::from_bits(val)
     }
 }
-impl From<FuncPio0_5> for u8 {
+impl From<FuncPIO0_5> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_5) -> u8 {
-        FuncPio0_5::to_bits(val)
+    fn from(val: FuncPIO0_5) -> u8 {
+        FuncPIO0_5::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_6 {
+pub enum FuncPIO0_6 {
     #[doc = "PIO0_6."]
     PIO = 0x0,
     #[doc = "USB_CONNECT."]
@@ -839,9 +808,9 @@ pub enum FuncPio0_6 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_6 {
+impl FuncPIO0_6 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_6 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_6 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -849,22 +818,22 @@ impl FuncPio0_6 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_6 {
+impl From<u8> for FuncPIO0_6 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_6 {
-        FuncPio0_6::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_6 {
+        FuncPIO0_6::from_bits(val)
     }
 }
-impl From<FuncPio0_6> for u8 {
+impl From<FuncPIO0_6> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_6) -> u8 {
-        FuncPio0_6::to_bits(val)
+    fn from(val: FuncPIO0_6) -> u8 {
+        FuncPIO0_6::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_7 {
+pub enum FuncPIO0_7 {
     #[doc = "PIO0_7."]
     PIO = 0x0,
     #[doc = "CTS."]
@@ -876,9 +845,9 @@ pub enum FuncPio0_7 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_7 {
+impl FuncPIO0_7 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_7 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_7 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -886,22 +855,22 @@ impl FuncPio0_7 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_7 {
+impl From<u8> for FuncPIO0_7 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_7 {
-        FuncPio0_7::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_7 {
+        FuncPIO0_7::from_bits(val)
     }
 }
-impl From<FuncPio0_7> for u8 {
+impl From<FuncPIO0_7> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_7) -> u8 {
-        FuncPio0_7::to_bits(val)
+    fn from(val: FuncPIO0_7) -> u8 {
+        FuncPIO0_7::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_8 {
+pub enum FuncPIO0_8 {
     #[doc = "PIO0_8."]
     PIO = 0x0,
     #[doc = "MISO0."]
@@ -914,9 +883,9 @@ pub enum FuncPio0_8 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_8 {
+impl FuncPIO0_8 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_8 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_8 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -924,22 +893,22 @@ impl FuncPio0_8 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_8 {
+impl From<u8> for FuncPIO0_8 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_8 {
-        FuncPio0_8::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_8 {
+        FuncPIO0_8::from_bits(val)
     }
 }
-impl From<FuncPio0_8> for u8 {
+impl From<FuncPIO0_8> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_8) -> u8 {
-        FuncPio0_8::to_bits(val)
+    fn from(val: FuncPIO0_8) -> u8 {
+        FuncPIO0_8::to_bits(val)
     }
 }
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum FuncPio0_9 {
+pub enum FuncPIO0_9 {
     #[doc = "PIO0_9."]
     PIO = 0x0,
     #[doc = "MOSI0."]
@@ -952,9 +921,9 @@ pub enum FuncPio0_9 {
     _RESERVED_6 = 0x06,
     _RESERVED_7 = 0x07,
 }
-impl FuncPio0_9 {
+impl FuncPIO0_9 {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> FuncPio0_9 {
+    pub const fn from_bits(val: u8) -> FuncPIO0_9 {
         unsafe { core::mem::transmute(val & 0x07) }
     }
     #[inline(always)]
@@ -962,16 +931,16 @@ impl FuncPio0_9 {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for FuncPio0_9 {
+impl From<u8> for FuncPIO0_9 {
     #[inline(always)]
-    fn from(val: u8) -> FuncPio0_9 {
-        FuncPio0_9::from_bits(val)
+    fn from(val: u8) -> FuncPIO0_9 {
+        FuncPIO0_9::from_bits(val)
     }
 }
-impl From<FuncPio0_9> for u8 {
+impl From<FuncPIO0_9> for u8 {
     #[inline(always)]
-    fn from(val: FuncPio0_9) -> u8 {
-        FuncPio0_9::to_bits(val)
+    fn from(val: FuncPIO0_9) -> u8 {
+        FuncPIO0_9::to_bits(val)
     }
 }
 #[repr(u8)]
@@ -2136,11 +2105,11 @@ impl From<FuncPio1_9> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum I2cmode {
     #[doc = "Standard mode/ Fast-mode I2C."]
-    STANDARD_MODE = 0x0,
+    STANDARD_FAST_I2C = 0x0,
     #[doc = "Standard I/O functionality"]
-    STANDARD_IO = 0x01,
+    PIO = 0x01,
     #[doc = "Fast-mode Plus I2C"]
-    FAST_MODE_PLUS = 0x02,
+    FAST_MODE_PLUS_I2C = 0x02,
     _RESERVED_3 = 0x03,
 }
 impl I2cmode {
@@ -2176,7 +2145,7 @@ pub enum Mode {
     #[doc = "Pull-up resistor enabled."]
     PULL_UP = 0x02,
     #[doc = "Repeater mode."]
-    REPEATER = 0x03,
+    REPEATER_MODE = 0x03,
 }
 impl Mode {
     #[inline(always)]
@@ -2203,15 +2172,15 @@ impl From<Mode> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-pub enum Od {
-    #[doc = "Disable."]
-    DISABLED = 0x0,
-    #[doc = "Open-drain mode enabled. This is not a true open-drain mode."]
-    OPEN_DRAIN = 0x01,
+pub enum Pio016Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
 }
-impl Od {
+impl Pio016Inv {
     #[inline(always)]
-    pub const fn from_bits(val: u8) -> Od {
+    pub const fn from_bits(val: u8) -> Pio016Inv {
         unsafe { core::mem::transmute(val & 0x01) }
     }
     #[inline(always)]
@@ -2219,15 +2188,1627 @@ impl Od {
         unsafe { core::mem::transmute(self) }
     }
 }
-impl From<u8> for Od {
+impl From<u8> for Pio016Inv {
     #[inline(always)]
-    fn from(val: u8) -> Od {
-        Od::from_bits(val)
+    fn from(val: u8) -> Pio016Inv {
+        Pio016Inv::from_bits(val)
     }
 }
-impl From<Od> for u8 {
+impl From<Pio016Inv> for u8 {
     #[inline(always)]
-    fn from(val: Od) -> u8 {
-        Od::to_bits(val)
+    fn from(val: Pio016Inv) -> u8 {
+        Pio016Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio017Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio017Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio017Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio017Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio017Inv {
+        Pio017Inv::from_bits(val)
+    }
+}
+impl From<Pio017Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio017Inv) -> u8 {
+        Pio017Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio018Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio018Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio018Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio018Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio018Inv {
+        Pio018Inv::from_bits(val)
+    }
+}
+impl From<Pio018Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio018Inv) -> u8 {
+        Pio018Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio019Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio019Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio019Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio019Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio019Inv {
+        Pio019Inv::from_bits(val)
+    }
+}
+impl From<Pio019Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio019Inv) -> u8 {
+        Pio019Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio01Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio01Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio01Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio01Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio01Inv {
+        Pio01Inv::from_bits(val)
+    }
+}
+impl From<Pio01Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio01Inv) -> u8 {
+        Pio01Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio020Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio020Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio020Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio020Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio020Inv {
+        Pio020Inv::from_bits(val)
+    }
+}
+impl From<Pio020Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio020Inv) -> u8 {
+        Pio020Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio021Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio021Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio021Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio021Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio021Inv {
+        Pio021Inv::from_bits(val)
+    }
+}
+impl From<Pio021Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio021Inv) -> u8 {
+        Pio021Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio022Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio022Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio022Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio022Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio022Inv {
+        Pio022Inv::from_bits(val)
+    }
+}
+impl From<Pio022Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio022Inv) -> u8 {
+        Pio022Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio023Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio023Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio023Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio023Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio023Inv {
+        Pio023Inv::from_bits(val)
+    }
+}
+impl From<Pio023Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio023Inv) -> u8 {
+        Pio023Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio02Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio02Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio02Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio02Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio02Inv {
+        Pio02Inv::from_bits(val)
+    }
+}
+impl From<Pio02Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio02Inv) -> u8 {
+        Pio02Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio03Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio03Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio03Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio03Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio03Inv {
+        Pio03Inv::from_bits(val)
+    }
+}
+impl From<Pio03Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio03Inv) -> u8 {
+        Pio03Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio06Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio06Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio06Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio06Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio06Inv {
+        Pio06Inv::from_bits(val)
+    }
+}
+impl From<Pio06Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio06Inv) -> u8 {
+        Pio06Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio07Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio07Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio07Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio07Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio07Inv {
+        Pio07Inv::from_bits(val)
+    }
+}
+impl From<Pio07Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio07Inv) -> u8 {
+        Pio07Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio08Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio08Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio08Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio08Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio08Inv {
+        Pio08Inv::from_bits(val)
+    }
+}
+impl From<Pio08Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio08Inv) -> u8 {
+        Pio08Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio09Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio09Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio09Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio09Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio09Inv {
+        Pio09Inv::from_bits(val)
+    }
+}
+impl From<Pio09Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio09Inv) -> u8 {
+        Pio09Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio10Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio10Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio10Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio10Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio10Inv {
+        Pio10Inv::from_bits(val)
+    }
+}
+impl From<Pio10Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio10Inv) -> u8 {
+        Pio10Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio110Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio110Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio110Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio110Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio110Inv {
+        Pio110Inv::from_bits(val)
+    }
+}
+impl From<Pio110Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio110Inv) -> u8 {
+        Pio110Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio111Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio111Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio111Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio111Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio111Inv {
+        Pio111Inv::from_bits(val)
+    }
+}
+impl From<Pio111Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio111Inv) -> u8 {
+        Pio111Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio112Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio112Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio112Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio112Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio112Inv {
+        Pio112Inv::from_bits(val)
+    }
+}
+impl From<Pio112Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio112Inv) -> u8 {
+        Pio112Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio113Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio113Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio113Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio113Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio113Inv {
+        Pio113Inv::from_bits(val)
+    }
+}
+impl From<Pio113Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio113Inv) -> u8 {
+        Pio113Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio114Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio114Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio114Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio114Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio114Inv {
+        Pio114Inv::from_bits(val)
+    }
+}
+impl From<Pio114Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio114Inv) -> u8 {
+        Pio114Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio115Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio115Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio115Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio115Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio115Inv {
+        Pio115Inv::from_bits(val)
+    }
+}
+impl From<Pio115Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio115Inv) -> u8 {
+        Pio115Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio116Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio116Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio116Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio116Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio116Inv {
+        Pio116Inv::from_bits(val)
+    }
+}
+impl From<Pio116Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio116Inv) -> u8 {
+        Pio116Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio117Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio117Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio117Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio117Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio117Inv {
+        Pio117Inv::from_bits(val)
+    }
+}
+impl From<Pio117Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio117Inv) -> u8 {
+        Pio117Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio118Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio118Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio118Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio118Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio118Inv {
+        Pio118Inv::from_bits(val)
+    }
+}
+impl From<Pio118Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio118Inv) -> u8 {
+        Pio118Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio119Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio119Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio119Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio119Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio119Inv {
+        Pio119Inv::from_bits(val)
+    }
+}
+impl From<Pio119Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio119Inv) -> u8 {
+        Pio119Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio11Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio11Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio11Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio11Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio11Inv {
+        Pio11Inv::from_bits(val)
+    }
+}
+impl From<Pio11Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio11Inv) -> u8 {
+        Pio11Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio120Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio120Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio120Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio120Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio120Inv {
+        Pio120Inv::from_bits(val)
+    }
+}
+impl From<Pio120Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio120Inv) -> u8 {
+        Pio120Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio121Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio121Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio121Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio121Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio121Inv {
+        Pio121Inv::from_bits(val)
+    }
+}
+impl From<Pio121Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio121Inv) -> u8 {
+        Pio121Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio122Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio122Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio122Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio122Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio122Inv {
+        Pio122Inv::from_bits(val)
+    }
+}
+impl From<Pio122Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio122Inv) -> u8 {
+        Pio122Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio123Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio123Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio123Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio123Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio123Inv {
+        Pio123Inv::from_bits(val)
+    }
+}
+impl From<Pio123Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio123Inv) -> u8 {
+        Pio123Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio124Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio124Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio124Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio124Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio124Inv {
+        Pio124Inv::from_bits(val)
+    }
+}
+impl From<Pio124Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio124Inv) -> u8 {
+        Pio124Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio125Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio125Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio125Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio125Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio125Inv {
+        Pio125Inv::from_bits(val)
+    }
+}
+impl From<Pio125Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio125Inv) -> u8 {
+        Pio125Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio126Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio126Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio126Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio126Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio126Inv {
+        Pio126Inv::from_bits(val)
+    }
+}
+impl From<Pio126Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio126Inv) -> u8 {
+        Pio126Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio127Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio127Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio127Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio127Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio127Inv {
+        Pio127Inv::from_bits(val)
+    }
+}
+impl From<Pio127Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio127Inv) -> u8 {
+        Pio127Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio128Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio128Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio128Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio128Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio128Inv {
+        Pio128Inv::from_bits(val)
+    }
+}
+impl From<Pio128Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio128Inv) -> u8 {
+        Pio128Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio129Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio129Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio129Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio129Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio129Inv {
+        Pio129Inv::from_bits(val)
+    }
+}
+impl From<Pio129Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio129Inv) -> u8 {
+        Pio129Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio12Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio12Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio12Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio12Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio12Inv {
+        Pio12Inv::from_bits(val)
+    }
+}
+impl From<Pio12Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio12Inv) -> u8 {
+        Pio12Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio131Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio131Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio131Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio131Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio131Inv {
+        Pio131Inv::from_bits(val)
+    }
+}
+impl From<Pio131Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio131Inv) -> u8 {
+        Pio131Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio13Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio13Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio13Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio13Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio13Inv {
+        Pio13Inv::from_bits(val)
+    }
+}
+impl From<Pio13Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio13Inv) -> u8 {
+        Pio13Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio14Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio14Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio14Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio14Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio14Inv {
+        Pio14Inv::from_bits(val)
+    }
+}
+impl From<Pio14Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio14Inv) -> u8 {
+        Pio14Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio15Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio15Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio15Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio15Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio15Inv {
+        Pio15Inv::from_bits(val)
+    }
+}
+impl From<Pio15Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio15Inv) -> u8 {
+        Pio15Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio16Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio16Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio16Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio16Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio16Inv {
+        Pio16Inv::from_bits(val)
+    }
+}
+impl From<Pio16Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio16Inv) -> u8 {
+        Pio16Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio17Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio17Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio17Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio17Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio17Inv {
+        Pio17Inv::from_bits(val)
+    }
+}
+impl From<Pio17Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio17Inv) -> u8 {
+        Pio17Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio18Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio18Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio18Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio18Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio18Inv {
+        Pio18Inv::from_bits(val)
+    }
+}
+impl From<Pio18Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio18Inv) -> u8 {
+        Pio18Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Pio19Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl Pio19Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Pio19Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Pio19Inv {
+    #[inline(always)]
+    fn from(val: u8) -> Pio19Inv {
+        Pio19Inv::from_bits(val)
+    }
+}
+impl From<Pio19Inv> for u8 {
+    #[inline(always)]
+    fn from(val: Pio19Inv) -> u8 {
+        Pio19Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum ResetPio00Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl ResetPio00Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> ResetPio00Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for ResetPio00Inv {
+    #[inline(always)]
+    fn from(val: u8) -> ResetPio00Inv {
+        ResetPio00Inv::from_bits(val)
+    }
+}
+impl From<ResetPio00Inv> for u8 {
+    #[inline(always)]
+    fn from(val: ResetPio00Inv) -> u8 {
+        ResetPio00Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum SwclkPio010Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl SwclkPio010Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> SwclkPio010Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for SwclkPio010Inv {
+    #[inline(always)]
+    fn from(val: u8) -> SwclkPio010Inv {
+        SwclkPio010Inv::from_bits(val)
+    }
+}
+impl From<SwclkPio010Inv> for u8 {
+    #[inline(always)]
+    fn from(val: SwclkPio010Inv) -> u8 {
+        SwclkPio010Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum SwdioPio015Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl SwdioPio015Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> SwdioPio015Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for SwdioPio015Inv {
+    #[inline(always)]
+    fn from(val: u8) -> SwdioPio015Inv {
+        SwdioPio015Inv::from_bits(val)
+    }
+}
+impl From<SwdioPio015Inv> for u8 {
+    #[inline(always)]
+    fn from(val: SwdioPio015Inv) -> u8 {
+        SwdioPio015Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum TdiPio011Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl TdiPio011Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> TdiPio011Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for TdiPio011Inv {
+    #[inline(always)]
+    fn from(val: u8) -> TdiPio011Inv {
+        TdiPio011Inv::from_bits(val)
+    }
+}
+impl From<TdiPio011Inv> for u8 {
+    #[inline(always)]
+    fn from(val: TdiPio011Inv) -> u8 {
+        TdiPio011Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum TdoPio013Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl TdoPio013Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> TdoPio013Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for TdoPio013Inv {
+    #[inline(always)]
+    fn from(val: u8) -> TdoPio013Inv {
+        TdoPio013Inv::from_bits(val)
+    }
+}
+impl From<TdoPio013Inv> for u8 {
+    #[inline(always)]
+    fn from(val: TdoPio013Inv) -> u8 {
+        TdoPio013Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum TmsPio012Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl TmsPio012Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> TmsPio012Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for TmsPio012Inv {
+    #[inline(always)]
+    fn from(val: u8) -> TmsPio012Inv {
+        TmsPio012Inv::from_bits(val)
+    }
+}
+impl From<TmsPio012Inv> for u8 {
+    #[inline(always)]
+    fn from(val: TmsPio012Inv) -> u8 {
+        TmsPio012Inv::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum TrstPio014Inv {
+    #[doc = "Input not inverted (HIGH on pin reads as 1, LOW on pin reads as 0)."]
+    INPUT_NOT_INVERTED = 0x0,
+    #[doc = "Input inverted (HIGH on pin reads as 0, LOW on pin reads as 1)."]
+    INPUT_INVERTED_HIGH = 0x01,
+}
+impl TrstPio014Inv {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> TrstPio014Inv {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for TrstPio014Inv {
+    #[inline(always)]
+    fn from(val: u8) -> TrstPio014Inv {
+        TrstPio014Inv::from_bits(val)
+    }
+}
+impl From<TrstPio014Inv> for u8 {
+    #[inline(always)]
+    fn from(val: TrstPio014Inv) -> u8 {
+        TrstPio014Inv::to_bits(val)
     }
 }

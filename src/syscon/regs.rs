@@ -1448,14 +1448,14 @@ impl Sysoscctrl {
     #[doc = "Bypass system oscillator"]
     #[must_use]
     #[inline(always)]
-    pub const fn bypass(&self) -> bool {
+    pub const fn bypass(&self) -> super::vals::Bypass {
         let val = self.0 & 0x01;
-        val != 0
+        super::vals::Bypass::from_bits(val as u8)
     }
     #[doc = "Bypass system oscillator"]
     #[inline(always)]
-    pub const fn set_bypass(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
+    pub const fn set_bypass(&mut self, val: super::vals::Bypass) {
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "Determines frequency range for Low-power oscillator."]
     #[must_use]
@@ -1489,7 +1489,7 @@ impl defmt::Format for Sysoscctrl {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Sysoscctrl {{ bypass: {=bool:?}, freqrange: {:?} }}",
+            "Sysoscctrl {{ bypass: {:?}, freqrange: {:?} }}",
             self.bypass(),
             self.freqrange()
         )

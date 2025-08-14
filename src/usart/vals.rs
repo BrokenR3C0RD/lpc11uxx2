@@ -1,11 +1,73 @@
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Abeointen {
+    #[doc = "Disable end of auto-baud Interrupt."]
+    DISABLE_END_OF_AUTO = 0x0,
+    #[doc = "Enable end of auto-baud Interrupt."]
+    ENABLE_END_OF_AUTO_B = 0x01,
+}
+impl Abeointen {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Abeointen {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Abeointen {
+    #[inline(always)]
+    fn from(val: u8) -> Abeointen {
+        Abeointen::from_bits(val)
+    }
+}
+impl From<Abeointen> for u8 {
+    #[inline(always)]
+    fn from(val: Abeointen) -> u8 {
+        Abeointen::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Abtointen {
+    #[doc = "Disable auto-baud time-out Interrupt."]
+    DISABLE_AUTO_BAUD_TI = 0x0,
+    #[doc = "Enable auto-baud time-out Interrupt."]
+    ENABLE_AUTO_BAUD_TIM = 0x01,
+}
+impl Abtointen {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Abtointen {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Abtointen {
+    #[inline(always)]
+    fn from(val: u8) -> Abtointen {
+        Abtointen::from_bits(val)
+    }
+}
+impl From<Abtointen> for u8 {
+    #[inline(always)]
+    fn from(val: Abtointen) -> u8 {
+        Abtointen::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Ccclr {
     #[doc = "CSCEN is under software control."]
-    SOFTWARE = 0x0,
+    CSCEN_IS_UNDER_SOFTW = 0x0,
     #[doc = "Hardware clears CSCEN after each character is received."]
-    HARDWARE = 0x01,
+    HARDWARE_CLEARS_CSCE = 0x01,
 }
 impl Ccclr {
     #[inline(always)]
@@ -125,6 +187,37 @@ impl From<Fes> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Hden {
+    #[doc = "Disable half-duplex mode."]
+    DISABLE_HALF_DUPLEX = 0x0,
+    #[doc = "Enable half-duplex mode."]
+    ENABLE_HALF_DUPLEX_M = 0x01,
+}
+impl Hden {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Hden {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Hden {
+    #[inline(always)]
+    fn from(val: u8) -> Hden {
+        Hden::from_bits(val)
+    }
+}
+impl From<Hden> for u8 {
+    #[inline(always)]
+    fn from(val: Hden) -> u8 {
+        Hden::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Intclr {
     #[doc = "Writing a 0 has no impact."]
     NO_IMPACT = 0x0,
@@ -158,17 +251,17 @@ impl From<Intclr> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Intid {
     #[doc = "4 - Modem status"]
-    MODEM_STATUS = 0x0,
+    _4_MODEM_STATUS = 0x0,
     #[doc = "3 - THRE Interrupt."]
-    THRE_INTERRUPT = 0x01,
+    _3_THRE_INTERRUPT = 0x01,
     #[doc = "2a - Receive Data Available (RDA)."]
-    RECEIVE_DATA_AVAILABLE = 0x02,
+    _2A__RECEIVE_DATA_AV = 0x02,
     #[doc = "1 - Receive Line Status (RLS)."]
-    RECEIVE_LINE_STATUS = 0x03,
+    _1_RECEIVE_LINE_S = 0x03,
     _RESERVED_4 = 0x04,
     _RESERVED_5 = 0x05,
     #[doc = "2b - Character Time-out Indicator (CTI)."]
-    CHARACTER_TIMEOUT_INDICATOR = 0x06,
+    _2B__CHARACTER_TIME = 0x06,
     _RESERVED_7 = 0x07,
 }
 impl Intid {
@@ -198,9 +291,9 @@ impl From<Intid> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Intstatus {
     #[doc = "At least one interrupt is pending."]
-    PENDING = 0x0,
+    AT_LEAST_ONE_INTERRU = 0x0,
     #[doc = "No interrupt is pending."]
-    NONE = 0x01,
+    NO_INTERRUPT_IS_PEND = 0x01,
 }
 impl Intstatus {
     #[inline(always)]
@@ -222,6 +315,37 @@ impl From<Intstatus> for u8 {
     #[inline(always)]
     fn from(val: Intstatus) -> u8 {
         Intstatus::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Irdaen {
+    #[doc = "IrDA mode is disabled, USARTn acts as a standard USART."]
+    IRDA_MODE_IS_DISABLE = 0x0,
+    #[doc = "IrDA mode is enabled."]
+    IRDA_MODE_IS_ENABLED = 0x01,
+}
+impl Irdaen {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Irdaen {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Irdaen {
+    #[inline(always)]
+    fn from(val: u8) -> Irdaen {
+        Irdaen::from_bits(val)
+    }
+}
+impl From<Irdaen> for u8 {
+    #[inline(always)]
+    fn from(val: Irdaen) -> u8 {
+        Irdaen::to_bits(val)
     }
 }
 #[repr(u8)]
@@ -258,11 +382,42 @@ impl From<Irdainv> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum LcrPe {
+    #[doc = "Disable parity generation and checking."]
+    DISABLE_PARITY_GENER = 0x0,
+    #[doc = "Enable parity generation and checking."]
+    ENABLE_PARITY_GENERA = 0x01,
+}
+impl LcrPe {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> LcrPe {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for LcrPe {
+    #[inline(always)]
+    fn from(val: u8) -> LcrPe {
+        LcrPe::from_bits(val)
+    }
+}
+impl From<LcrPe> for u8 {
+    #[inline(always)]
+    fn from(val: LcrPe) -> u8 {
+        LcrPe::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Mode {
     #[doc = "Mode 0."]
-    MODE0 = 0x0,
+    MODE_0 = 0x0,
     #[doc = "Mode 1."]
-    MODE1 = 0x01,
+    MODE_1 = 0x01,
 }
 impl Mode {
     #[inline(always)]
@@ -384,13 +539,13 @@ impl From<Protsel> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Ps {
     #[doc = "Odd parity. Number of 1s in the transmitted character and the attached parity bit will be odd."]
-    ODD = 0x0,
+    ODD_PARITY_NUMBER_O = 0x0,
     #[doc = "Even Parity. Number of 1s in the transmitted character and the attached parity bit will be even."]
-    EVEN = 0x01,
+    EVEN_PARITY_NUMBER = 0x01,
     #[doc = "Forced 1 stick parity."]
-    FORCED_1_STICK = 0x02,
+    FORCED_1_STICK_PARIT = 0x02,
     #[doc = "Forced 0 stick parity."]
-    FORCED_0_STICK = 0x03,
+    FORCED_0_STICK_PARIT = 0x03,
 }
 impl Ps {
     #[inline(always)]
@@ -493,9 +648,9 @@ impl From<Rbrinten> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Rdr {
     #[doc = "RBR is empty."]
-    EMPTY = 0x0,
+    RBR_IS_EMPTY = 0x0,
     #[doc = "RBR contains valid data."]
-    VALID = 0x01,
+    RBR_CONTAINS_VALID_D = 0x01,
 }
 impl Rdr {
     #[inline(always)]
@@ -524,9 +679,9 @@ impl From<Rdr> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Rxdis {
     #[doc = "The receiver is enabled."]
-    ENABLED = 0x0,
+    THE_RECEIVER_IS_ENAB = 0x0,
     #[doc = "The receiver is disabled."]
-    DISABLED = 0x01,
+    THE_RECEIVER_IS_DISA = 0x01,
 }
 impl Rxdis {
     #[inline(always)]
@@ -586,13 +741,13 @@ impl From<Rxfifores> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Rxtl {
     #[doc = "Trigger level 0 (1 character or 0x01)."]
-    LEVEL0 = 0x0,
+    TRIGGER_LEVEL_0_1_C = 0x0,
     #[doc = "Trigger level 1 (4 characters or 0x04)."]
-    LEVEL1 = 0x01,
+    TRIGGER_LEVEL_1_4_C = 0x01,
     #[doc = "Trigger level 2 (8 characters or 0x08)."]
-    LEVEL2 = 0x02,
+    TRIGGER_LEVEL_2_8_C = 0x02,
     #[doc = "Trigger level 3 (14 characters or 0x0E)."]
-    LEVEL3 = 0x03,
+    TRIGGER_LEVEL_3_14 = 0x03,
 }
 impl Rxtl {
     #[inline(always)]
@@ -683,9 +838,9 @@ impl From<Sel> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Ssdis {
     #[doc = "Send start and stop bits as in other modes."]
-    SEND_START_STOP = 0x0,
+    SEND_START_AND_STOP = 0x0,
     #[doc = "Do not send start/stop bits."]
-    DONT_SEND_START_STOP = 0x01,
+    DO_NOT_SEND_STARTSTOP = 0x01,
 }
 impl Ssdis {
     #[inline(always)]
@@ -745,7 +900,7 @@ impl From<Start> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Temt {
     #[doc = "THR and/or the TSR contains valid data."]
-    VALID = 0x0,
+    VALID_D = 0x0,
     #[doc = "THR and the TSR are empty."]
     EMPTY = 0x01,
 }
@@ -776,9 +931,9 @@ impl From<Temt> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Thre {
     #[doc = "THR contains valid data."]
-    VALID = 0x0,
+    THR_CONTAINS_VALID_D = 0x0,
     #[doc = "THR is empty."]
-    EMPTY = 0x01,
+    THR_IS_EMPTY = 0x01,
 }
 impl Thre {
     #[inline(always)]

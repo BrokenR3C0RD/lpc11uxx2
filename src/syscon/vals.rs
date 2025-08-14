@@ -3,7 +3,7 @@
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum ApClk {
     #[doc = "Under hardware control."]
-    UNDER_HARDWARE_CONTROL = 0x0,
+    UNDER_HARDWARE_CONTR = 0x0,
     #[doc = "Forced HIGH."]
     FORCED_HIGH = 0x01,
 }
@@ -101,6 +101,37 @@ impl From<Bodrstlev> for u8 {
 #[repr(u8)]
 #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum Bypass {
+    #[doc = "Oscillator is not bypassed."]
+    OSCILLATOR_IS_NOT_BY = 0x0,
+    #[doc = "Bypass enabled. PLL input (sys_osc_clk) is fed directly from the XTALIN pin bypassing the oscillator. Use this mode when using an external clock source instead of the crystal oscillator."]
+    BYPASS_ENABLED_PLL = 0x01,
+}
+impl Bypass {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> Bypass {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for Bypass {
+    #[inline(always)]
+    fn from(val: u8) -> Bypass {
+        Bypass::from_bits(val)
+    }
+}
+impl From<Bypass> for u8 {
+    #[inline(always)]
+    fn from(val: Bypass) -> u8 {
+        Bypass::to_bits(val)
+    }
+}
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum ClkoutselSel {
     #[doc = "IRC oscillator"]
     IRC_OSCILLATOR = 0x0,
@@ -138,9 +169,9 @@ impl From<ClkoutselSel> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Freqrange {
     #[doc = "1 - 20 MHz frequency range."]
-    _1_20_MHZ = 0x0,
+    _1__20_MHZ = 0x0,
     #[doc = "15 - 25 MHz frequency range"]
-    _15_25_MHZ = 0x01,
+    _15__25_MHZ = 0x01,
 }
 impl Freqrange {
     #[inline(always)]
@@ -426,9 +457,9 @@ impl From<PllctrlPsel> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum PolClk {
     #[doc = "Falling edge of the USB need_clock triggers the USB wake-up (default)."]
-    FALLING_EDGE = 0x0,
+    FALLING_EDGE_OF_THE = 0x0,
     #[doc = "Rising edge of the USB need_clock triggers the USB wake-up."]
-    RISING_EDGE = 0x01,
+    RISING_EDGE_OF_THE_U = 0x01,
 }
 impl PolClk {
     #[inline(always)]

@@ -5,7 +5,7 @@ pub enum Burst {
     #[doc = "Software-controlled mode: Conversions are software-controlled and require 11 clocks."]
     SOFTWARE_CONTROLLED = 0x0,
     #[doc = "Hardware scan mode: The AD converter does repeated conversions at the rate selected by the CLKS field, scanning (if necessary) through the pins selected by 1s in the SEL field. The first conversion after the start corresponds to the least-significant bit set to 1 in the SEL field, then the next higher bits (pins) set to 1 are scanned if applicable. Repeated conversions can be terminated by clearing this bit, but the conversion in progress when this bit is cleared will be completed. Important: START bits must be 000 when BURST = 1 or conversions will not start."]
-    HARDWARE_SCAN = 0x01,
+    HARDWARE_SCAN_MODE = 0x01,
 }
 impl Burst {
     #[inline(always)]
@@ -34,21 +34,21 @@ impl From<Burst> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Clks {
     #[doc = "11 clocks / 10 bits"]
-    _11_CLOCKS_10_BITS = 0x0,
+    _11_CLOCKS = 0x0,
     #[doc = "10 clocks / 9 bits"]
-    _10_CLOCKS_9_BITS = 0x01,
+    _10_CLOCKS = 0x01,
     #[doc = "9 clocks / 8 bits"]
-    _9_CLOCKS_8_BITS = 0x02,
+    _9_CLOCKS = 0x02,
     #[doc = "8 clocks / 7 bits"]
-    _8_CLOCKS_7_BITS = 0x03,
+    _8_CLOCKS = 0x03,
     #[doc = "7 clocks / 6 bits"]
-    _7_CLOCKS_6_BITS = 0x04,
+    _7_CLOCKS = 0x04,
     #[doc = "6 clocks / 5 bits"]
-    _6_CLOCKS_5_BITS = 0x05,
+    _6_CLOCKS = 0x05,
     #[doc = "5 clocks / 4 bits"]
-    _5_CLOCKS_4_BITS = 0x06,
+    _5_CLOCKS = 0x06,
     #[doc = "4 clocks / 3 bits"]
-    _4_CLOCKS_3_BITS = 0x07,
+    _4_CLOCKS = 0x07,
 }
 impl Clks {
     #[inline(always)]

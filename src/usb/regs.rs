@@ -91,14 +91,14 @@ impl Devcmdstat {
     #[doc = "LPM Supported:"]
     #[must_use]
     #[inline(always)]
-    pub const fn lpm_sup(&self) -> bool {
+    pub const fn lpm_sup(&self) -> super::vals::LpmSup {
         let val = (self.0 >> 11usize) & 0x01;
-        val != 0
+        super::vals::LpmSup::from_bits(val as u8)
     }
     #[doc = "LPM Supported:"]
     #[inline(always)]
-    pub const fn set_lpm_sup(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 11usize)) | (((val as u32) & 0x01) << 11usize);
+    pub const fn set_lpm_sup(&mut self, val: super::vals::LpmSup) {
+        self.0 = (self.0 & !(0x01 << 11usize)) | (((val.to_bits() as u32) & 0x01) << 11usize);
     }
     #[doc = "Interrupt on NAK for interrupt and bulk OUT EP"]
     #[must_use]
@@ -279,7 +279,7 @@ impl defmt::Format for Devcmdstat {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Devcmdstat {{ dev_addr: {=u8:?}, dev_en: {=bool:?}, setup: {=bool:?}, pll_on: {=bool:?}, lpm_sup: {=bool:?}, intonnak_ao: {:?}, intonnak_ai: {:?}, intonnak_co: {:?}, intonnak_ci: {:?}, dcon: {=bool:?}, dsus: {=bool:?}, lpm_sus: {=bool:?}, lpm_rewp: {=bool:?}, dcon_c: {=bool:?}, dsus_c: {=bool:?}, dres_c: {=bool:?}, vbusdebounced: {=bool:?} }}",
+            "Devcmdstat {{ dev_addr: {=u8:?}, dev_en: {=bool:?}, setup: {=bool:?}, pll_on: {=bool:?}, lpm_sup: {:?}, intonnak_ao: {:?}, intonnak_ai: {:?}, intonnak_co: {:?}, intonnak_ci: {:?}, dcon: {=bool:?}, dsus: {=bool:?}, lpm_sus: {=bool:?}, lpm_rewp: {=bool:?}, dcon_c: {=bool:?}, dsus_c: {=bool:?}, dres_c: {=bool:?}, vbusdebounced: {=bool:?} }}",
             self.dev_addr(),
             self.dev_en(),
             self.setup(),
@@ -546,14 +546,34 @@ impl Inten {
     #[doc = "If this bit is set and the corresponding USB interrupt status bit is set, a HW interrupt is generated on the interrupt line indicated by the corresponding USB interrupt routing bit."]
     #[must_use]
     #[inline(always)]
-    pub const fn ep_int_en(&self) -> u16 {
-        let val = self.0 & 0x03ff;
-        val as u16
+    pub const fn ep_out_int_en(&self, n: usize) -> bool {
+        assert!(n < 5usize);
+        let offs = n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
+        val != 0
     }
     #[doc = "If this bit is set and the corresponding USB interrupt status bit is set, a HW interrupt is generated on the interrupt line indicated by the corresponding USB interrupt routing bit."]
     #[inline(always)]
-    pub const fn set_ep_int_en(&mut self, val: u16) {
-        self.0 = (self.0 & !0x03ff) | (((val as u32) & 0x03ff));
+    pub const fn set_ep_out_int_en(&mut self, n: usize, val: bool) {
+        assert!(n < 5usize);
+        let offs = n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+    }
+    #[doc = "If this bit is set and the corresponding USB interrupt status bit is set, a HW interrupt is generated on the interrupt line indicated by the corresponding USB interrupt routing bit."]
+    #[must_use]
+    #[inline(always)]
+    pub const fn ep_in_int_en(&self, n: usize) -> bool {
+        assert!(n < 5usize);
+        let offs = 1usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
+        val != 0
+    }
+    #[doc = "If this bit is set and the corresponding USB interrupt status bit is set, a HW interrupt is generated on the interrupt line indicated by the corresponding USB interrupt routing bit."]
+    #[inline(always)]
+    pub const fn set_ep_in_int_en(&mut self, n: usize, val: bool) {
+        assert!(n < 5usize);
+        let offs = 1usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "If this bit is set and the corresponding USB interrupt status bit is set, a HW interrupt is generated on the interrupt line indicated by the corresponding USB interrupt routing bit."]
     #[must_use]
@@ -589,7 +609,16 @@ impl Default for Inten {
 impl core::fmt::Debug for Inten {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Inten")
-            .field("ep_int_en", &self.ep_int_en())
+            .field("ep_out_int_en[0]", &self.ep_out_int_en(0usize))
+            .field("ep_out_int_en[1]", &self.ep_out_int_en(1usize))
+            .field("ep_out_int_en[2]", &self.ep_out_int_en(2usize))
+            .field("ep_out_int_en[3]", &self.ep_out_int_en(3usize))
+            .field("ep_out_int_en[4]", &self.ep_out_int_en(4usize))
+            .field("ep_in_int_en[0]", &self.ep_in_int_en(0usize))
+            .field("ep_in_int_en[1]", &self.ep_in_int_en(1usize))
+            .field("ep_in_int_en[2]", &self.ep_in_int_en(2usize))
+            .field("ep_in_int_en[3]", &self.ep_in_int_en(3usize))
+            .field("ep_in_int_en[4]", &self.ep_in_int_en(4usize))
             .field("frame_int_en", &self.frame_int_en())
             .field("dev_int_en", &self.dev_int_en())
             .finish()
@@ -600,8 +629,17 @@ impl defmt::Format for Inten {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Inten {{ ep_int_en: {=u16:?}, frame_int_en: {=bool:?}, dev_int_en: {=bool:?} }}",
-            self.ep_int_en(),
+            "Inten {{ ep_out_int_en[0]: {=bool:?}, ep_out_int_en[1]: {=bool:?}, ep_out_int_en[2]: {=bool:?}, ep_out_int_en[3]: {=bool:?}, ep_out_int_en[4]: {=bool:?}, ep_in_int_en[0]: {=bool:?}, ep_in_int_en[1]: {=bool:?}, ep_in_int_en[2]: {=bool:?}, ep_in_int_en[3]: {=bool:?}, ep_in_int_en[4]: {=bool:?}, frame_int_en: {=bool:?}, dev_int_en: {=bool:?} }}",
+            self.ep_out_int_en(0usize),
+            self.ep_out_int_en(1usize),
+            self.ep_out_int_en(2usize),
+            self.ep_out_int_en(3usize),
+            self.ep_out_int_en(4usize),
+            self.ep_in_int_en(0usize),
+            self.ep_in_int_en(1usize),
+            self.ep_in_int_en(2usize),
+            self.ep_in_int_en(3usize),
+            self.ep_in_int_en(4usize),
             self.frame_int_en(),
             self.dev_int_en()
         )
@@ -615,37 +653,57 @@ impl Introuting {
     #[doc = "This bit can control on which hardware interrupt line the interrupt will be generated: 0: IRQ interrupt line is selected for this interrupt bit 1: FIQ interrupt line is selected for this interrupt bit"]
     #[must_use]
     #[inline(always)]
-    pub const fn route_int9_0(&self) -> u16 {
-        let val = self.0 & 0x03ff;
-        val as u16
+    pub const fn route_ep_out_int(&self, n: usize) -> bool {
+        assert!(n < 5usize);
+        let offs = n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
+        val != 0
     }
     #[doc = "This bit can control on which hardware interrupt line the interrupt will be generated: 0: IRQ interrupt line is selected for this interrupt bit 1: FIQ interrupt line is selected for this interrupt bit"]
     #[inline(always)]
-    pub const fn set_route_int9_0(&mut self, val: u16) {
-        self.0 = (self.0 & !0x03ff) | (((val as u32) & 0x03ff));
+    pub const fn set_route_ep_out_int(&mut self, n: usize, val: bool) {
+        assert!(n < 5usize);
+        let offs = n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "This bit can control on which hardware interrupt line the interrupt will be generated: 0: IRQ interrupt line is selected for this interrupt bit 1: FIQ interrupt line is selected for this interrupt bit"]
     #[must_use]
     #[inline(always)]
-    pub const fn route_int30(&self) -> bool {
+    pub const fn route_ep_in_int(&self, n: usize) -> bool {
+        assert!(n < 5usize);
+        let offs = 1usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
+        val != 0
+    }
+    #[doc = "This bit can control on which hardware interrupt line the interrupt will be generated: 0: IRQ interrupt line is selected for this interrupt bit 1: FIQ interrupt line is selected for this interrupt bit"]
+    #[inline(always)]
+    pub const fn set_route_ep_in_int(&mut self, n: usize, val: bool) {
+        assert!(n < 5usize);
+        let offs = 1usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+    }
+    #[doc = "This bit can control on which hardware interrupt line the interrupt will be generated: 0: IRQ interrupt line is selected for this interrupt bit 1: FIQ interrupt line is selected for this interrupt bit"]
+    #[must_use]
+    #[inline(always)]
+    pub const fn route_frame_int(&self) -> bool {
         let val = (self.0 >> 30usize) & 0x01;
         val != 0
     }
     #[doc = "This bit can control on which hardware interrupt line the interrupt will be generated: 0: IRQ interrupt line is selected for this interrupt bit 1: FIQ interrupt line is selected for this interrupt bit"]
     #[inline(always)]
-    pub const fn set_route_int30(&mut self, val: bool) {
+    pub const fn set_route_frame_int(&mut self, val: bool) {
         self.0 = (self.0 & !(0x01 << 30usize)) | (((val as u32) & 0x01) << 30usize);
     }
     #[doc = "This bit can control on which hardware interrupt line the interrupt will be generated: 0: IRQ interrupt line is selected for this interrupt bit 1: FIQ interrupt line is selected for this interrupt bit"]
     #[must_use]
     #[inline(always)]
-    pub const fn route_int31(&self) -> bool {
+    pub const fn route_dev_int(&self) -> bool {
         let val = (self.0 >> 31usize) & 0x01;
         val != 0
     }
     #[doc = "This bit can control on which hardware interrupt line the interrupt will be generated: 0: IRQ interrupt line is selected for this interrupt bit 1: FIQ interrupt line is selected for this interrupt bit"]
     #[inline(always)]
-    pub const fn set_route_int31(&mut self, val: bool) {
+    pub const fn set_route_dev_int(&mut self, val: bool) {
         self.0 = (self.0 & !(0x01 << 31usize)) | (((val as u32) & 0x01) << 31usize);
     }
 }
@@ -658,9 +716,18 @@ impl Default for Introuting {
 impl core::fmt::Debug for Introuting {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Introuting")
-            .field("route_int9_0", &self.route_int9_0())
-            .field("route_int30", &self.route_int30())
-            .field("route_int31", &self.route_int31())
+            .field("route_ep_out_int[0]", &self.route_ep_out_int(0usize))
+            .field("route_ep_out_int[1]", &self.route_ep_out_int(1usize))
+            .field("route_ep_out_int[2]", &self.route_ep_out_int(2usize))
+            .field("route_ep_out_int[3]", &self.route_ep_out_int(3usize))
+            .field("route_ep_out_int[4]", &self.route_ep_out_int(4usize))
+            .field("route_ep_in_int[0]", &self.route_ep_in_int(0usize))
+            .field("route_ep_in_int[1]", &self.route_ep_in_int(1usize))
+            .field("route_ep_in_int[2]", &self.route_ep_in_int(2usize))
+            .field("route_ep_in_int[3]", &self.route_ep_in_int(3usize))
+            .field("route_ep_in_int[4]", &self.route_ep_in_int(4usize))
+            .field("route_frame_int", &self.route_frame_int())
+            .field("route_dev_int", &self.route_dev_int())
             .finish()
     }
 }
@@ -669,10 +736,19 @@ impl defmt::Format for Introuting {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Introuting {{ route_int9_0: {=u16:?}, route_int30: {=bool:?}, route_int31: {=bool:?} }}",
-            self.route_int9_0(),
-            self.route_int30(),
-            self.route_int31()
+            "Introuting {{ route_ep_out_int[0]: {=bool:?}, route_ep_out_int[1]: {=bool:?}, route_ep_out_int[2]: {=bool:?}, route_ep_out_int[3]: {=bool:?}, route_ep_out_int[4]: {=bool:?}, route_ep_in_int[0]: {=bool:?}, route_ep_in_int[1]: {=bool:?}, route_ep_in_int[2]: {=bool:?}, route_ep_in_int[3]: {=bool:?}, route_ep_in_int[4]: {=bool:?}, route_frame_int: {=bool:?}, route_dev_int: {=bool:?} }}",
+            self.route_ep_out_int(0usize),
+            self.route_ep_out_int(1usize),
+            self.route_ep_out_int(2usize),
+            self.route_ep_out_int(3usize),
+            self.route_ep_out_int(4usize),
+            self.route_ep_in_int(0usize),
+            self.route_ep_in_int(1usize),
+            self.route_ep_in_int(2usize),
+            self.route_ep_in_int(3usize),
+            self.route_ep_in_int(4usize),
+            self.route_frame_int(),
+            self.route_dev_int()
         )
     }
 }
@@ -684,14 +760,34 @@ impl Intsetstat {
     #[doc = "If software writes a one to one of these bits, the corresponding USB interrupt status bit is set. When this register is read, the same value as the USB interrupt status register is returned."]
     #[must_use]
     #[inline(always)]
-    pub const fn ep_set_int(&self) -> u16 {
-        let val = self.0 & 0x03ff;
-        val as u16
+    pub const fn ep_out_set_int(&self, n: usize) -> bool {
+        assert!(n < 5usize);
+        let offs = n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
+        val != 0
     }
     #[doc = "If software writes a one to one of these bits, the corresponding USB interrupt status bit is set. When this register is read, the same value as the USB interrupt status register is returned."]
     #[inline(always)]
-    pub const fn set_ep_set_int(&mut self, val: u16) {
-        self.0 = (self.0 & !0x03ff) | (((val as u32) & 0x03ff));
+    pub const fn set_ep_out_set_int(&mut self, n: usize, val: bool) {
+        assert!(n < 5usize);
+        let offs = n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
+    }
+    #[doc = "If software writes a one to one of these bits, the corresponding USB interrupt status bit is set. When this register is read, the same value as the USB interrupt status register is returned."]
+    #[must_use]
+    #[inline(always)]
+    pub const fn ep_in_set_int(&self, n: usize) -> bool {
+        assert!(n < 5usize);
+        let offs = 1usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
+        val != 0
+    }
+    #[doc = "If software writes a one to one of these bits, the corresponding USB interrupt status bit is set. When this register is read, the same value as the USB interrupt status register is returned."]
+    #[inline(always)]
+    pub const fn set_ep_in_set_int(&mut self, n: usize, val: bool) {
+        assert!(n < 5usize);
+        let offs = 1usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "If software writes a one to one of these bits, the corresponding USB interrupt status bit is set. When this register is read, the same value as the USB interrupt status register is returned."]
     #[must_use]
@@ -727,7 +823,16 @@ impl Default for Intsetstat {
 impl core::fmt::Debug for Intsetstat {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Intsetstat")
-            .field("ep_set_int", &self.ep_set_int())
+            .field("ep_out_set_int[0]", &self.ep_out_set_int(0usize))
+            .field("ep_out_set_int[1]", &self.ep_out_set_int(1usize))
+            .field("ep_out_set_int[2]", &self.ep_out_set_int(2usize))
+            .field("ep_out_set_int[3]", &self.ep_out_set_int(3usize))
+            .field("ep_out_set_int[4]", &self.ep_out_set_int(4usize))
+            .field("ep_in_set_int[0]", &self.ep_in_set_int(0usize))
+            .field("ep_in_set_int[1]", &self.ep_in_set_int(1usize))
+            .field("ep_in_set_int[2]", &self.ep_in_set_int(2usize))
+            .field("ep_in_set_int[3]", &self.ep_in_set_int(3usize))
+            .field("ep_in_set_int[4]", &self.ep_in_set_int(4usize))
             .field("frame_set_int", &self.frame_set_int())
             .field("dev_set_int", &self.dev_set_int())
             .finish()
@@ -738,8 +843,17 @@ impl defmt::Format for Intsetstat {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Intsetstat {{ ep_set_int: {=u16:?}, frame_set_int: {=bool:?}, dev_set_int: {=bool:?} }}",
-            self.ep_set_int(),
+            "Intsetstat {{ ep_out_set_int[0]: {=bool:?}, ep_out_set_int[1]: {=bool:?}, ep_out_set_int[2]: {=bool:?}, ep_out_set_int[3]: {=bool:?}, ep_out_set_int[4]: {=bool:?}, ep_in_set_int[0]: {=bool:?}, ep_in_set_int[1]: {=bool:?}, ep_in_set_int[2]: {=bool:?}, ep_in_set_int[3]: {=bool:?}, ep_in_set_int[4]: {=bool:?}, frame_set_int: {=bool:?}, dev_set_int: {=bool:?} }}",
+            self.ep_out_set_int(0usize),
+            self.ep_out_set_int(1usize),
+            self.ep_out_set_int(2usize),
+            self.ep_out_set_int(3usize),
+            self.ep_out_set_int(4usize),
+            self.ep_in_set_int(0usize),
+            self.ep_in_set_int(1usize),
+            self.ep_in_set_int(2usize),
+            self.ep_in_set_int(3usize),
+            self.ep_in_set_int(4usize),
             self.frame_set_int(),
             self.dev_set_int()
         )
@@ -753,122 +867,34 @@ impl Intstat {
     #[doc = "Interrupt status register bit for the Control EP0 OUT direction. This bit will be set if NBytes transitions to zero or the skip bit is set by software or a SETUP packet is successfully received for the control EP0. If the IntOnNAK_CO is set, this bit will also be set when a NAK is transmitted for the Control EP0 OUT direction. Software can clear this bit by writing a one to it."]
     #[must_use]
     #[inline(always)]
-    pub const fn ep0out(&self) -> bool {
-        let val = self.0 & 0x01;
+    pub const fn ep_out(&self, n: usize) -> bool {
+        assert!(n < 5usize);
+        let offs = n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Interrupt status register bit for the Control EP0 OUT direction. This bit will be set if NBytes transitions to zero or the skip bit is set by software or a SETUP packet is successfully received for the control EP0. If the IntOnNAK_CO is set, this bit will also be set when a NAK is transmitted for the Control EP0 OUT direction. Software can clear this bit by writing a one to it."]
     #[inline(always)]
-    pub const fn set_ep0out(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
+    pub const fn set_ep_out(&mut self, n: usize, val: bool) {
+        assert!(n < 5usize);
+        let offs = n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Interrupt status register bit for the Control EP0 IN direction. This bit will be set if NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_CI is set, this bit will also be set when a NAK is transmitted for the Control EP0 IN direction. Software can clear this bit by writing a one to it."]
     #[must_use]
     #[inline(always)]
-    pub const fn ep0in(&self) -> bool {
-        let val = (self.0 >> 1usize) & 0x01;
+    pub const fn ep_in(&self, n: usize) -> bool {
+        assert!(n < 5usize);
+        let offs = 1usize + n * 2usize;
+        let val = (self.0 >> offs) & 0x01;
         val != 0
     }
     #[doc = "Interrupt status register bit for the Control EP0 IN direction. This bit will be set if NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_CI is set, this bit will also be set when a NAK is transmitted for the Control EP0 IN direction. Software can clear this bit by writing a one to it."]
     #[inline(always)]
-    pub const fn set_ep0in(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 1usize)) | (((val as u32) & 0x01) << 1usize);
-    }
-    #[doc = "Interrupt status register bit for the EP1 OUT direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AO is set, this bit will also be set when a NAK is transmitted for the EP1 OUT direction. Software can clear this bit by writing a one to it."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ep1out(&self) -> bool {
-        let val = (self.0 >> 2usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Interrupt status register bit for the EP1 OUT direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AO is set, this bit will also be set when a NAK is transmitted for the EP1 OUT direction. Software can clear this bit by writing a one to it."]
-    #[inline(always)]
-    pub const fn set_ep1out(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 2usize)) | (((val as u32) & 0x01) << 2usize);
-    }
-    #[doc = "Interrupt status register bit for the EP1 IN direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AI is set, this bit will also be set when a NAK is transmitted for the EP1 IN direction. Software can clear this bit by writing a one to it."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ep1in(&self) -> bool {
-        let val = (self.0 >> 3usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Interrupt status register bit for the EP1 IN direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AI is set, this bit will also be set when a NAK is transmitted for the EP1 IN direction. Software can clear this bit by writing a one to it."]
-    #[inline(always)]
-    pub const fn set_ep1in(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
-    }
-    #[doc = "Interrupt status register bit for the EP2 OUT direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AO is set, this bit will also be set when a NAK is transmitted for the EP2 OUT direction. Software can clear this bit by writing a one to it."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ep2out(&self) -> bool {
-        let val = (self.0 >> 4usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Interrupt status register bit for the EP2 OUT direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AO is set, this bit will also be set when a NAK is transmitted for the EP2 OUT direction. Software can clear this bit by writing a one to it."]
-    #[inline(always)]
-    pub const fn set_ep2out(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 4usize)) | (((val as u32) & 0x01) << 4usize);
-    }
-    #[doc = "Interrupt status register bit for the EP2 IN direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AI is set, this bit will also be set when a NAK is transmitted for the EP2 IN direction. Software can clear this bit by writing a one to it."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ep2in(&self) -> bool {
-        let val = (self.0 >> 5usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Interrupt status register bit for the EP2 IN direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AI is set, this bit will also be set when a NAK is transmitted for the EP2 IN direction. Software can clear this bit by writing a one to it."]
-    #[inline(always)]
-    pub const fn set_ep2in(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 5usize)) | (((val as u32) & 0x01) << 5usize);
-    }
-    #[doc = "Interrupt status register bit for the EP3 OUT direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AO is set, this bit will also be set when a NAK is transmitted for the EP3 OUT direction. Software can clear this bit by writing a one to it."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ep3out(&self) -> bool {
-        let val = (self.0 >> 6usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Interrupt status register bit for the EP3 OUT direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AO is set, this bit will also be set when a NAK is transmitted for the EP3 OUT direction. Software can clear this bit by writing a one to it."]
-    #[inline(always)]
-    pub const fn set_ep3out(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 6usize)) | (((val as u32) & 0x01) << 6usize);
-    }
-    #[doc = "Interrupt status register bit for the EP3 IN direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AI is set, this bit will also be set when a NAK is transmitted for the EP3 IN direction. Software can clear this bit by writing a one to it."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ep3in(&self) -> bool {
-        let val = (self.0 >> 7usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Interrupt status register bit for the EP3 IN direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AI is set, this bit will also be set when a NAK is transmitted for the EP3 IN direction. Software can clear this bit by writing a one to it."]
-    #[inline(always)]
-    pub const fn set_ep3in(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 7usize)) | (((val as u32) & 0x01) << 7usize);
-    }
-    #[doc = "Interrupt status register bit for the EP4 OUT direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AO is set, this bit will also be set when a NAK is transmitted for the EP4 OUT direction. Software can clear this bit by writing a one to it."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ep4out(&self) -> bool {
-        let val = (self.0 >> 8usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Interrupt status register bit for the EP4 OUT direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AO is set, this bit will also be set when a NAK is transmitted for the EP4 OUT direction. Software can clear this bit by writing a one to it."]
-    #[inline(always)]
-    pub const fn set_ep4out(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
-    }
-    #[doc = "Interrupt status register bit for the EP4 IN direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AI is set, this bit will also be set when a NAK is transmitted for the EP4 IN direction. Software can clear this bit by writing a one to it."]
-    #[must_use]
-    #[inline(always)]
-    pub const fn ep4in(&self) -> bool {
-        let val = (self.0 >> 9usize) & 0x01;
-        val != 0
-    }
-    #[doc = "Interrupt status register bit for the EP4 IN direction. This bit will be set if the corresponding Active bit is cleared by HW. This is done in case the programmed NBytes transitions to zero or the skip bit is set by software. If the IntOnNAK_AI is set, this bit will also be set when a NAK is transmitted for the EP4 IN direction. Software can clear this bit by writing a one to it."]
-    #[inline(always)]
-    pub const fn set_ep4in(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+    pub const fn set_ep_in(&mut self, n: usize, val: bool) {
+        assert!(n < 5usize);
+        let offs = 1usize + n * 2usize;
+        self.0 = (self.0 & !(0x01 << offs)) | (((val as u32) & 0x01) << offs);
     }
     #[doc = "Frame interrupt. This bit is set to one every millisecond when the VbusDebounced bit and the DCON bit are set. This bit can be used by software when handling isochronous endpoints. Software can clear this bit by writing a one to it."]
     #[must_use]
@@ -904,16 +930,16 @@ impl Default for Intstat {
 impl core::fmt::Debug for Intstat {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("Intstat")
-            .field("ep0out", &self.ep0out())
-            .field("ep0in", &self.ep0in())
-            .field("ep1out", &self.ep1out())
-            .field("ep1in", &self.ep1in())
-            .field("ep2out", &self.ep2out())
-            .field("ep2in", &self.ep2in())
-            .field("ep3out", &self.ep3out())
-            .field("ep3in", &self.ep3in())
-            .field("ep4out", &self.ep4out())
-            .field("ep4in", &self.ep4in())
+            .field("ep_out[0]", &self.ep_out(0usize))
+            .field("ep_out[1]", &self.ep_out(1usize))
+            .field("ep_out[2]", &self.ep_out(2usize))
+            .field("ep_out[3]", &self.ep_out(3usize))
+            .field("ep_out[4]", &self.ep_out(4usize))
+            .field("ep_in[0]", &self.ep_in(0usize))
+            .field("ep_in[1]", &self.ep_in(1usize))
+            .field("ep_in[2]", &self.ep_in(2usize))
+            .field("ep_in[3]", &self.ep_in(3usize))
+            .field("ep_in[4]", &self.ep_in(4usize))
             .field("frame_int", &self.frame_int())
             .field("dev_int", &self.dev_int())
             .finish()
@@ -924,17 +950,17 @@ impl defmt::Format for Intstat {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Intstat {{ ep0out: {=bool:?}, ep0in: {=bool:?}, ep1out: {=bool:?}, ep1in: {=bool:?}, ep2out: {=bool:?}, ep2in: {=bool:?}, ep3out: {=bool:?}, ep3in: {=bool:?}, ep4out: {=bool:?}, ep4in: {=bool:?}, frame_int: {=bool:?}, dev_int: {=bool:?} }}",
-            self.ep0out(),
-            self.ep0in(),
-            self.ep1out(),
-            self.ep1in(),
-            self.ep2out(),
-            self.ep2in(),
-            self.ep3out(),
-            self.ep3in(),
-            self.ep4out(),
-            self.ep4in(),
+            "Intstat {{ ep_out[0]: {=bool:?}, ep_out[1]: {=bool:?}, ep_out[2]: {=bool:?}, ep_out[3]: {=bool:?}, ep_out[4]: {=bool:?}, ep_in[0]: {=bool:?}, ep_in[1]: {=bool:?}, ep_in[2]: {=bool:?}, ep_in[3]: {=bool:?}, ep_in[4]: {=bool:?}, frame_int: {=bool:?}, dev_int: {=bool:?} }}",
+            self.ep_out(0usize),
+            self.ep_out(1usize),
+            self.ep_out(2usize),
+            self.ep_out(3usize),
+            self.ep_out(4usize),
+            self.ep_in(0usize),
+            self.ep_in(1usize),
+            self.ep_in(2usize),
+            self.ep_in(3usize),
+            self.ep_in(4usize),
             self.frame_int(),
             self.dev_int()
         )

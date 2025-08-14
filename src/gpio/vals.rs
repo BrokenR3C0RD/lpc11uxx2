@@ -3,9 +3,9 @@
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Comb {
     #[doc = "OR functionality: A grouped interrupt is generated when any one of the enabled inputs is active (based on its programmed polarity)."]
-    OR = 0x0,
+    OR_FUNCTIONALITY_A = 0x0,
     #[doc = "AND functionality: An interrupt is generated when all enabled bits are active (based on their programmed polarity)."]
-    AND = 0x01,
+    AND_FUNCTIONALITY_A = 0x01,
 }
 impl Comb {
     #[inline(always)]

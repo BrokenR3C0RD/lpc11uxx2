@@ -1,5 +1,6 @@
 [package]
 name = "lpc11uxx2"
+description = "Peripheral access crate for the LPC11Uxx series of MCUs, generated and transformed with chiptool"
 version = "0.1.0"
 edition = "2024"
 

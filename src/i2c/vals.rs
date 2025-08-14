@@ -60,3 +60,34 @@ impl From<MatchAll> for u8 {
         MatchAll::to_bits(val)
     }
 }
+#[repr(u8)]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+pub enum MmEna {
+    #[doc = "Monitor mode disabled."]
+    MONITOR_MODE_DISABLE = 0x0,
+    #[doc = "The I2C module will enter monitor mode. In this mode the SDA output will be forced high. This will prevent the I2C module from outputting data of any kind (including ACK) onto the I 2C data bus. Depending on the state of the ENA_SCL bit, the output may be also forced high, preventing the module from having control over the I2C clock line."]
+    THE_I2C_MODULE_WILL = 0x01,
+}
+impl MmEna {
+    #[inline(always)]
+    pub const fn from_bits(val: u8) -> MmEna {
+        unsafe { core::mem::transmute(val & 0x01) }
+    }
+    #[inline(always)]
+    pub const fn to_bits(self) -> u8 {
+        unsafe { core::mem::transmute(self) }
+    }
+}
+impl From<u8> for MmEna {
+    #[inline(always)]
+    fn from(val: u8) -> MmEna {
+        MmEna::from_bits(val)
+    }
+}
+impl From<MmEna> for u8 {
+    #[inline(always)]
+    fn from(val: MmEna) -> u8 {
+        MmEna::to_bits(val)
+    }
+}

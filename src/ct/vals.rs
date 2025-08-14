@@ -69,7 +69,7 @@ pub enum Crst {
     #[doc = "Do nothing."]
     DO_NOTHING = 0x0,
     #[doc = "The Timer Counter and the Prescale Counter are synchronously reset on the next positive edge of PCLK. The counters remain reset until TCR\\[1\\] is returned to zero."]
-    RESET = 0x01,
+    THE_TIMER_COUNTER_AN = 0x01,
 }
 impl Crst {
     #[inline(always)]
@@ -98,13 +98,13 @@ impl From<Crst> for u8 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 pub enum Ctm {
     #[doc = "Timer Mode: every rising PCLK edge"]
-    TIMER_MODE_EVERY_RI = 0x0,
+    TIMER_MODE = 0x0,
     #[doc = "Counter Mode: TC is incremented on rising edges on the CAP input selected by bits 3:2."]
-    RISING = 0x01,
+    COUNTER_MODE_RISING_EDGE = 0x01,
     #[doc = "Counter Mode: TC is incremented on falling edges on the CAP input selected by bits 3:2."]
-    FALLING = 0x02,
+    COUNTER_MODE_FALLING_EDGE = 0x02,
     #[doc = "Counter Mode: TC is incremented on both edges on the CAP input selected by bits 3:2."]
-    BOTH = 0x03,
+    COUNTER_MODE_BOTH_EDGES = 0x03,
 }
 impl Ctm {
     #[inline(always)]
@@ -135,11 +135,11 @@ pub enum Emc {
     #[doc = "Do Nothing."]
     DO_NOTHING = 0x0,
     #[doc = "Clear the corresponding External Match bit/output to 0 (CT16Bn_MAT0 pin is LOW if pinned out)."]
-    CLEAR = 0x01,
+    CLEAR_THE_CORRESPOND = 0x01,
     #[doc = "Set the corresponding External Match bit/output to 1 (CT16Bn_MAT0 pin is HIGH if pinned out)."]
-    SET = 0x02,
+    SET_THE_CORRESPONDIN = 0x02,
     #[doc = "Toggle the corresponding External Match bit/output."]
-    TOGGLE = 0x03,
+    TOGGLE_THE_CORRESPON = 0x03,
 }
 impl Emc {
     #[inline(always)]
@@ -169,7 +169,7 @@ impl From<Emc> for u8 {
 pub enum SelCc {
     #[doc = "Rising Edge of CT16B0_CAP0 clears the timer (if bit 4 is set)."]
     RISING_EDGE_CAP0 = 0x0,
-    #[doc = "Falling Edge of CT16B0_CAP0 clears the timer (if bit 4 is set)."]
+    #[doc = "Falling Edge of CT16B0_CCAP0 clears the timer (if bit 4 is set)."]
     FALLING_EDGE_CAP0 = 0x01,
     _RESERVED_2 = 0x02,
     _RESERVED_3 = 0x03,

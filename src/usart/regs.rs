@@ -311,14 +311,14 @@ impl Hden {
     #[doc = "Half-duplex mode enable"]
     #[must_use]
     #[inline(always)]
-    pub const fn hden(&self) -> bool {
+    pub const fn hden(&self) -> super::vals::Hden {
         let val = self.0 & 0x01;
-        val != 0
+        super::vals::Hden::from_bits(val as u8)
     }
     #[doc = "Half-duplex mode enable"]
     #[inline(always)]
-    pub const fn set_hden(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
+    pub const fn set_hden(&mut self, val: super::vals::Hden) {
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
 }
 impl Default for Hden {
@@ -335,7 +335,7 @@ impl core::fmt::Debug for Hden {
 #[cfg(feature = "defmt")]
 impl defmt::Format for Hden {
     fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "Hden {{ hden: {=bool:?} }}", self.hden())
+        defmt::write!(f, "Hden {{ hden: {:?} }}", self.hden())
     }
 }
 #[doc = "IrDA Control Register. Enables and configures the IrDA (remote control) mode."]
@@ -346,14 +346,14 @@ impl Icr {
     #[doc = "IrDA mode enable"]
     #[must_use]
     #[inline(always)]
-    pub const fn irdaen(&self) -> bool {
+    pub const fn irdaen(&self) -> super::vals::Irdaen {
         let val = self.0 & 0x01;
-        val != 0
+        super::vals::Irdaen::from_bits(val as u8)
     }
     #[doc = "IrDA mode enable"]
     #[inline(always)]
-    pub const fn set_irdaen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 0usize)) | (((val as u32) & 0x01));
+    pub const fn set_irdaen(&mut self, val: super::vals::Irdaen) {
+        self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01));
     }
     #[doc = "Serial input inverter"]
     #[must_use]
@@ -413,7 +413,7 @@ impl defmt::Format for Icr {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Icr {{ irdaen: {=bool:?}, irdainv: {:?}, fixpulseen: {=bool:?}, pulsediv: {:?} }}",
+            "Icr {{ irdaen: {:?}, irdainv: {:?}, fixpulseen: {=bool:?}, pulsediv: {:?} }}",
             self.irdaen(),
             self.irdainv(),
             self.fixpulseen(),
@@ -477,26 +477,26 @@ impl Ier {
     #[doc = "Enables the end of auto-baud interrupt."]
     #[must_use]
     #[inline(always)]
-    pub const fn abeointen(&self) -> bool {
+    pub const fn abeointen(&self) -> super::vals::Abeointen {
         let val = (self.0 >> 8usize) & 0x01;
-        val != 0
+        super::vals::Abeointen::from_bits(val as u8)
     }
     #[doc = "Enables the end of auto-baud interrupt."]
     #[inline(always)]
-    pub const fn set_abeointen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 8usize)) | (((val as u32) & 0x01) << 8usize);
+    pub const fn set_abeointen(&mut self, val: super::vals::Abeointen) {
+        self.0 = (self.0 & !(0x01 << 8usize)) | (((val.to_bits() as u32) & 0x01) << 8usize);
     }
     #[doc = "Enables the auto-baud time-out interrupt."]
     #[must_use]
     #[inline(always)]
-    pub const fn abtointen(&self) -> bool {
+    pub const fn abtointen(&self) -> super::vals::Abtointen {
         let val = (self.0 >> 9usize) & 0x01;
-        val != 0
+        super::vals::Abtointen::from_bits(val as u8)
     }
     #[doc = "Enables the auto-baud time-out interrupt."]
     #[inline(always)]
-    pub const fn set_abtointen(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 9usize)) | (((val as u32) & 0x01) << 9usize);
+    pub const fn set_abtointen(&mut self, val: super::vals::Abtointen) {
+        self.0 = (self.0 & !(0x01 << 9usize)) | (((val.to_bits() as u32) & 0x01) << 9usize);
     }
 }
 impl Default for Ier {
@@ -522,7 +522,7 @@ impl defmt::Format for Ier {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Ier {{ rbrinten: {:?}, threinten: {=bool:?}, rlsinten: {=bool:?}, msinten: {=bool:?}, abeointen: {=bool:?}, abtointen: {=bool:?} }}",
+            "Ier {{ rbrinten: {:?}, threinten: {=bool:?}, rlsinten: {=bool:?}, msinten: {=bool:?}, abeointen: {:?}, abtointen: {:?} }}",
             self.rbrinten(),
             self.threinten(),
             self.rlsinten(),
@@ -661,14 +661,14 @@ impl Lcr {
     #[doc = "Parity Enable"]
     #[must_use]
     #[inline(always)]
-    pub const fn pe(&self) -> bool {
+    pub const fn pe(&self) -> super::vals::LcrPe {
         let val = (self.0 >> 3usize) & 0x01;
-        val != 0
+        super::vals::LcrPe::from_bits(val as u8)
     }
     #[doc = "Parity Enable"]
     #[inline(always)]
-    pub const fn set_pe(&mut self, val: bool) {
-        self.0 = (self.0 & !(0x01 << 3usize)) | (((val as u32) & 0x01) << 3usize);
+    pub const fn set_pe(&mut self, val: super::vals::LcrPe) {
+        self.0 = (self.0 & !(0x01 << 3usize)) | (((val.to_bits() as u32) & 0x01) << 3usize);
     }
     #[doc = "Parity Select"]
     #[must_use]
@@ -730,7 +730,7 @@ impl defmt::Format for Lcr {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "Lcr {{ wls: {:?}, sbs: {:?}, pe: {=bool:?}, ps: {:?}, bc: {=bool:?}, dlab: {:?} }}",
+            "Lcr {{ wls: {:?}, sbs: {:?}, pe: {:?}, ps: {:?}, bc: {=bool:?}, dlab: {:?} }}",
             self.wls(),
             self.sbs(),
             self.pe(),
